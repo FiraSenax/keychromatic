@@ -24,7 +24,8 @@ test('builds the same bytes twice and keeps private drafts outside the site', t 
   assert.equal(build(root, 'example/studio'), digest);
   assert.equal(fs.existsSync(path.join(dir, 'web/draft.json')), false);
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-  assert(html.includes('https://github.com/example/studio'));
+  const links = [...html.matchAll(/<meta name="repository-url" content="([^"]*)">/g)];
+  assert.deepEqual(links.map(match => match[1]), ['https://github.com/example/studio']);
   assert(html.indexOf('Content-Security-Policy') < html.indexOf('<script'));
   assert.match(html, /script-src 'self';/);
   assert.throws(() => verify(root, dir, 'example/other'));
