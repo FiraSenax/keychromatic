@@ -142,7 +142,10 @@ jobs:
   attest:
     name: Attest site manifest
     needs: [gate, build]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    # Dependency review is intentionally skipped outside PRs. Check the gate explicitly.
+    if: >-
+      ${{ !cancelled() && needs.gate.result == 'success' && needs.build.result == 'success' &&
+          github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -157,7 +160,10 @@ jobs:
   deploy:
     name: Publish Pages
     needs: [build, gate, attest]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: >-
+      ${{ !cancelled() && needs.gate.result == 'success' && needs.build.result == 'success' &&
+          needs.attest.result == 'success' &&
+          github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -183,12 +189,22 @@ jobs:
   verify:
     name: Verify public deployment
     needs: [build, deploy]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     permissions:
       contents: read
       attestations: read
     steps:
+      - name: Require a successful deployment of this build
+        env:
+          PUBLISHED: ${{ needs.deploy.result }}
+          PAGE_URL: ${{ needs.deploy.outputs.url }}
+          DIGEST: ${{ needs.build.outputs.digest }}
+        run: |
+          test "$PUBLISHED" = success
+          test -n "$PAGE_URL"
+          test -n "$DIGEST"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
