@@ -1,0 +1,46 @@
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Keep private jobs and source inputs outside this repository.
+/jobs/
+/output/
+/outputs/
+/scans/
+/private/
+/calibration/
+/inputs/
+/local-fonts/
+
+# Local test and packaging leftovers.
+/coverage/
+/tmp/
+*.log
+
+# Generated site and optional standalone build
+/_site/
+/docs/keychromatic-offline.html
+
+# Never distribute customer renders, font binaries or source photos.
+/private-jobs/
+/renders/
+/previews/
+**/manifest.json
+**/front-fit-manifest.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.tif
+*.tiff
+*.ttf
+*.otf
+*.woff
+*.woff2

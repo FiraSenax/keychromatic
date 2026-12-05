@@ -1,0 +1,6 @@
+interface:
+  display_name: "KeyChromatic Studio"
+  short_description: "50 Designs, lokale KI und Laser für Security Keys"
+  default_prompt: "Nutze $yubikey-5c-nfc-designer für ein persönliches Key-Design mit Stimmung, Namen, optionaler Nummer und UV- oder Laser-Ausgabe."
+  icon_small: "./assets/designer-icon.svg"
+  icon_large: "./assets/designer-icon.svg"

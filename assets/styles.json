@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "neon-bloom",
+    "label": "Neon Bloom",
+    "category": "botanical",
+    "background": "#180010",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#FF278E",
+      "#FF8A00",
+      "#14D9DD",
+      "#963CFF"
+    ],
+    "typography": "Substantial white brush lettering with open counters",
+    "motifRule": "Large original tropical flowers and teal leaves at the perimeter; keep the name field dark and quiet.",
+    "imagegenPrompt": "Original vivid tropical floral illustration: bold fuchsia, orange and violet flowers, cyan and teal leaves, near-black plum background. Frame a calm dark central-right field with larger petals at the edges. Create your own botanical shapes and petal details. Flat printable artwork; no lettering, hardware, cutouts, logos, frames or dimensions.",
+    "mood": "tropical, expressive, joyful",
+    "tags": [
+      "tropical",
+      "flowers",
+      "neon",
+      "colorful"
+    ]
+  },
+  {
+    "id": "aurora-flow",
+    "label": "Aurora",
+    "category": "abstract",
+    "background": "#081329",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#00D9F5",
+      "#784CFF",
+      "#F531BE",
+      "#62EED7"
+    ],
+    "typography": "Broad rounded lettering",
+    "motifRule": "Two or three flowing color ribbons wrap around the name field.",
+    "imagegenPrompt": "Original abstract aurora ribbons in cyan, violet and magenta over deep navy. Put the flowing energy near the top and bottom; leave calm dark space for lettering in the central-right area. Printed color effects, no actual light emission. No text, device, holes, logos or dimensions.",
+    "mood": "dreamy, fluid, luminous",
+    "tags": [
+      "aurora",
+      "ribbons",
+      "flow",
+      "night"
+    ]
+  },
+  {
+    "id": "cosmic-orbit",
+    "label": "Kosmos",
+    "category": "abstract",
+    "background": "#101338",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#3FD9E5",
+      "#EF62C8",
+      "#F4CF83",
+      "#705CE6"
+    ],
+    "typography": "Clear bold lettering",
+    "motifRule": "One abstract nebula, sparse stars and at most one orbital curve.",
+    "imagegenPrompt": "Original miniature cosmic art: indigo space, cyan and pink nebula color at the edges, a few warm pale-gold stars and one graceful orbital curve. Keep central-right space quiet and dark. No lettering, planets with recognizable logos, device, holes or dimensions.",
+    "mood": "spacious, mysterious, celestial",
+    "tags": [
+      "space",
+      "stars",
+      "cosmos",
+      "nebula"
+    ]
+  },
+  {
+    "id": "prism-fragments",
+    "label": "Prisma",
+    "category": "geometric",
+    "background": "#0B1748",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#2FE8F3",
+      "#9555FF",
+      "#FF617D",
+      "#4579E6"
+    ],
+    "typography": "Geometric block lettering",
+    "motifRule": "Use a few large faceted polygons instead of tiny crystal detail.",
+    "imagegenPrompt": "Original bold polygonal color composition with large cyan, violet, cobalt and coral facets around a dark navy central-right name field. Clean strong planes, restrained printed highlights. No text, hardware, holes, brand marks or dimensions.",
+    "mood": "precise, vivid, faceted",
+    "tags": [
+      "prism",
+      "facets",
+      "geometry",
+      "crystals"
+    ]
+  },
+  {
+    "id": "liquid-color",
+    "label": "Farbfluss",
+    "category": "abstract",
+    "background": "#25102B",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#F23D97",
+      "#FF9853",
+      "#32D8E8",
+      "#915BD4"
+    ],
+    "typography": "Broad calm lettering",
+    "motifRule": "Organic flowing color fields surround a quieter name area.",
+    "imagegenPrompt": "Original flowing abstract marbling in pink, orange and cyan over dark aubergine. Use generous organic curves, especially along top and bottom. Preserve a quiet dark central-right area. Flat printed color, no text, objects, holes or logos.",
+    "mood": "playful, flowing, energetic",
+    "tags": [
+      "liquid",
+      "marbling",
+      "organic",
+      "color"
+    ]
+  },
+  {
+    "id": "contour-lines",
+    "label": "Konturlinien",
+    "category": "technical",
+    "background": "#082B35",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#39CFBC",
+      "#C4F278",
+      "#2D7884",
+      "#A9ECE0"
+    ],
+    "typography": "Compact clear lettering",
+    "motifRule": "Widely spaced curved contour lines; no map labels or factual geography.",
+    "imagegenPrompt": "Original abstract topographic line art on deep petrol with turquoise lines and a few lime accents. Generous spacing, subtle curves and a quiet central-right name field. This is decorative, not a real map. No text, device, holes or dimensions.",
+    "mood": "calm, exploratory, technical",
+    "tags": [
+      "topography",
+      "contours",
+      "abstract map",
+      "lines"
+    ]
+  },
+  {
+    "id": "signal-paths",
+    "label": "Signalwege",
+    "category": "technical",
+    "background": "#161B24",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#40A8F5",
+      "#61DDCF",
+      "#D89360",
+      "#344960"
+    ],
+    "typography": "Technical but highly readable lettering",
+    "motifRule": "A small original network of traces and nodes stays near the perimeter.",
+    "imagegenPrompt": "Original restrained circuit-inspired geometry: a few blue and teal right-angle traces and copper-colored nodes on charcoal. Keep the central-right area calm for a name. Do not reproduce an actual circuit board or brand pattern. No text, hardware, holes or dimensions.",
+    "mood": "technical, orderly, connected",
+    "tags": [
+      "circuit",
+      "network",
+      "traces",
+      "technology"
+    ]
+  },
+  {
+    "id": "geometric-pop",
+    "label": "Geometrischer Pop",
+    "category": "geometric",
+    "background": "#FFF2D6",
+    "textColor": "#162444",
+    "palette": [
+      "#FF6D69",
+      "#3655CC",
+      "#7ED5BC",
+      "#E8B54C"
+    ],
+    "typography": "Rounded bold lettering",
+    "motifRule": "Three to five large circles, arcs or half-circles with clear overlaps.",
+    "imagegenPrompt": "Original playful geometric poster-like art using large coral, cobalt and mint circles, semicircles and bars on warm cream. Leave a quiet pale central-right field for dark lettering. No text, characters, device, holes or logos.",
+    "mood": "cheerful, bold, graphic",
+    "tags": [
+      "geometry",
+      "circles",
+      "pop",
+      "playful"
+    ]
+  },
+  {
+    "id": "paper-layers",
+    "label": "Papierlagen",
+    "category": "abstract",
+    "background": "#143B4C",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#4EBBB3",
+      "#F5AD87",
+      "#F8E9CC",
+      "#2B7782"
+    ],
+    "typography": "Soft clear lettering",
+    "motifRule": "Large stacked curves imply depth through printed colors only.",
+    "imagegenPrompt": "Original layered-paper-style abstract curves in petrol, teal, peach and cream, framing a dark central-right name area. Broad overlapping shapes, restrained soft printed shading, no physical protrusion. No text, hardware, holes or brand marks.",
+    "mood": "soft, tactile, layered",
+    "tags": [
+      "paper",
+      "layers",
+      "curves",
+      "pastel"
+    ]
+  },
+  {
+    "id": "deco-arcs",
+    "label": "Bögen und Fächer",
+    "category": "minimal",
+    "background": "#102220",
+    "textColor": "#F3E4BD",
+    "palette": [
+      "#C5A457",
+      "#F3E4BD",
+      "#447366",
+      "#7F884F"
+    ],
+    "typography": "Geometric capitals or sturdy upright lettering",
+    "motifRule": "Sparse symmetric arcs and fans; avoid intricate ornamental frames.",
+    "imagegenPrompt": "Original elegant geometry of a few symmetric golden-ochre arcs and fans on black-green. Cream lettering space in the central-right area remains calm. Gold is a printed color effect. No text, historical brand motifs, device or holes.",
+    "mood": "elegant, balanced, geometric",
+    "tags": [
+      "arcs",
+      "fans",
+      "gold effect",
+      "elegant"
+    ]
+  },
+  {
+    "id": "noir-signature",
+    "label": "Schwarze Signatur",
+    "category": "minimal",
+    "background": "#101014",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#44444F",
+      "#E9E9ED",
+      "#A7A7B3",
+      "#785C91"
+    ],
+    "typography": "Bold original handwritten lettering",
+    "motifRule": "The name dominates; at most one broad abstract brush accent.",
+    "imagegenPrompt": "Original minimal near-black design with one restrained broad graphite brush accent near an outer edge and large quiet central-right space. Refined matte appearance. No lettering, copied signature, logo, device, holes or dimensions.",
+    "mood": "quiet, restrained, personal",
+    "tags": [
+      "minimal",
+      "black",
+      "signature",
+      "brush"
+    ]
+  },
+  {
+    "id": "sunset-bands",
+    "label": "Sonnenuntergang",
+    "category": "landscape",
+    "background": "#2F2458",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#F06B78",
+      "#F9A04D",
+      "#B9A1E2",
+      "#5D427C"
+    ],
+    "typography": "Rounded calm lettering",
+    "motifRule": "Broad horizontal or gently curved color fields with a quiet name zone.",
+    "imagegenPrompt": "Original abstract sunset made of broad indigo, coral, orange and lilac bands, a simple partial sun near an edge, no identifiable location. Keep a calm central-right field for a name. No text, device, holes or logos.",
+    "mood": "warm, relaxed, atmospheric",
+    "tags": [
+      "sunset",
+      "horizon",
+      "warm",
+      "bands"
+    ]
+  },
+  {
+    "id": "botanical-ink",
+    "label": "Botanische Tinte",
+    "category": "botanical",
+    "background": "#163B30",
+    "textColor": "#F2EAD7",
+    "palette": [
+      "#9AB58C",
+      "#F2EAD7",
+      "#BB785C",
+      "#4E7961"
+    ],
+    "typography": "Sturdy serif or quiet handwritten lettering",
+    "motifRule": "Two original leafy branches frame the name from opposite corners.",
+    "imagegenPrompt": "Original botanical ink illustration with a few sage and ivory leaf branches and a terracotta accent on forest green. Place foliage near opposing corners; leave central-right space calm. No text, copied botanical print, device, holes or logos.",
+    "mood": "natural, quiet, organic",
+    "tags": [
+      "botanical",
+      "leaves",
+      "ink",
+      "forest"
+    ]
+  },
+  {
+    "id": "stone-veins",
+    "label": "Steinadern",
+    "category": "material",
+    "background": "#EDE7DB",
+    "textColor": "#343238",
+    "palette": [
+      "#343238",
+      "#C49076",
+      "#BB994B",
+      "#C8C0B5"
+    ],
+    "typography": "Medium to bold serif lettering",
+    "motifRule": "A few irregular, visible veins rather than dense photographic texture.",
+    "imagegenPrompt": "Original abstract stone-inspired surface in warm ivory with a few charcoal, clay and ochre veins near the edges. Preserve a quieter pale central-right name field. Printed material illusion, no actual metal. No text, hardware, holes or logos.",
+    "mood": "refined, mineral, understated",
+    "tags": [
+      "stone",
+      "veins",
+      "marble effect",
+      "neutral"
+    ]
+  },
+  {
+    "id": "pixel-garden",
+    "label": "Pixelgarten",
+    "category": "playful",
+    "background": "#17223D",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#F75F9D",
+      "#67D6B0",
+      "#F3CE68",
+      "#7C85D9"
+    ],
+    "typography": "Original geometric block lettering",
+    "motifRule": "Own block-shaped flowers and leaves; no recognizable game sprites.",
+    "imagegenPrompt": "Original cheerful grid-based flowers and leaves built from simple square blocks in pink, mint, yellow and lavender on navy. Leave a quiet central-right name field. Do not imitate any game, character or existing sprite. No text, device, holes or logos.",
+    "mood": "cheerful, nostalgic, playful",
+    "tags": [
+      "pixels",
+      "flowers",
+      "garden",
+      "blocks"
+    ]
+  },
+  {
+    "id": "color-ribbons",
+    "label": "Farbbänder",
+    "category": "geometric",
+    "background": "#162444",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#427CF0",
+      "#46CDC2",
+      "#EF5B9D",
+      "#F5A44D"
+    ],
+    "typography": "Strong white rounded lettering",
+    "motifRule": "Three to five broad diagonal ribbons frame the central name area.",
+    "imagegenPrompt": "Original bold diagonal ribbons in blue, teal, pink and orange over deep navy. Use a few generous shapes and a quiet central-right name field. Flat print artwork, no text, device, holes, logos or dimensions.",
+    "mood": "bold, graphic, lively",
+    "tags": [
+      "ribbons",
+      "diagonal",
+      "color",
+      "graphic"
+    ]
+  },
+  {
+    "id": "halloween-haunt",
+    "label": "Halloween Haunt",
+    "category": "seasonal",
+    "background": "#160D2A",
+    "textColor": "#FFF6D6",
+    "palette": [
+      "#FFAA39",
+      "#100B17",
+      "#8B4FBC",
+      "#FFF1A5"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Crooked haunted-house silhouette, own bat silhouettes, a moon and one broad glowing pumpkin; keep details at the edges.",
+    "imagegenPrompt": "Create original miniature printable background art with a spooky, playful, moonlit mood. Crooked haunted-house silhouette, own bat silhouettes, a moon and one broad glowing pumpkin; keep details at the edges. Use the palette #FFAA39, #100B17, #8B4FBC, #FFF1A5 over #160D2A. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "spooky, playful, moonlit",
+    "tags": [
+      "halloween",
+      "haunted house",
+      "bats",
+      "spooky"
+    ]
+  },
+  {
+    "id": "pumpkin-patch",
+    "label": "Pumpkin Patch",
+    "category": "seasonal",
+    "background": "#1B2115",
+    "textColor": "#FFF0D0",
+    "palette": [
+      "#F59327",
+      "#B94C18",
+      "#708945",
+      "#FFF0A3"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Large original ribbed pumpkins with optional simple cutout faces and curling vines in the outer corners.",
+    "imagegenPrompt": "Create original miniature printable background art with a warm, autumnal, mischievous mood. Large original ribbed pumpkins with optional simple cutout faces and curling vines in the outer corners. Use the palette #F59327, #B94C18, #708945, #FFF0A3 over #1B2115. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "warm, autumnal, mischievous",
+    "tags": [
+      "halloween",
+      "pumpkins",
+      "autumn",
+      "harvest"
+    ]
+  },
+  {
+    "id": "ghost-parade",
+    "label": "Ghost Parade",
+    "category": "seasonal",
+    "background": "#21123C",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#E8E6FA",
+      "#A7F078",
+      "#8D64D3",
+      "#FFB9CD"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Own floating sheet-ghost shapes with simple eyes and scalloped hems; bright starbursts and a soft lower wave.",
+    "imagegenPrompt": "Create original miniature printable background art with a friendly, spooky, playful mood. Own floating sheet-ghost shapes with simple eyes and scalloped hems; bright starbursts and a soft lower wave. Use the palette #E8E6FA, #A7F078, #8D64D3, #FFB9CD over #21123C. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "friendly, spooky, playful",
+    "tags": [
+      "halloween",
+      "ghosts",
+      "cute",
+      "stars"
+    ]
+  },
+  {
+    "id": "gothic-night",
+    "label": "Gothic Night",
+    "category": "seasonal",
+    "background": "#140D1A",
+    "textColor": "#E9DCE5",
+    "palette": [
+      "#BDA8BE",
+      "#B62E4F",
+      "#6E476C",
+      "#E1C6BF"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Pointed architectural arches, circular window motifs, thorn branches and one crimson moon; use broad legible ornament.",
+    "imagegenPrompt": "Create original miniature printable background art with a dark, romantic, architectural mood. Pointed architectural arches, circular window motifs, thorn branches and one crimson moon; use broad legible ornament. Use the palette #BDA8BE, #B62E4F, #6E476C, #E1C6BF over #140D1A. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "dark, romantic, architectural",
+    "tags": [
+      "gothic",
+      "night",
+      "arches",
+      "thorns"
+    ]
+  },
+  {
+    "id": "heavy-metal",
+    "label": "Heavy Metal",
+    "category": "metal",
+    "background": "#111216",
+    "textColor": "#F7F7FA",
+    "palette": [
+      "#D0D7DE",
+      "#D03137",
+      "#777E8D",
+      "#3D4452"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Original jagged chrome-like shards, red cuts and one simple generic skull near an edge; never use band lettering or marks.",
+    "imagegenPrompt": "Create original miniature printable background art with a loud, sharp, defiant mood. Original jagged chrome-like shards, red cuts and one simple generic skull near an edge; never use band lettering or marks. Use the palette #D0D7DE, #D03137, #777E8D, #3D4452 over #111216. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "loud, sharp, defiant",
+    "tags": [
+      "heavy metal",
+      "metal",
+      "chrome effect",
+      "skull"
+    ]
+  },
+  {
+    "id": "molten-forge",
+    "label": "Molten Forge",
+    "category": "metal",
+    "background": "#211714",
+    "textColor": "#FFF0D6",
+    "palette": [
+      "#DE4F20",
+      "#FFA52B",
+      "#FFF0A6",
+      "#4A2C22"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Dark forged plates with branching orange fissures, hot inner lines and sparse embers along both long edges.",
+    "imagegenPrompt": "Create original miniature printable background art with a hot, powerful, forged mood. Dark forged plates with branching orange fissures, hot inner lines and sparse embers along both long edges. Use the palette #DE4F20, #FFA52B, #FFF0A6, #4A2C22 over #211714. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "hot, powerful, forged",
+    "tags": [
+      "molten",
+      "forge",
+      "lava",
+      "embers"
+    ]
+  },
+  {
+    "id": "industrial-steel",
+    "label": "Industrial Steel",
+    "category": "metal",
+    "background": "#272D32",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#A7B2BA",
+      "#F6C644",
+      "#64727C",
+      "#303941"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Broad beveled-looking steel plates, large rivets, short brush strokes and restrained hazard-striped edge accents.",
+    "imagegenPrompt": "Create original miniature printable background art with a rugged, mechanical, precise mood. Broad beveled-looking steel plates, large rivets, short brush strokes and restrained hazard-striped edge accents. Use the palette #A7B2BA, #F6C644, #64727C, #303941 over #272D32. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "rugged, mechanical, precise",
+    "tags": [
+      "industrial",
+      "steel effect",
+      "rivets",
+      "machinery"
+    ]
+  },
+  {
+    "id": "electric-storm",
+    "label": "Electric Storm",
+    "category": "metal",
+    "background": "#0C1731",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#B2E5FF",
+      "#3B6BD2",
+      "#FFFFFF",
+      "#C08CFF"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Distinct branching white-blue lightning bolts across cloudlike color at the edges; preserve the central name field.",
+    "imagegenPrompt": "Create original miniature printable background art with a charged, dramatic, stormy mood. Distinct branching white-blue lightning bolts across cloudlike color at the edges; preserve the central name field. Use the palette #B2E5FF, #3B6BD2, #FFFFFF, #C08CFF over #0C1731. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "charged, dramatic, stormy",
+    "tags": [
+      "lightning",
+      "storm",
+      "electric",
+      "thunder"
+    ]
+  },
+  {
+    "id": "rave-pulse",
+    "label": "Rave Pulse",
+    "category": "electronic",
+    "background": "#120C27",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#FF36B7",
+      "#B5F443",
+      "#31DCEC",
+      "#7D42DE"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Neon concentric ring fragments, bold pulse peaks and diagonal light-like streaks; printed color, no emission claim.",
+    "imagegenPrompt": "Create original miniature printable background art with a euphoric, energetic, nocturnal mood. Neon concentric ring fragments, bold pulse peaks and diagonal light-like streaks; printed color, no emission claim. Use the palette #FF36B7, #B5F443, #31DCEC, #7D42DE over #120C27. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "euphoric, energetic, nocturnal",
+    "tags": [
+      "rave",
+      "techno",
+      "neon",
+      "pulse"
+    ]
+  },
+  {
+    "id": "acid-wave",
+    "label": "Acid Wave",
+    "category": "electronic",
+    "background": "#1E1034",
+    "textColor": "#FAFFE8",
+    "palette": [
+      "#C3F23F",
+      "#9237EA",
+      "#F86AC8",
+      "#ECFCA4"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Thick nested sinuous bands in lime and violet with asymmetric bubbles; generous waves rather than tiny noise.",
+    "imagegenPrompt": "Create original miniature printable background art with a psychedelic, fluid, intense mood. Thick nested sinuous bands in lime and violet with asymmetric bubbles; generous waves rather than tiny noise. Use the palette #C3F23F, #9237EA, #F86AC8, #ECFCA4 over #1E1034. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "psychedelic, fluid, intense",
+    "tags": [
+      "acid",
+      "psychedelic",
+      "rave",
+      "waves"
+    ]
+  },
+  {
+    "id": "laser-tunnel",
+    "label": "Laser Tunnel",
+    "category": "electronic",
+    "background": "#09172B",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#27DEF2",
+      "#F140C6",
+      "#B1F65A",
+      "#446EE1"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Original perspective tunnel made from receding quadrilateral frames and converging laser-like lines; dark center.",
+    "imagegenPrompt": "Create original miniature printable background art with a immersive, futuristic, kinetic mood. Original perspective tunnel made from receding quadrilateral frames and converging laser-like lines; dark center. Use the palette #27DEF2, #F140C6, #B1F65A, #446EE1 over #09172B. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "immersive, futuristic, kinetic",
+    "tags": [
+      "laser",
+      "tunnel",
+      "techno",
+      "perspective"
+    ]
+  },
+  {
+    "id": "midnight-equalizer",
+    "label": "Midnight Equalizer",
+    "category": "electronic",
+    "background": "#0E1020",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#28E1BC",
+      "#FF4D9D",
+      "#536FFA",
+      "#F4CF58"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Broad multicolored equalizer bars rise from the upper and lower edges, paired with sparse sound-wave arcs.",
+    "imagegenPrompt": "Create original miniature printable background art with a rhythmic, focused, after-dark mood. Broad multicolored equalizer bars rise from the upper and lower edges, paired with sparse sound-wave arcs. Use the palette #28E1BC, #FF4D9D, #536FFA, #F4CF58 over #0E1020. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "rhythmic, focused, after-dark",
+    "tags": [
+      "equalizer",
+      "music",
+      "club",
+      "sound"
+    ]
+  },
+  {
+    "id": "digital-rain",
+    "label": "Digital Rain",
+    "category": "digital",
+    "background": "#06170D",
+    "textColor": "#E6FFE8",
+    "palette": [
+      "#3ACB64",
+      "#D5FFD9",
+      "#1A793B",
+      "#0C4725"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Columns of original geometric pseudo-glyphs descend in green with brighter leading marks; no film symbols or copied code screen.",
+    "imagegenPrompt": "Create original miniature printable background art with a cryptic, digital, cinematic mood. Columns of original geometric pseudo-glyphs descend in green with brighter leading marks; no film symbols or copied code screen. Use the palette #3ACB64, #D5FFD9, #1A793B, #0C4725 over #06170D. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "cryptic, digital, cinematic",
+    "tags": [
+      "digital rain",
+      "green code",
+      "cyber",
+      "glyphs"
+    ]
+  },
+  {
+    "id": "glitch-signal",
+    "label": "Glitch Signal",
+    "category": "digital",
+    "background": "#151322",
+    "textColor": "#FFFFFF",
+    "palette": [
+      "#2FF2E6",
+      "#FF3D94",
+      "#DBF4F7",
+      "#7970AF"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Offset cyan-magenta blocks, broken horizontal fragments and restrained scan lines; no borrowed interface.",
+    "imagegenPrompt": "Create original miniature printable background art with a disrupted, energetic, electronic mood. Offset cyan-magenta blocks, broken horizontal fragments and restrained scan lines; no borrowed interface. Use the palette #2FF2E6, #FF3D94, #DBF4F7, #7970AF over #151322. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "disrupted, energetic, electronic",
+    "tags": [
+      "glitch",
+      "signal",
+      "scan lines",
+      "digital"
+    ]
+  },
+  {
+    "id": "terminal-green",
+    "label": "Terminal Green",
+    "category": "digital",
+    "background": "#07140C",
+    "textColor": "#C6FFCE",
+    "palette": [
+      "#52C976",
+      "#C5F8BD",
+      "#93DA98",
+      "#18452C"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Sparse original command-like line groups, simple cursor blocks and progress cells within open corner brackets; no readable code.",
+    "imagegenPrompt": "Create original miniature printable background art with a restrained, technical, focused mood. Sparse original command-like line groups, simple cursor blocks and progress cells within open corner brackets; no readable code. Use the palette #52C976, #C5F8BD, #93DA98, #18452C over #07140C. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "restrained, technical, focused",
+    "tags": [
+      "terminal",
+      "console",
+      "green",
+      "minimal cyber"
+    ]
+  },
+  {
+    "id": "cyber-circuit",
+    "label": "Cyber Circuit",
+    "category": "digital",
+    "background": "#0C1D2D",
+    "textColor": "#E8F7FF",
+    "palette": [
+      "#42CBEA",
+      "#A387FF",
+      "#F4B96A",
+      "#19384E"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "A perimeter of hexagonal cells, two original chip blocks and short golden routing paths; keep chip details broad.",
+    "imagegenPrompt": "Create original miniature printable background art with a engineered, connected, futuristic mood. A perimeter of hexagonal cells, two original chip blocks and short golden routing paths; keep chip details broad. Use the palette #42CBEA, #A387FF, #F4B96A, #19384E over #0C1D2D. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "engineered, connected, futuristic",
+    "tags": [
+      "cyber",
+      "hexagons",
+      "chips",
+      "circuit"
+    ]
+  },
+  {
+    "id": "epic-realm",
+    "label": "Epic Realm",
+    "category": "fantasy",
+    "background": "#182C2B",
+    "textColor": "#F5E9CE",
+    "palette": [
+      "#CCA768",
+      "#E9E6D0",
+      "#4E7568",
+      "#0C191C"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Original mountain ridges, sparse snow planes, a distant geometric citadel and a winding line; no existing fictional map or heraldry.",
+    "imagegenPrompt": "Create original miniature printable background art with a epic, ancient, adventurous mood. Original mountain ridges, sparse snow planes, a distant geometric citadel and a winding line; no existing fictional map or heraldry. Use the palette #CCA768, #E9E6D0, #4E7568, #0C191C over #182C2B. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "epic, ancient, adventurous",
+    "tags": [
+      "epic fantasy",
+      "mountains",
+      "citadel",
+      "quest"
+    ]
+  },
+  {
+    "id": "enchanted-forest",
+    "label": "Enchanted Forest",
+    "category": "fantasy",
+    "background": "#0B241E",
+    "textColor": "#F3F4D6",
+    "palette": [
+      "#397851",
+      "#D0ED92",
+      "#163F36",
+      "#6A9871"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Broad branching tree silhouettes frame the field, rounded leafy canopies and a handful of pale fireflies add atmosphere.",
+    "imagegenPrompt": "Create original miniature printable background art with a magical, quiet, mysterious mood. Broad branching tree silhouettes frame the field, rounded leafy canopies and a handful of pale fireflies add atmosphere. Use the palette #397851, #D0ED92, #163F36, #6A9871 over #0B241E. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "magical, quiet, mysterious",
+    "tags": [
+      "enchanted",
+      "forest",
+      "fireflies",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "dragon-scale",
+    "label": "Dragon Scale",
+    "category": "fantasy",
+    "background": "#1B2531",
+    "textColor": "#F7E5BC",
+    "palette": [
+      "#284C55",
+      "#BEA16B",
+      "#3B6164",
+      "#D6C199"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Own overlapping pointed scale tiles with thin warm rims and three broad claw-like slash accents; no recognizable creature.",
+    "imagegenPrompt": "Create original miniature printable background art with a mythic, armored, powerful mood. Own overlapping pointed scale tiles with thin warm rims and three broad claw-like slash accents; no recognizable creature. Use the palette #284C55, #BEA16B, #3B6164, #D6C199 over #1B2531. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "mythic, armored, powerful",
+    "tags": [
+      "dragon",
+      "scales",
+      "fantasy",
+      "armor"
+    ]
+  },
+  {
+    "id": "ancient-runes",
+    "label": "Ancient Runes",
+    "category": "fantasy",
+    "background": "#211C25",
+    "textColor": "#E8D8B8",
+    "palette": [
+      "#9B8EB6",
+      "#D7BA7D",
+      "#B4A78C",
+      "#56465E"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Original angular geometric marks along top and bottom with small edge medallions; not a transcription of a fictional writing system.",
+    "imagegenPrompt": "Create original miniature printable background art with a arcane, ancient, ceremonial mood. Original angular geometric marks along top and bottom with small edge medallions; not a transcription of a fictional writing system. Use the palette #9B8EB6, #D7BA7D, #B4A78C, #56465E over #211C25. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "arcane, ancient, ceremonial",
+    "tags": [
+      "runes",
+      "original symbols",
+      "arcane",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "celestial-quest",
+    "label": "Celestial Quest",
+    "category": "fantasy",
+    "background": "#10192C",
+    "textColor": "#F2E6BF",
+    "palette": [
+      "#D9B76A",
+      "#7184B7",
+      "#F1E4BE",
+      "#34476E"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "An asymmetric crescent, invented constellation chains and a geometric compass-star create a quiet fantasy navigation mood.",
+    "imagegenPrompt": "Create original miniature printable background art with a wonder-filled, celestial, adventurous mood. An asymmetric crescent, invented constellation chains and a geometric compass-star create a quiet fantasy navigation mood. Use the palette #D9B76A, #7184B7, #F1E4BE, #34476E over #10192C. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "wonder-filled, celestial, adventurous",
+    "tags": [
+      "celestial",
+      "quest",
+      "moon",
+      "constellations"
+    ]
+  },
+  {
+    "id": "urban-hunt",
+    "label": "Urban Hunt",
+    "category": "chase",
+    "background": "#161E21",
+    "textColor": "#F4F1DE",
+    "palette": [
+      "#F39242",
+      "#F1C25F",
+      "#51636A",
+      "#2B3B40"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "A fictional street-block network with an orange dashed route, anonymous start/end markers and open brackets; no show map or logo.",
+    "imagegenPrompt": "Create original miniature printable background art with a tense, urban, strategic mood. A fictional street-block network with an orange dashed route, anonymous start/end markers and open brackets; no show map or logo. Use the palette #F39242, #F1C25F, #51636A, #2B3B40 over #161E21. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "tense, urban, strategic",
+    "tags": [
+      "manhunt",
+      "urban chase",
+      "pursuit",
+      "street map"
+    ]
+  },
+  {
+    "id": "night-escape",
+    "label": "Night Escape",
+    "category": "chase",
+    "background": "#11172C",
+    "textColor": "#F0F6FF",
+    "palette": [
+      "#47C5DE",
+      "#ED635E",
+      "#D4DAE1",
+      "#273A4B"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "A made-up skyline with sparse windows, perspective road marks and crossing cyan-coral movement trails; no real city map.",
+    "imagegenPrompt": "Create original miniature printable background art with a urgent, nocturnal, cinematic mood. A made-up skyline with sparse windows, perspective road marks and crossing cyan-coral movement trails; no real city map. Use the palette #47C5DE, #ED635E, #D4DAE1, #273A4B over #11172C. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "urgent, nocturnal, cinematic",
+    "tags": [
+      "escape",
+      "night chase",
+      "city",
+      "route"
+    ]
+  },
+  {
+    "id": "pursuit-alert",
+    "label": "Pursuit Alert",
+    "category": "chase",
+    "background": "#1B2024",
+    "textColor": "#FFF4D8",
+    "palette": [
+      "#F39638",
+      "#F1DEB6",
+      "#D65B4D",
+      "#435056"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Bold orange alert panels, diagonal caution marks, open locator brackets and an abstract dial; no copied app screens or identifiers.",
+    "imagegenPrompt": "Create original miniature printable background art with a urgent, tactical, high-energy mood. Bold orange alert panels, diagonal caution marks, open locator brackets and an abstract dial; no copied app screens or identifiers. Use the palette #F39638, #F1DEB6, #D65B4D, #435056 over #1B2024. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "urgent, tactical, high-energy",
+    "tags": [
+      "pursuit",
+      "alert",
+      "countdown",
+      "chase"
+    ]
+  },
+  {
+    "id": "jungle-survival",
+    "label": "Jungle Survival",
+    "category": "chase",
+    "background": "#122C24",
+    "textColor": "#F1E3B6",
+    "palette": [
+      "#90A66D",
+      "#D4A750",
+      "#326246",
+      "#4B7663"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Original palm-frond clusters, a fictional dashed trail and a tiny compass diamond with broad foliage edges.",
+    "imagegenPrompt": "Create original miniature printable background art with a adventurous, humid, resourceful mood. Original palm-frond clusters, a fictional dashed trail and a tiny compass diamond with broad foliage edges. Use the palette #90A66D, #D4A750, #326246, #4B7663 over #122C24. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "adventurous, humid, resourceful",
+    "tags": [
+      "survival",
+      "jungle",
+      "route",
+      "expedition"
+    ]
+  },
+  {
+    "id": "stealth-topography",
+    "label": "Stealth Topography",
+    "category": "chase",
+    "background": "#172322",
+    "textColor": "#E2E9C9",
+    "palette": [
+      "#687B61",
+      "#CFAD61",
+      "#415C50",
+      "#52685A"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Isolated terrain contour islands, sparse survey crosses, angular translucent terrain fields and a short anonymous route.",
+    "imagegenPrompt": "Create original miniature printable background art with a quiet, tactical, concealed mood. Isolated terrain contour islands, sparse survey crosses, angular translucent terrain fields and a short anonymous route. Use the palette #687B61, #CFAD61, #415C50, #52685A over #172322. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "quiet, tactical, concealed",
+    "tags": [
+      "stealth",
+      "topography",
+      "navigation",
+      "tactical"
+    ]
+  },
+  {
+    "id": "ocean-depths",
+    "label": "Ocean Depths",
+    "category": "nature",
+    "background": "#0B3146",
+    "textColor": "#E3F8F3",
+    "palette": [
+      "#155C70",
+      "#A4DBE1",
+      "#3E9B91",
+      "#177B99"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Layered deep-blue water, widely spaced surface ripples, rising bubbles and original sea-grass silhouettes at the sides.",
+    "imagegenPrompt": "Create original miniature printable background art with a calm, immersive, flowing mood. Layered deep-blue water, widely spaced surface ripples, rising bubbles and original sea-grass silhouettes at the sides. Use the palette #155C70, #A4DBE1, #3E9B91, #177B99 over #0B3146. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "calm, immersive, flowing",
+    "tags": [
+      "ocean",
+      "underwater",
+      "waves",
+      "sea"
+    ]
+  },
+  {
+    "id": "koi-current",
+    "label": "Koi Current",
+    "category": "nature",
+    "background": "#193D45",
+    "textColor": "#F4E9D7",
+    "palette": [
+      "#EEE6D2",
+      "#D96647",
+      "#28373C",
+      "#5C9798"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Two original stylized koi near opposite corners with broad colored patches and elliptical current rings; no borrowed illustration.",
+    "imagegenPrompt": "Create original miniature printable background art with a balanced, graceful, flowing mood. Two original stylized koi near opposite corners with broad colored patches and elliptical current rings; no borrowed illustration. Use the palette #EEE6D2, #D96647, #28373C, #5C9798 over #193D45. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "balanced, graceful, flowing",
+    "tags": [
+      "koi",
+      "fish",
+      "water",
+      "calm"
+    ]
+  },
+  {
+    "id": "sakura-mist",
+    "label": "Sakura Mist",
+    "category": "nature",
+    "background": "#F2E8E7",
+    "textColor": "#443647",
+    "palette": [
+      "#E9A3B4",
+      "#FBE4E4",
+      "#6F565C",
+      "#D39D77"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Original branching stems and five-petal blossom clusters in pink and cream; a few drifting petals leave the center quiet.",
+    "imagegenPrompt": "Create original miniature printable background art with a gentle, airy, springlike mood. Original branching stems and five-petal blossom clusters in pink and cream; a few drifting petals leave the center quiet. Use the palette #E9A3B4, #FBE4E4, #6F565C, #D39D77 over #F2E8E7. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "gentle, airy, springlike",
+    "tags": [
+      "sakura",
+      "cherry blossoms",
+      "spring",
+      "floral"
+    ]
+  },
+  {
+    "id": "alpine-dawn",
+    "label": "Alpine Dawn",
+    "category": "nature",
+    "background": "#334C5A",
+    "textColor": "#FFF2D6",
+    "palette": [
+      "#E8E9DB",
+      "#F0B16C",
+      "#6D8D9A",
+      "#28464A"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Layered mountain silhouettes, simple snow shapes, a partial warm sun and sparse evergreen trees; no identifiable landscape.",
+    "imagegenPrompt": "Create original miniature printable background art with a fresh, expansive, serene mood. Layered mountain silhouettes, simple snow shapes, a partial warm sun and sparse evergreen trees; no identifiable landscape. Use the palette #E8E9DB, #F0B16C, #6D8D9A, #28464A over #334C5A. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "fresh, expansive, serene",
+    "tags": [
+      "alpine",
+      "mountains",
+      "dawn",
+      "outdoors"
+    ]
+  },
+  {
+    "id": "desert-dunes",
+    "label": "Desert Dunes",
+    "category": "nature",
+    "background": "#79554C",
+    "textColor": "#FFF0D2",
+    "palette": [
+      "#C58C62",
+      "#F2BC78",
+      "#A4664E",
+      "#9A6E5B"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Four broad flowing dune planes beneath a partial sun, fine crest highlights and one small original cactus silhouette.",
+    "imagegenPrompt": "Create original miniature printable background art with a warm, spacious, contemplative mood. Four broad flowing dune planes beneath a partial sun, fine crest highlights and one small original cactus silhouette. Use the palette #C58C62, #F2BC78, #A4664E, #9A6E5B over #79554C. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "warm, spacious, contemplative",
+    "tags": [
+      "desert",
+      "dunes",
+      "sand",
+      "warm"
+    ]
+  },
+  {
+    "id": "frost-crystal",
+    "label": "Frost Crystal",
+    "category": "nature",
+    "background": "#153447",
+    "textColor": "#EFFAFF",
+    "palette": [
+      "#DBF4F3",
+      "#A3E5F3",
+      "#4A879D",
+      "#8AB7C4"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Original six-branch frost crystals and faceted edge bands; broad geometry with sparse cold starbursts.",
+    "imagegenPrompt": "Create original miniature printable background art with a crisp, quiet, wintry mood. Original six-branch frost crystals and faceted edge bands; broad geometry with sparse cold starbursts. Use the palette #DBF4F3, #A3E5F3, #4A879D, #8AB7C4 over #153447. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "crisp, quiet, wintry",
+    "tags": [
+      "winter",
+      "frost",
+      "snowflakes",
+      "crystal"
+    ]
+  },
+  {
+    "id": "solar-flare",
+    "label": "Solar Flare",
+    "category": "abstract",
+    "background": "#2C1424",
+    "textColor": "#FFECCC",
+    "palette": [
+      "#F26832",
+      "#FFC14E",
+      "#E84966",
+      "#813C59"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Off-edge solar disks, broad curving flare loops and sparse sparks; no photographic assets or realistic emission claim.",
+    "imagegenPrompt": "Create original miniature printable background art with a radiant, intense, cosmic mood. Off-edge solar disks, broad curving flare loops and sparse sparks; no photographic assets or realistic emission claim. Use the palette #F26832, #FFC14E, #E84966, #813C59 over #2C1424. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "radiant, intense, cosmic",
+    "tags": [
+      "solar",
+      "sun",
+      "flare",
+      "energy"
+    ]
+  },
+  {
+    "id": "retro-arcade",
+    "label": "Retro Arcade",
+    "category": "playful",
+    "background": "#21163C",
+    "textColor": "#F6F1FF",
+    "palette": [
+      "#F06BB7",
+      "#60D8DF",
+      "#8E75D6",
+      "#F2C877"
+    ],
+    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
+    "motifRule": "Original pixel diamonds, small abstract block clusters and a perspective wireframe floor; no game characters or recognizable sprites.",
+    "imagegenPrompt": "Create original miniature printable background art with a nostalgic, playful, energetic mood. Original pixel diamonds, small abstract block clusters and a perspective wireframe floor; no game characters or recognizable sprites. Use the palette #F06BB7, #60D8DF, #8E75D6, #F2C877 over #21163C. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
+    "mood": "nostalgic, playful, energetic",
+    "tags": [
+      "retro",
+      "arcade",
+      "pixels",
+      "grid"
+    ]
+  }
+]

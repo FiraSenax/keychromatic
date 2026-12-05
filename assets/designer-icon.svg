@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Personalisierte Druckgestaltung</title>
+  <desc>Original geometric interface symbol for the independent designer.</desc>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="#21112D"/>
+  <rect x="10" y="24" width="44" height="25" rx="5" fill="#4A2359" stroke="#FF3297" stroke-width="2"/>
+  <circle cx="19" cy="36.5" r="4.5" fill="#21112D" stroke="#2AE1DA" stroke-width="2"/>
+  <path d="M29 32h17M29 37h13M29 42h17" fill="none" stroke="#FFF5FD" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M15 20Q16 10 25 12Q24 20 15 20ZM39 21Q43 10 53 13Q49 22 39 21Z" fill="#2AE1DA"/>
+  <g fill="#FF3297"><circle cx="32" cy="12" r="3.5"/><circle cx="36" cy="15" r="3.5"/><circle cx="34.5" cy="19.5" r="3.5"/><circle cx="29.5" cy="19.5" r="3.5"/><circle cx="28" cy="15" r="3.5"/></g>
+  <circle cx="32" cy="16.3" r="2.3" fill="#FFD166"/>
+</svg>

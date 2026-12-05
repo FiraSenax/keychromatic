@@ -1,0 +1,2 @@
+# Python >= 3.10. HarfBuzz and local static fonts are separate system resources.
+fonttools==4.61.1

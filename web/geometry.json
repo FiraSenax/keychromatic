@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "profile": "yubikey-5c-nfc-project-panel-v1",
+  "units": "mm",
+  "panel": { "width": 32, "height": 17, "cornerRadius": 1 },
+  "hole": { "x": 4.6, "y": 8.5, "radius": 3 },
+  "frontTouch": { "x": 17.8, "y": 8.5, "radius": 6 },
+  "placement": { "x": 0.5, "y": 0.5, "orientation": "keyring-left-usb-c-right" },
+  "raster": { "width": 1512, "height": 803, "dpi": 1200 },
+  "overallReference": { "length": 45, "width": 18 },
+  "geometryProfiles": {
+    "original-v1": {
+      "id": "yubikey-project-original-v1",
+      "hole": { "x": 4.6, "y": 8.5, "radius": 3 },
+      "status": "original-project-layout",
+      "provenance": "Preserved original rear layout. Front production still requires actual-key alignment."
+    },
+    "scan-v2": {
+      "id": "yubikey-shared-body-scan-v2-candidate",
+      "hole": { "x": 4.0, "y": 8.5, "radius": 3 },
+      "status": "provisional-scan-derived",
+      "provenance": "Candidate shared frame inferred from a supplied alignment screenshot. Screenshot scale and actual fit must be established before production. It is not a manufacturer drawing."
+    }
+  },
+  "frontProfiles": {
+    "standard": {
+      "id": "yubikey-standard-contact-v1",
+      "contact": { "x": 17.8, "y": 8.5, "radius": 6 },
+      "extraExclusions": [],
+      "textZone": { "centerX": 28.1, "maxWidth": 14.8, "maxHeight": 5.0 },
+      "status": "requires-actual-key-fit",
+      "provenance": "Original 12 mm touch-contact clearance; this is a protected diameter, not the metal contact's diameter."
+    },
+    "bio": {
+      "id": "yubikey-bio-contact-scan-v1-candidate",
+      "contact": { "x": 17.8, "y": 8.5, "radius": 8 },
+      "extraExclusions": [{ "x": 27.0, "y": 7.0, "width": 4.5, "height": 3.0, "cornerRadius": 0.6 }],
+      "textZone": { "centerX": 8.4, "maxWidth": 14.8, "maxHeight": 1.9 },
+      "status": "provisional-scan-derived",
+      "provenance": "Provisional 16 mm sensor/metal-bezel clearance plus a conservative protected area for both functional LED windows. These are keep-clear design regions, not factory dimensions. Use only with scan-v2 and check the actual key before production."
+    }
+  },
+  "provenance": {
+    "overallDimensions": "Manufacturer-published overall dimensions, including the connector; not a print-area specification.",
+    "back": "Project-accepted rear layout and clearance; interior coordinates were derived from the official rear reference photo. Acceptance of the design is not a manufacturer measurement or a physical print test.",
+    "front": "Original standard contact clearance is photo-derived. The provisional scan-v2/Bio extension uses a 16 mm sensor-and-bezel exclusion plus a protected region for both LED windows. Screenshot-derived dimensions assume an unchanged 32 x 17 mm import; scale and actual fit must be established before production.",
+    "clearances": "The 6 mm ring exclusion, 12 mm standard contact exclusion, 16 mm Bio sensor/bezel exclusion and Bio LED rectangle are design keep-clear regions, not manufacturer-published component dimensions.",
+    "certification": "Independent design profile; not a manufacturer-certified dieline.",
+    "sources": [
+      "https://www.yubico.com/product/yubikey-5c-nfc/",
+      "https://developers.yubico.com/Developer_Program/Guides/yk5cnfc.png",
+      "https://developers.yubico.com/Developer_Program/Guides/YubiKey_Hardware.html",
+      "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-bio-specifics.html#leds"
+    ]
+  }
+}
