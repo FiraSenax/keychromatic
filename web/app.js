@@ -238,6 +238,8 @@ function localEndpoint() {
   try { url = new URL($('ai-endpoint').value.trim()); } catch { throw new Error('Bitte eine gültige lokale Adresse angeben.'); }
   if (!['http:', 'https:'].includes(url.protocol) || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || url.username || url.password) throw new Error('Die KI-Verbindung muss auf deinem Rechner liegen: localhost, 127.0.0.1 oder [::1].');
   if (url.search || url.hash) throw new Error('Die lokale Basisadresse darf keine Suchparameter enthalten.');
+  // Use the loopback hostname for IPv6, since CSP host sources cannot name IPv6 literals.
+  if (url.hostname === '[::1]') url.hostname = 'localhost';
   return url.href.replace(/\/$/, '');
 }
 function aiHeaders() { const token = $('ai-token').value.trim(); return { Accept: 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }; }

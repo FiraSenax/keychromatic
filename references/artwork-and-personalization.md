@@ -91,15 +91,15 @@ Deliver Color PNG/SVG and, when needed, the separate White and Varnish coverage 
 
 ## Local runtime setup
 
-Reuse the provided runtime when its dependencies are already available. For a standalone environment, use **Node.js 20.9 or newer** and **Python 3.10 or newer**. The pinned direct dependencies are recorded in `package.json` and `requirements.txt`.
+Reuse the provided runtime when its dependencies are already available. For a standalone environment, use **Node.js 22 or newer** and **Python 3.11 or newer**. The pinned direct dependencies are recorded in `package.json` and `requirements.txt`.
 
 Example setup in a POSIX shell:
 
 ```sh
-npm install
+npm ci --ignore-scripts
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
 node scripts/render.cjs --help
 ```
 

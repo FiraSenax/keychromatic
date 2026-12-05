@@ -32,36 +32,8 @@ fs.writeFileSync(path.join(root, 'web/geometry.json'), geometryBytes);
 fs.writeFileSync(path.join(root, 'docs/style-gallery.svg'), gallerySvg());
 
 if (args.includes('--site')) {
-  const destination = path.join(root, '_site');
-  // Only this generated, fixed subdirectory is replaced.
-  fs.rmSync(destination, { recursive: true, force: true });
-  fs.mkdirSync(destination, { recursive: true });
-  const allowed = [
-    'index.html', 'web/app.js', 'web/styles.css', 'web/render-core.js',
-    'web/export-utils.js', 'web/catalog.json', 'web/geometry.json',
-    'assets/designer-icon.svg', 'docs/style-gallery.svg', 'LICENSE', 'README.md',
-  ];
-  for (const optional of ['docs/local-ai.md', 'docs/local-ai.html', 'docs/guide.html', 'docs/privacy.html']) {
-    if (fs.existsSync(path.join(root, optional))) allowed.push(optional);
-  }
-  for (const relative of allowed) {
-    const source = path.join(root, relative);
-    if (!fs.statSync(source).isFile() || fs.lstatSync(source).isSymbolicLink()) throw new Error(`Not a regular source file: ${relative}`);
-    const target = path.join(destination, relative);
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.copyFileSync(source, target);
-  }
-  const repository = process.env.GITHUB_REPOSITORY;
-  if (repository && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
-    const indexPath = path.join(destination, 'index.html');
-    const index = fs.readFileSync(indexPath, 'utf8').replace(
-      '<meta name="repository-url" content="">',
-      `<meta name="repository-url" content="https://github.com/${repository}">`,
-    );
-    fs.writeFileSync(indexPath, index);
-  }
-  fs.writeFileSync(path.join(destination, '.nojekyll'), '');
-  console.log(`Static Pages build: ${allowed.length} files, ${styles.length} styles. No local AI server or private files are deployed.`);
+  const digest = require('./site-integrity.cjs').build(root);
+  console.log('Static Pages manifest SHA-256: ' + digest);
 } else {
   console.log(`Browser assets generated from ${styles.length} original style recipes.`);
 }

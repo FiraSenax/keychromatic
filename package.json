@@ -5,7 +5,7 @@
   "description": "Independent YubiKey UV-print designer with 50 original moods, optional key numbers, fixed profiles and white/varnish masks.",
   "license": "MIT",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22"
   },
   "scripts": {
     "render": "node scripts/render.cjs",
@@ -16,10 +16,16 @@
     "local": "node scripts/build_web.cjs && node local-ai/server.cjs",
     "test:web": "node tests/test_web_core.cjs",
     "test:local-ai": "node local-ai/test_server.cjs",
-    "offline": "node scripts/build_web.cjs && node scripts/build_standalone.cjs"
+    "offline": "node scripts/build_web.cjs && node scripts/build_standalone.cjs",
+    "test:browser": "node tests/browser.mjs",
+    "verify:site": "node scripts/site-integrity.cjs",
+    "test:site": "node --test tests/site-integrity.cjs"
   },
   "dependencies": {
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
 }

@@ -21,8 +21,8 @@ Names such as Matrix, The Lord of the Rings or Manhunt may appear in the skill's
 | Component | Role | License scope |
 | --- | --- | --- |
 | This project's original files | Renderer, recipes, documentation and schematic masks | MIT, as stated in `LICENSE` |
-| `sharp` 0.35.5 | SVG/PNG rendering and raster validation | Apache-2.0; retain its applicable upstream notices when distributing it |
-| `fonttools` 4.61.1 | Reading local fonts and exporting glyph outlines | MIT; its upstream license remains separate |
+| `sharp` 0.35.6 | SVG/PNG rendering and raster validation | Apache-2.0; retain its applicable upstream notices when distributing it |
+| `fonttools` 4.69.1 | Reading local fonts and exporting glyph outlines | MIT; its upstream license remains separate |
 | HarfBuzz, native image libraries and other installed dependencies | Runtime shaping and image processing | Their respective upstream licenses; this project's MIT License does not replace them |
 | Locally selected fonts | Glyphs used in private job output | The selected font's own terms |
 | User-installed ComfyUI and checkpoints | Optional local background generation | Their own software/model licenses and output terms; no weights or third-party workflows are bundled |

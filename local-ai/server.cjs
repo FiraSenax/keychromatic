@@ -3,6 +3,8 @@
 
 // Original local-only ComfyUI bridge. MIT. No cloud API or model weights bundled.
 const http = require('node:http');
+const {files, csp} = require('../scripts/site-policy.cjs');
+const publicPaths = new Map(files.map(name => ['/' + name, name]));
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
@@ -174,6 +176,9 @@ function createBridge(options = {}) {
       res.setHeader('Access-Control-Allow-Origin',origin);
       res.setHeader('Vary','Origin');
     }
+    res.setHeader('Content-Security-Policy', csp + "; frame-ancestors 'none'");
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','no-referrer');
     return origin;
@@ -189,19 +194,15 @@ function createBridge(options = {}) {
     try { name = decodeURIComponent(url.pathname); } catch { throw new HttpError(400,'Invalid file path.'); }
     if (name==='/' || name==='/index.html') name='/index.html';
     const ext = path.extname(name).toLowerCase();
-    const allowed = name==='/index.html' || name==='/LICENSE' || name==='/README.md' ||
-      name==='/docs/guide.html' || name==='/docs/local-ai.html' ||
-      (/^\/web\//.test(name) && ['.js','.css','.json','.svg','.png','.webp','.woff2','.ttf'].includes(ext)) ||
-      (/^\/assets\//.test(name) && ['.svg','.png','.webp','.woff2','.ttf'].includes(ext)) ||
-      (/^\/docs\//.test(name) && ['.md','.svg','.png','.webp'].includes(ext));
-    if (!allowed || name.includes('\\') || name.split('/').some(part=>part.startsWith('.'))) throw new HttpError(404,'File not found.');
-    const filename = path.resolve(root,`.${name}`);
+    const relative = publicPaths.get(name);
+    if (!relative) throw new HttpError(404,'File not found.');
+    const realRoot = await fsp.realpath(root);
+    const filename = path.join(realRoot, relative);
     let real;
     try { real = await fsp.realpath(filename); } catch { throw new HttpError(404,'File not found.'); }
-    const realRoot = await fsp.realpath(root);
-    if (!real.startsWith(realRoot+path.sep)) throw new HttpError(404,'File not found.');
+    if (real !== filename) throw new HttpError(404,'File not found.');
     const stat = await fsp.stat(real);
-    if (!stat.isFile() || stat.size > 25*1024*1024) throw new HttpError(404,'File not found.');
+    if (!stat.isFile() || stat.nlink !== 1 || stat.size > 25*1024*1024) throw new HttpError(404,'File not found.');
     res.writeHead(200,{'Content-Type':mime[ext] || 'text/plain; charset=utf-8','Content-Length':stat.size,'Cache-Control':'no-cache'});
     if (req.method==='HEAD') { res.end(); return; }
     fs.createReadStream(real).on('error',()=>res.destroy()).pipe(res);

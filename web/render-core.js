@@ -436,8 +436,11 @@ export async function runBrowserSelfTest() {
     }
   }
   const preview = await renderPreview(config), exported = await exportJob(config, 'png');
+  const previewBytes = withPngDpi(dataUrlBytes(preview.dataUrl));
+  const exportedBytes = new Uint8Array(await exported.blob.arrayBuffer());
+  assert(previewBytes.length === exportedBytes.length && previewBytes.every((b,i) => b === exportedBytes[i]), 'Preview and exported PNG bytes differ: ' + previewBytes.length + ', ' + exportedBytes.length);
   const exportedImage = await imageFromUrl(`data:image/png;base64,${bytesBase64(new Uint8Array(await exported.blob.arrayBuffer()))}`);
-  const target = canvas(); target.getContext('2d').drawImage(exportedImage, 0, 0);
+  const target = canvas(); target.getContext('2d', {willReadFrequently:true}).drawImage(exportedImage, 0, 0);
   const exportedPixels = target.getContext('2d').getImageData(0, 0, 1512, 803).data;
   const previewImage = await imageFromUrl(preview.dataUrl); target.getContext('2d').clearRect(0, 0, 1512, 803); target.getContext('2d').drawImage(previewImage, 0, 0);
   const previewPixels = target.getContext('2d').getImageData(0, 0, 1512, 803).data;

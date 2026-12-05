@@ -91,7 +91,12 @@ async function main() {
     const health=await (await fetch(base+'/v1/health',{headers:auth})).json();
     assert.equal(health.available,true);assert.equal(health.models[0].id,'example-sdxl.safetensors');
     assert(!JSON.stringify(health).includes(token));
-    assert.equal((await fetch(base+'/')).status,200);
+    const page = await fetch(base+'/');
+    assert.equal(page.status,200);
+    assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+    assert.equal(page.headers.get('referrer-policy'), 'no-referrer');
+    await fs.writeFile(path.join(tmp,'web','draft.json'), '{}');
+    assert.equal((await fetch(base+'/web/draft.json')).status,404);
     assert.equal((await fetch(base+'/web/app.js')).status,200);
     for (const name of ['guide.html','local-ai.html']) {
       const help=await fetch(base+'/docs/'+name);

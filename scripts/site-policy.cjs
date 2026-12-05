@@ -1,0 +1,30 @@
+'use strict';
+
+// These paths are the entire distributable app on both server types.
+const files = Object.freeze([
+  'LICENSE',
+  'assets/designer-icon.svg',
+  'docs/guide.html',
+  'docs/local-ai.html',
+  'docs/local-ai.md',
+  'docs/style-gallery.svg',
+  'index.html',
+  'web/app.js',
+  'web/catalog.json',
+  'web/export-utils.js',
+  'web/geometry.json',
+  'web/render-core.js',
+  'web/styles.css',
+]);
+const csp = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data: blob:",
+  "connect-src 'self' http://127.0.0.1:* http://localhost:* https://127.0.0.1:* https://localhost:*",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "object-src 'none'",
+  "worker-src 'none'",
+].join('; ');
+module.exports = { files, csp };

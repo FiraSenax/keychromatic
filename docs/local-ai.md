@@ -8,7 +8,7 @@ The optional bridge connects the designer to **your local ComfyUI**. It uses sta
 
 1. Install and start [ComfyUI using its official instructions](https://docs.comfy.org/installation/system_requirements). Keep its server on the loopback address, normally `http://127.0.0.1:8188`.
 2. Install a **standard SDXL or SD 1.5 checkpoint** compatible with `CheckpointLoaderSimple`. Model files are separate downloads with their own licenses. This project does not bundle or automatically download model weights.
-3. Install Node.js 20.9 or newer. In the downloaded repository, run:
+3. Install Node.js 22 or newer. In the downloaded repository, run:
 
    ```sh
    npm run local
