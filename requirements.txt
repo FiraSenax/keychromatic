@@ -1,2 +1,3 @@
-# Python >= 3.10. HarfBuzz and local static fonts are separate system resources.
-fonttools==4.61.1
+# Python >= 3.11. Pin the portable wheel for every platform.
+fonttools==4.69.1 \
+    --hash=sha256:20e9dfac71694d9eeae48bb53c877bdf43b914794d69a769940728a1929cc835

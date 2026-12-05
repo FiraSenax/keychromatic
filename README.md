@@ -1,5 +1,7 @@
 # KeyChromatic Studio
 
+[**Open the studio**](https://firasenax.github.io/keychromatic/) · [Verify this deployment](docs/deployment.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
 **Turn a name and a mood into fixed-size UV-print artwork.**
 
 A browser studio, guided agent skill and local renderer for personalizing security keys, primarily **YubiKey 5C NFC** with the **xTool O1 Omni Printer**. Choose from **50 original styles**, add a name, optionally number a set, and export artwork with the keyring, contact and other protected areas already excluded. Optional image generation runs on **your own machine** through a local ComfyUI installation.
@@ -81,8 +83,8 @@ The skill collects the missing choices, selects an appropriate style, establishe
 
 ### Requirements
 
-- Node.js **20.9 or newer**.
-- Python **3.10 or newer**, available as `python3`.
+- Node.js **22 or newer**.
+- Python **3.11 or newer**, available as `python3`.
 - The dependencies in [`package.json`](package.json) and [`requirements.txt`](requirements.txt).
 - An installed static TTF/OTF font containing the requested characters. The default discovery tries DejaVu Sans or Liberation Sans; use `--font` for another local font.
 - A system HarfBuzz library for complex-script shaping. The fallback rejects unsupported shaping rather than substituting letters.
@@ -92,10 +94,10 @@ The following commands use a POSIX shell. They do not establish tested Windows s
 From your local clone of this repository:
 
 ```sh
-npm install
+npm ci --ignore-scripts
 python3 -m venv .venv
 . .venv/bin/activate
-python3 -m pip install -r requirements.txt
+python3 -m pip install --require-hashes --only-binary=:all: -r requirements.txt
 
 node scripts/render.cjs --help
 ```
@@ -221,7 +223,7 @@ npm test
 
 The checks cover the fixed geometry, transparent exclusions, front/back confirmation rules, Unicode lettering and numbering behavior. See the scripts for the exact checks included in the current version.
 
-Build the static site with `npm run build`; the deployable files are in `_site`.
+Build the static site with `npm run build`. The files in `_site` include a SHA-256 manifest. See [Contributing](CONTRIBUTING.md) for browser and integrity tests and [deployment verification](docs/deployment.md) for independent checks.
 The included GitHub Actions workflow verifies the project and deploys this directory
 from `main`. In the repository's **Settings → Pages**, choose **GitHub Actions** as
 the source. The build uses `GITHUB_REPOSITORY` to populate the source-code link and
