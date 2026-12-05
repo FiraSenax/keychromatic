@@ -167,6 +167,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -176,10 +177,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check that this revision is still current
-        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          head=$(curl --fail --silent --show-error --max-time 15 --retry 2 \
-            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/git/ref/heads/main" | jq -er '.object.sha')
+          head=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')
           test "$head" = "$GITHUB_SHA"
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
