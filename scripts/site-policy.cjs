@@ -13,6 +13,8 @@ const files = Object.freeze([
     if(!/^[a-z][a-z0-9-]{0,40}$/.test(id)) throw new Error('Invalid illustration id');
     return 'assets/plates/'+id+'.jpg';
   }),
+  'web/i18n.js',
+  'web/guide.js',
   'web/brush.js',
   'web/app.js',
   'web/catalog.json',

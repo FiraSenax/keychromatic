@@ -1,6 +1,6 @@
 {
   "name": "yubikey-5c-nfc-designer",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "KeyChromatic Studio for personalized UV and laser artwork with fixed profiles, illustrated plates and separate brush lettering.",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "scripts": {
     "render": "node scripts/render.cjs",
     "gallery": "node scripts/styles.cjs --gallery",
-    "test": "node scripts/test_geometry.cjs && node scripts/test_numbering.cjs && node scripts/test_styles.cjs && node tests/atelier.mjs && node scripts/test_laser.cjs && node tests/test_web_core.cjs && node scripts/test_web_state.mjs && node local-ai/test_server.cjs && node scripts/test_standalone.cjs",
+    "test": "node scripts/test_geometry.cjs && node scripts/test_numbering.cjs && node scripts/test_styles.cjs && node tests/atelier.mjs && node tests/languages.mjs && node scripts/test_laser.cjs && node tests/test_web_core.cjs && node scripts/test_web_state.mjs && node local-ai/test_server.cjs && node scripts/test_standalone.cjs",
     "build": "node scripts/build_web.cjs --site",
     "build:catalog": "node scripts/build_web.cjs",
     "local": "node scripts/build_web.cjs && node local-ai/server.cjs",

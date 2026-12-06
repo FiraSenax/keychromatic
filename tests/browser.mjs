@@ -1,3 +1,7 @@
+import os from 'node:os';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {checkLanguages} from './browser-languages.mjs';
 // Isolate the built app on a loopback origin under a project subpath.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -21,7 +25,7 @@ for (const f of policy.files) {
 }
 routes.set(prefix, routes.get(prefix+'index.html'));
 const server = http.createServer((req,res) => {
-  const asset = routes.get(req.url);
+  const asset = routes.get(req.url.split('?')[0]);
   if (!asset) return res.writeHead(404).end();
   res.writeHead(200, {'Content-Type':asset[0]}).end(asset[1]);
 });
@@ -31,7 +35,7 @@ let browser;
 try {
   browser = await chromium.launch({channel:'chrome'});
   console.log('Chrome ' + browser.version() + ', site SHA-256 ' + digest);
-  const context = await browser.newContext({serviceWorkers:'block', viewport:{width:1440,height:960}});
+  const context = await browser.newContext({locale:'de-DE',serviceWorkers:'block', viewport:{width:1440,height:960}});
   const problems = [];
   await context.route('**/*', route => {
     if (route.request().url().startsWith(url)) return route.continue();
@@ -53,6 +57,7 @@ try {
   assert.equal(await page.locator('.style-card').count(), 122);
   assert.equal(await page.locator('#geometry-select').inputValue(), 'scan-v2');
   assert(await page.locator('#export-zip').isDisabled());
+  await checkLanguages(page,url);
   assert(await page.locator('#number-fields').isHidden());
   assert.equal(await page.locator('#font-select').inputValue(),'brush');
   // Sample actual selection images after decoding, including both ring profiles.
@@ -170,6 +175,27 @@ try {
     await page.goto(url + route);
     if (!route) await page.locator('#key-preview').waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), route + ' overflows viewport');
+  }
+  const offline=await mkdtemp(path.join(os.tmpdir(),'keychromatic-offline-'));
+  const portable=await browser.newContext({locale:'sv-SE',offline:true});
+  try{
+    const file=path.join(offline,'studio.html');
+    execFileSync(process.execPath,[path.join(root,'scripts/build_standalone.cjs'),'--out',file]);
+    const p=await portable.newPage();
+    p.on('pageerror',err=>problems.push(err.message));
+    await p.goto(pathToFileURL(file).href);
+    await p.locator('#key-preview').waitFor();
+    assert.equal(await p.locator('#language-select').inputValue(),'sv');
+    assert.equal(await p.locator('#artwork-title').innerText(),'Hibiskusnatt');
+    await p.locator('#language-select').selectOption('es');
+    assert.equal(await p.locator('#artwork-title').innerText(),'Noche de hibiscos');
+    await p.locator('[data-mode=laser]').click();
+    await p.locator('#key-preview:not(.updating)').waitFor();
+    assert.equal(await p.locator('.style-card').count(),28);
+    console.log('PASS: Offline HTML, language detection, illustration and laser mode in Chrome.');
+  }finally{
+    await portable.close();
+    await rm(offline,{force:true,recursive:true});
   }
   assert.deepEqual(problems, []);
   console.log('PASS: Project privacy, fit reset, 390px layout and same-origin requests.');

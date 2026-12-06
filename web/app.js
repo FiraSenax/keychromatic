@@ -1,3 +1,4 @@
+import { t, currentLanguage, localNumber, bindLanguage, searchTerms } from './i18n.js';
 import { profileFor, expandLabels, checkLettering, loadAssets, normalizeConfig, renderPreview, exportJob, exportCalibration, serializeProject, parseProject } from './render-core.js';
 
 const $ = id => document.getElementById(id);
@@ -104,15 +105,15 @@ function renderCategories() {
   for(const category of featured){
     const button=document.createElement('button');button.type='button';
     button.className='category-button'+(category===ui.category?' active':'');
-    button.dataset.category=category;button.textContent=category==='all'?'Alle':category==='Vampir & Goth'?'Goth':category;
-    button.setAttribute('aria-label',category==='all'?'Alle Motive':category);
+    button.dataset.category=category;button.textContent=category==='all'?t('Alle'):category==='Vampir & Goth'?t('Goth'):t(category);
+    button.setAttribute('aria-label',category==='all'?t('Alle Motive'):t(category));
     button.setAttribute('aria-pressed',String(category===ui.category));
     button.addEventListener('click',()=>{ui.category=category;resetGrid();document.querySelector('[data-category="'+category+'"]')?.focus({preventScroll:true})});
     fragment.append(button);
   }
-  const sel=document.createElement('select');sel.id='category-more';sel.setAttribute('aria-label','Weitere Motivgruppen');
+  const sel=document.createElement('select');sel.id='category-more';sel.setAttribute('aria-label',t('Weitere Motivgruppen'));
   sel.className='more-categories'+(!featured.includes(ui.category)?' active':'');
-  for(const cat of ['all',...all.filter(c=>!featured.includes(c)).sort((a,b)=>a.localeCompare(b,'de'))])sel.add(new Option(cat==='all'?'Mehr':cat,cat));
+  for(const cat of ['all',...all.filter(c=>!featured.includes(c)).sort((a,b)=>t(a).localeCompare(t(b),currentLanguage()))])sel.add(new Option(cat==='all'?t('Mehr'):t(cat),cat));
   sel.value=featured.includes(ui.category)?'all':ui.category;
   sel.addEventListener('change',()=>{ui.category=sel.value;resetGrid();$('category-more').focus({preventScroll:true})});
   fragment.append(sel);$('style-categories').replaceChildren(fragment);
@@ -125,29 +126,29 @@ function syncAtelier(){
   document.body.dataset.process=state.mode;
   $('font-select').disabled=Boolean(state.lettering);
   $('remove-lettering').hidden=!state.lettering;
-  $('add-lettering').textContent=state.lettering?'Schriftzug ersetzen':'Eigenen Schriftzug laden';
+  $('add-lettering').textContent=state.lettering?t('Schriftzug ersetzen'):t('Eigenen Schriftzug laden');
   $('lettering-state').hidden=!state.lettering;
-  $('lettering-state').textContent=state.lettering?'Schriftbild für „'+state.lettering.text+'“ aktiv. Bitte Schreibweise prüfen.':'';
+  $('lettering-state').textContent=state.lettering?t('Schriftbild für „{0}“ aktiv. Bitte Schreibweise prüfen.',state.lettering.text):'';
   $('text-color').closest('label').hidden=laser;
-  $('lettering-title').textContent=laser?'Schrift & Gravur':'Schrift & Finish';
-  $('export-zip').querySelector('span').textContent=laser?'Laserpaket laden':'Druckpaket laden';
-  $('view-print').textContent=laser?'Platzierung':'Motiv';
-  $('view-hardware').textContent=laser?'Laserdatei':'Am Key';
+  $('lettering-title').textContent=laser?t('Schrift & Gravur'):t('Schrift & Finish');
+  $('export-zip').querySelector('span').textContent=laser?t('Laserpaket laden'):t('Druckpaket laden');
+  $('view-print').textContent=laser?t('Platzierung'):t('Motiv');
+  $('view-hardware').textContent=laser?t('Laserdatei'):t('Am Key');
   $('preview-stage').dataset.view=laser?'print':ui.view;
   $('key-wrap').dataset.profile=state.geometryProfile;
   const native=!state.artDataUrl&&!!style?.laserBody;
   for(const id of ['laser-threshold','laser-dither'])$(id).closest('label').hidden=!!native;
-  $('codex-subtitle').textContent=laser?'Silhouetten & Schriftzüge':'Neue Bilder & Schriftzüge';
+  $('codex-subtitle').textContent=laser?t('Silhouetten & Schriftzüge'):t('Neue Bilder & Schriftzüge');
   $('local-option').hidden=laser;
-  $('archive-label').textContent=laser?'SCHWARZ AUF WEISS':'KOLLEKTION  /  01';
-  $('archive-heading').textContent=laser?'Gravurarchiv':'Motivarchiv';
-  $('archive-note').textContent=laser?'Zeichnungen für die Gravur':'Illustrationen & Grafik';
-  $('sheet-kind').textContent=laser?'GRAVUR':state.artDataUrl?'EIGENES BILD':style?.plate?'ILLUSTRATION':'GRAFIK';
+  $('archive-label').textContent=laser?t('SCHWARZ AUF WEISS'):t('KOLLEKTION  /  01');
+  $('archive-heading').textContent=laser?t('Gravurarchiv'):t('Motivarchiv');
+  $('archive-note').textContent=laser?t('Zeichnungen für die Gravur'):t('Illustrationen & Grafik');
+  $('sheet-kind').textContent=laser?t('GRAVUR'):state.artDataUrl?t('EIGENES BILD'):style?.plate?t('ILLUSTRATION'):t('GRAFIK');
   const catalog=activeCatalog(), i=catalog.findIndex(s=>s.id===state.styleId);
-  $('sheet-id').textContent=state.artDataUrl||i<0?'EIGENES BLATT':'BLATT '+String(i+1).padStart(3,'0');
-  $('artwork-title').textContent=state.artDataUrl?'Eigenes Motiv':style?.label||'Hibiskusnacht';
-  $('artwork-group').textContent=state.artDataUrl?'Import':style?categoryOf(style):'Florales';
-  $('brief-sample').textContent=laser?'z. B. zwei ausgebreitete Fledermausflügel':'z. B. schwarzer Samt, silberne Falter, weiche Pinselschrift';
+  $('sheet-id').textContent=state.artDataUrl||i<0?t('EIGENES BLATT'):t('BLATT {0}',String(i+1).padStart(3,'0'));
+  $('artwork-title').textContent=state.artDataUrl?t('Eigenes Motiv'):t(style?.label||'Hibiskusnacht');
+  $('artwork-group').textContent=state.artDataUrl?t('Import'):t(style?categoryOf(style):'Florales');
+  $('brief-sample').textContent=laser?t('z. B. zwei ausgebreitete Fledermausflügel'):t('z. B. schwarzer Samt, silberne Falter, weiche Pinselschrift');
 }
 function renderRelated(){
   const all=sequence().filter(s=>s.id!==state.styleId);
@@ -158,7 +159,7 @@ function renderRelated(){
     const s=all[(start+n)%all.length];
     const b=document.createElement('button');b.type='button';b.className='related-card';
     const image=document.createElement('img');image.src=thumbnail(s);image.alt='';
-    const label=document.createElement('span');label.textContent=s.label;
+    const label=document.createElement('span');label.textContent=t(s.label);
     b.append(image,label);b.addEventListener('click',()=>chooseStyle(s));fragment.append(b);
   }
   $('related-row').replaceChildren(fragment);$('related').hidden=!all.length;
@@ -167,19 +168,19 @@ function renderStyleGrid() {
   const query = normalizedSearch(ui.search), aliases = Object.entries(SEARCH_ALIASES).filter(([alias]) => query.length >= 3 && (query.includes(alias) || alias.includes(query))).flatMap(([, ids]) => ids);
   const styles = activeCatalog().filter(style => {
     if (ui.category !== 'all' && categoryOf(style) !== ui.category) return false;
-    const haystack = normalizedSearch([style.id, style.label, style.mood, categoryLabel(categoryOf(style)), ...(style.tags || [])].join(' '));
+    const haystack = normalizedSearch([style.id, style.label, t(style.label), style.mood, categoryOf(style), t(categoryOf(style)),searchTerms(style.id,categoryOf(style)), ...(style.tags || [])].join(' '));
     return !query || haystack.includes(query) || aliases.includes(style.id);
   });
   const fragment = document.createDocumentFragment();
   ui.filtered=styles;renderRelated();
   for (const style of styles) {
     const button = document.createElement('button'); button.type = 'button'; button.className = `style-card${style.id === state.styleId ? ' selected' : ''}`;
-    button.dataset.style = style.id; button.title = `${style.label}${style.mood ? ' — ' + style.mood : ''}`; button.setAttribute('aria-pressed', String(style.id === state.styleId));
+    button.dataset.style = style.id; button.title = t(style.label) + ' · ' + t(categoryOf(style)); button.setAttribute('aria-pressed', String(style.id === state.styleId));
     const thumb = document.createElement('span'); thumb.className = 'style-thumb';
     const img = document.createElement('img'); img.src = thumbnail(style); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; thumb.append(img);
     if (style.id === state.styleId) { const mark = document.createElement('span'); mark.className = 'selected-mark'; mark.textContent = '✓'; mark.setAttribute('aria-hidden', 'true'); thumb.append(mark); }
-    const label = document.createElement('span'); label.className = 'style-card-label'; label.textContent = style.label;
-    const mood = document.createElement('span'); mood.className = 'style-card-mood'; mood.textContent = categoryLabel(categoryOf(style));
+    const label = document.createElement('span'); label.className = 'style-card-label'; label.textContent = t(style.label);
+    const mood = document.createElement('span'); mood.className = 'style-card-mood'; mood.textContent = t(categoryOf(style));
     button.append(thumb, label, mood);
     button.addEventListener('click', () => {
       chooseStyle(style);
@@ -207,7 +208,7 @@ function syncConditionalControls() {
   $('number-fields').hidden = !state.numbering.enabled;
   $('uv-controls').hidden = state.mode !== 'uv'; $('laser-controls').hidden = state.mode !== 'laser';
   $('artwork-fit').hidden = !state.artDataUrl; $('artwork-banner').hidden = !state.artDataUrl;
-  $('artwork-name').textContent = ui.artworkName || 'Eigenes Motiv aktiv';
+  $('artwork-name').textContent = (ui.artworkName?.key ? t(ui.artworkName.key) : ui.artworkName) || t('Eigenes Motiv aktiv');
   $('art-zoom-value').textContent = `${Math.round(state.artFit.zoom * 100)}%`;
   $('laser-threshold-value').textContent = String(state.laser.threshold);
   $('text-color-value').textContent = $('text-color').value.toUpperCase();
@@ -215,13 +216,13 @@ function syncConditionalControls() {
   const needsFit = state.side === 'front' || state.geometryProfile === 'scan-v2';
   $('fit-box').hidden = !needsFit;
   $('fit-confirmed').checked = state.side === 'front' ? state.frontConfirmed : state.geometryConfirmed;
-  $('fit-description').textContent = state.side === 'back' ? 'Gehäusekontur und Ringloch müssen zur aktuellen Rückseite passen.' : state.model === 'bio' ? 'Ringloch, gesamter Sensor mit Metallring und beide LEDs müssen innerhalb ihrer Aussparungen liegen.' : 'Gehäuse, Ringloch und der vollständige Touchkontakt müssen innerhalb der Konturen liegen.';
+  $('fit-description').textContent = state.side === 'back' ? t('Gehäusekontur und Ringloch müssen zur aktuellen Rückseite passen.') : state.model === 'bio' ? t('Ringloch, gesamter Sensor mit Metallring und beide LEDs müssen innerhalb ihrer Aussparungen liegen.') : t('Gehäuse, Ringloch und der vollständige Touchkontakt müssen innerhalb der Konturen liegen.');
   $('key-wrap').dataset.model = state.model; $('key-wrap').dataset.side = state.side;
   $$('[data-mode]').forEach(button => { const active = button.dataset.mode === state.mode; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
   $$('[data-side]').forEach(button => { const active = button.dataset.side === state.side; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
-  $('export-note').textContent = state.mode === 'uv' ? 'Farbe, Weiß und gewählte Lackmaske als Paket.' : 'Schwarz-Weiß-Daten. Schwarz = bearbeiten.';
-  if (state.mode === 'laser') $('stage-caption').textContent = ui.view==='print'?'Aussparungen zur Ansicht freigestellt.':'Schwarz gravieren. Weiß aussparen.';
-  else $('stage-caption').textContent = ui.view === 'hardware' ? 'Schematische Key-Vorschau · kein Druckmotiv.' : 'Transparente Flächen bleiben unbedruckt.';
+  $('export-note').textContent = state.mode === 'uv' ? t('Farbe, Weiß und gewählte Lackmaske als Paket.') : t('Schwarz-Weiß-Daten. Schwarz = bearbeiten.');
+  if (state.mode === 'laser') $('stage-caption').textContent = ui.view==='print'?t('Aussparungen zur Ansicht freigestellt.'):t('Schwarz gravieren. Weiß aussparen.');
+  else $('stage-caption').textContent = ui.view === 'hardware' ? t('Schematische Key-Vorschau · kein Druckmotiv.') : t('Transparente Flächen bleiben unbedruckt.');
 }
 function syncForm() {
   const fields = nameFieldsFor(state);
@@ -245,8 +246,8 @@ function setExportAvailability(ready) {
   $('export-zip').disabled = !enabled;
   const one = (ui.preview?.labels?.length || 1) === 1;
   $('export-png').disabled = !enabled || !one; $('export-svg').disabled = !enabled || !one;
-  $('export-png').title = one ? 'PNG mit 1200 dpi und festem Format' : 'Für mehrere Designs das Paket verwenden';
-  $('export-svg').title = one ? 'SVG mit identischer eingebetteter Rastergrafik, 32 × 17 mm' : 'Für mehrere Designs das Paket verwenden';
+  $('export-png').title = one ? t('PNG mit 1200 dpi und festem Format') : t('Für mehrere Designs das Paket verwenden');
+  $('export-svg').title = one ? t('SVG mit identischer eingebetteter Rastergrafik, 32 × 17 mm') : t('Für mehrere Designs das Paket verwenden');
 }
 function schedulePreview() {
   if (!ui.ready) return;
@@ -261,25 +262,25 @@ async function updatePreview() {
     if (revision !== ui.previewRevision) return;
     ui.preview = result;
     paintPreview(); $('key-preview').hidden = false; $('key-preview').classList.remove('updating'); $('preview-loading').hidden = true;
-    $('preview-title').textContent = result.label || 'Dein Design';
+    $('preview-title').textContent = result.label || t('Dein Design');
     const count = result.labels?.length || 1;
-    $('preview-subtitle').textContent = `${currentStyle()?.label || state.styleId} · ${state.side === 'front' ? 'Vorderseite' : 'Rückseite'}${count > 1 ? ` · Vorschau 1 von ${count}` : ''}`;
-    $('key-preview').alt = `${result.label || 'Unbeschriftetes Motiv'}, ${currentStyle()?.label || state.styleId}, ${state.side === 'front' ? 'Vorderseite' : 'Rückseite'}, ${state.mode === 'uv' ? 'UV-Druck' : 'Laser'}`;
+    $('preview-subtitle').textContent = `${t(currentStyle()?.label || state.styleId)} · ${state.side === 'front' ? t('Vorderseite') : t('Rückseite')}${count > 1 ? ' · '+t('Vorschau 1 von {0}',count) : ''}`;
+    $('key-preview').alt = `${result.label || t('Unbeschriftetes Motiv')}, ${t(currentStyle()?.label || state.styleId)}, ${state.side === 'front' ? t('Vorderseite') : t('Rückseite')}, ${state.mode === 'uv' ? t('UV-Druck') : t('Laser')}`;
     $('preview-status').className = `preview-status${result.productionAllowed ? '' : ' needs-fit'}`;
-    $('preview-status-text').textContent = result.productionAllowed ? 'Konturen unverändert · Export verfügbar' : 'Entwurf · Passprüfung erforderlich';
-    $('export-label-count').textContent = `${count} ${count === 1 ? 'Design' : 'Designs'}`;
+    $('preview-status-text').textContent = result.productionAllowed ? t('Konturen unverändert · Export verfügbar') : t('Entwurf · Passprüfung erforderlich');
+    $('export-label-count').textContent = `${count} ${count === 1 ? t('Design') : t('Designs')}`;
     const notices = [...(result.warnings || [])];
-    if (state.model === 'bio' && state.side === 'front') notices.push('Beim Bio liegt die Schrift im schmalen Bereich zwischen Ringloch und Sensor.');
+    if (state.model === 'bio' && state.side === 'front') notices.push(t('Beim Bio liegt die Schrift im schmalen Bereich zwischen Ringloch und Sensor.'));
     const fragment = document.createDocumentFragment();
     for (const notice of notices) { const p = document.createElement('p'); p.textContent = notice; fragment.append(p); }
     $('preview-notices').replaceChildren(fragment);
-    if (!result.productionAllowed) { $('export-message').className = 'export-message'; $('export-message').textContent = result.requirements?.join(' ') || 'Bitte die Passung am eigenen Key prüfen.'; }
+    if (!result.productionAllowed) { $('export-message').className = 'export-message'; $('export-message').textContent = result.requirements?.join(' ') || t('Bitte die Passung am eigenen Key prüfen.'); }
     else { $('export-message').textContent = ''; $('export-message').className = 'export-message'; }
     setExportAvailability(result.productionAllowed);
   } catch (error) {
     if (revision !== ui.previewRevision) return;
     ui.preview = null; $('preview-loading').hidden = true; $('key-preview').classList.add('updating');
-    $('preview-status').className = 'preview-status error'; $('preview-status-text').textContent = 'Eingaben prüfen';
+    $('preview-status').className = 'preview-status error'; $('preview-status-text').textContent = t('Eingaben prüfen');
     $('export-message').textContent = message(error); $('export-message').className = 'export-message error';
     setExportAvailability(false);
   }
@@ -292,29 +293,29 @@ function setView(view) {
 async function doExport(format) {
   if (ui.exportBusy) return;
   readForm(); ui.exportBusy = true; setExportAvailability(false); $('export-zip').classList.add('loading-button');
-  $('export-message').className = 'export-message'; $('export-message').textContent = 'Dateien werden erstellt …';
+  $('export-message').className = 'export-message'; $('export-message').textContent = t('Dateien werden erstellt …');
   try {
     const result = await exportJob(normalizeConfig(state), format); download(result.blob, result.filename);
-    $('export-message').textContent = format === 'svg' ? 'SVG mit eingebetteter Rastergrafik in 32 × 17 mm geladen.' : 'Fertig. Beim Import 32 × 17 mm beibehalten.';
-    toast(format === 'zip' ? 'Dein Paket ist bereit.' : `${format.toUpperCase()} heruntergeladen.`);
+    $('export-message').textContent = format === 'svg' ? t('SVG mit eingebetteter Rastergrafik in 32 × 17 mm geladen.') : t('Fertig. Beim Import 32 × 17 mm beibehalten.');
+    toast(format === 'zip' ? t('Dein Paket ist bereit.') : t('{0} heruntergeladen.',format.toUpperCase()));
   } catch (error) { $('export-message').textContent = message(error); $('export-message').className = 'export-message error'; toast(message(error), true); }
   finally { ui.exportBusy = false; $('export-zip').classList.remove('loading-button'); setExportAvailability(ui.preview?.productionAllowed === true); }
 }
 async function doCalibration() {
   try {
     const result = await exportCalibration({ model: state.model, side: state.side, geometryProfile: state.geometryProfile }, 'svg');
-    download(result.blob, result.filename); toast('Passschablone geladen. Prüflinien dienen nur der Ausrichtung.');
+    download(result.blob, result.filename); toast(t('Passschablone geladen. Prüflinien dienen nur der Ausrichtung.'));
   } catch (error) { toast(message(error), true); }
 }
 
 function readFile(file) {
-  return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error('Die Datei konnte nicht gelesen werden.')); reader.readAsDataURL(file); });
+  return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error(t('Die Datei konnte nicht gelesen werden.'))); reader.readAsDataURL(file); });
 }
 async function imageDataUrl(dataUrl) {
-  if (!/^data:image\/(png|jpeg|webp);base64,/i.test(dataUrl)) throw new Error('Das Motiv muss eine PNG-, JPG- oder WebP-Datei sein.');
+  if (!/^data:image\/(png|jpeg|webp);base64,/i.test(dataUrl)) throw new Error(t('Das Motiv muss eine PNG-, JPG- oder WebP-Datei sein.'));
   const image = new Image();
-  await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = () => reject(new Error('Dieses Bild konnte nicht geöffnet werden.')); image.src = dataUrl; });
-  if (!image.naturalWidth || !image.naturalHeight || image.naturalWidth * image.naturalHeight > 64_000_000) throw new Error('Das Bild ist leer oder zu groß. Bitte unter 64 Megapixel bleiben.');
+  await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = () => reject(new Error(t('Dieses Bild konnte nicht geöffnet werden.'))); image.src = dataUrl; });
+  if (!image.naturalWidth || !image.naturalHeight || image.naturalWidth * image.naturalHeight > 64_000_000) throw new Error(t('Das Bild ist leer oder zu groß. Bitte unter 64 Megapixel bleiben.'));
   // Reduce large inputs before keeping them in the in-memory project. Preserve
   // their aspect ratio; the renderer handles the user-controlled crop.
   const scale = Math.min(1, 2400 / Math.max(image.naturalWidth, image.naturalHeight));
@@ -327,15 +328,15 @@ async function applyArtwork(dataUrl, label) {
   syncForm(); schedulePreview();
 }
 function saveProject() {
-  try { readForm(); const result = serializeProject(state); download(new Blob([result], { type: 'application/json' }), 'KeyChromatic_Projekt.json'); toast('Projekt gespeichert. Verbindungscodes bleiben im Browser.'); }
+  try { readForm(); const result = serializeProject(state); download(new Blob([result], { type: 'application/json' }), 'KeyChromatic_Projekt.json'); toast(t('Projekt gespeichert. Verbindungscodes bleiben im Browser.')); }
   catch (error) { toast(message(error), true); }
 }
 
 function localEndpoint() {
   let url;
-  try { url = new URL($('ai-endpoint').value.trim()); } catch { throw new Error('Bitte eine gültige lokale Adresse angeben.'); }
-  if (!['http:', 'https:'].includes(url.protocol) || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || url.username || url.password) throw new Error('Die KI-Verbindung muss auf deinem Rechner liegen: localhost, 127.0.0.1 oder [::1].');
-  if (url.search || url.hash) throw new Error('Die lokale Basisadresse darf keine Suchparameter enthalten.');
+  try { url = new URL($('ai-endpoint').value.trim()); } catch { throw new Error(t('Bitte eine gültige lokale Adresse angeben.')); }
+  if (!['http:', 'https:'].includes(url.protocol) || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || url.username || url.password) throw new Error(t('Die KI-Verbindung muss auf deinem Rechner liegen: localhost, 127.0.0.1 oder [::1].'));
+  if (url.search || url.hash) throw new Error(t('Die lokale Basisadresse darf keine Suchparameter enthalten.'));
   // Use the loopback hostname for IPv6, since CSP host sources cannot name IPv6 literals.
   if (url.hostname === '[::1]') url.hostname = 'localhost';
   return url.href.replace(/\/$/, '');
@@ -348,52 +349,52 @@ function aiMessage(text, kind = '') {
 }
 async function jsonResponse(response) {
   let result;
-  try { result = await response.json(); } catch { throw new Error('Der lokale Dienst hat keine gültige JSON-Antwort geliefert.'); }
+  try { result = await response.json(); } catch { throw new Error(t('Der lokale Dienst hat keine gültige JSON-Antwort geliefert.')); }
   if (!response.ok) throw new Error(typeof result.error === 'string' ? result.error : `Lokaler Dienst: HTTP ${response.status}`);
   return result;
 }
 function syncAiState() {
-  $('ai-connect').disabled = ai.connecting || ai.generating; $('ai-connect').textContent = ai.connecting ? 'Verbinde …' : ai.connected ? 'Erneut prüfen' : 'Verbindung prüfen';
+  $('ai-connect').disabled = ai.connecting || ai.generating; $('ai-connect').textContent = ai.connecting ? t('Verbinde …') : ai.connected ? t('Erneut prüfen') : t('Verbindung prüfen');
   $('ai-generate').disabled = !ai.connected || ai.generating || ai.connecting;
-  $('ai-generate').querySelector('span:last-child').textContent = ai.generating ? 'Motiv entsteht …' : 'Motiv lokal generieren';
+  $('ai-generate').querySelector('span:last-child').textContent = ai.generating ? t('Motiv entsteht …') : t('Motiv lokal generieren');
   $('ai-cancel').hidden = !ai.generating;
   $('ai-model').disabled = ai.generating; $('ai-endpoint').disabled = ai.generating; $('ai-token').disabled = ai.generating;
-  $('ai-connection-status').textContent = ai.connected ? 'Mit deinem Rechner verbunden' : 'Noch nicht verbunden';
+  $('ai-connection-status').textContent = ai.connected ? t('Mit deinem Rechner verbunden') : t('Noch nicht verbunden');
   $('ai-connection-status').parentElement.classList.toggle('connected', ai.connected);
 }
 async function connectAi() {
   if (ai.connecting || ai.generating) return;
-  ai.connecting = true; ai.connected = false; syncAiState(); aiMessage('Lokalen Bildgenerator suchen …', 'loading');
+  ai.connecting = true; ai.connected = false; syncAiState(); aiMessage(t('Lokalen Bildgenerator suchen …'), 'loading');
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
   try {
     const endpoint = localEndpoint();
-    if (!$('ai-token').value.trim()) throw new Error('Trage den Verbindungscode ein, den dein lokaler Dienst beim Start im Terminal anzeigt.');
+    if (!$('ai-token').value.trim()) throw new Error(t('Trage den Verbindungscode ein, den dein lokaler Dienst beim Start im Terminal anzeigt.'));
     const response = await fetch(`${endpoint}/v1/health`, { headers: aiHeaders(), signal: controller.signal, credentials: 'omit', cache: 'no-store', redirect: 'error' });
     const result = await jsonResponse(response);
-    if (!result.ok || !result.available) throw new Error(result.error || 'Der Dienst läuft, aber ComfyUI oder ein Bildmodell ist noch nicht verfügbar.');
+    if (!result.ok || !result.available) throw new Error(result.error || t('Der Dienst läuft, aber ComfyUI oder ein Bildmodell ist noch nicht verfügbar.'));
     ai.models = Array.isArray(result.models) ? result.models : []; ai.model = result.defaultModel || ai.models[0]?.id || '';
     const fragment = document.createDocumentFragment();
     for (const model of ai.models) { const option = document.createElement('option'); option.value = model.id; option.textContent = model.name || model.id; fragment.append(option); }
     $('ai-model').replaceChildren(fragment); $('ai-model').value = ai.model; $('ai-model-field').hidden = ai.models.length === 0;
     ai.connected = true;
     try { localStorage.setItem('keychromatic-local-endpoint', endpoint); } catch { /* Browser storage is optional. */ }
-    aiMessage('Bereit. Dein Motiv wird vollständig lokal generiert.');
+    aiMessage(t('Bereit. Dein Motiv wird vollständig lokal generiert.'));
   } catch (error) {
     ai.connected = false;
-    const detail = error.name === 'AbortError' ? 'Keine Antwort vom lokalen Dienst. Ist er gestartet?' : error instanceof TypeError ? 'Der Browser erreicht den lokalen Dienst nicht. Prüfe Start, Adresse und die Browserfreigabe für lokale Netzwerkzugriffe. Du kannst die Oberfläche auch direkt über den lokalen Dienst öffnen.' : message(error);
+    const detail = error.name === 'AbortError' ? t('Keine Antwort vom lokalen Dienst. Ist er gestartet?') : error instanceof TypeError ? t('Der Browser erreicht den lokalen Dienst nicht. Prüfe Start, Adresse und die Browserfreigabe für lokale Netzwerkzugriffe. Du kannst die Oberfläche auch direkt über den lokalen Dienst öffnen.') : message(error);
     aiMessage(detail, 'error');
   } finally { clearTimeout(timer); ai.connecting = false; syncAiState(); }
 }
 function useStylePrompt() {
   const style = currentStyle();
-  $('ai-prompt').value = style?.imagegenPrompt || `${style?.label || 'Eigenes Design'}: ${style?.mood || 'ein ausdrucksstarkes, originales Motiv'}, mit ruhigem Bereich für einen Namen.`;
+  $('ai-prompt').value = style?.imagegenPrompt || `${style?.label || t('Eigenes Design')}: ${style?.mood || 'ein ausdrucksstarkes, originales Motiv'}, mit ruhigem Bereich für einen Namen.`;
   $('ai-prompt').focus();
 }
 async function generateAi() {
   if (!ai.connected || ai.generating) return;
   const prompt = $('ai-prompt').value.trim();
-  if (!prompt) { aiMessage('Beschreibe zuerst die gewünschte Stimmung.', 'error'); $('ai-prompt').focus(); return; }
-  ai.generating = true; ai.controller = new AbortController(); syncAiState(); aiMessage('Dein Rechner generiert das Motiv. Je nach Modell und Hardware kann das einige Minuten dauern.', 'loading');
+  if (!prompt) { aiMessage(t('Beschreibe zuerst die gewünschte Stimmung.'), 'error'); $('ai-prompt').focus(); return; }
+  ai.generating = true; ai.controller = new AbortController(); syncAiState(); aiMessage(t('Dein Rechner generiert das Motiv. Je nach Modell und Hardware kann das einige Minuten dauern.'), 'loading');
   try {
     const endpoint = localEndpoint();
     const response = await fetch(`${endpoint}/v1/generate`, {
@@ -401,13 +402,13 @@ async function generateAi() {
       body: JSON.stringify({ prompt, styleId: state.styleId, mode: state.mode, aspectRatio: '32:17', ...($('ai-model').value ? { model: $('ai-model').value } : {}) }),
     });
     const result = await jsonResponse(response);
-    if (typeof result.imageDataUrl !== 'string') throw new Error('Der lokale Dienst hat kein Bild zurückgegeben.');
-    await applyArtwork(result.imageDataUrl, 'Lokal generiertes KI-Motiv');
+    if (typeof result.imageDataUrl !== 'string') throw new Error(t('Der lokale Dienst hat kein Bild zurückgegeben.'));
+    await applyArtwork(result.imageDataUrl, {key:'Lokal generiertes KI-Motiv'});
     $('ai-generated-image').src = state.artDataUrl; $('ai-generated-preview').hidden = false;
-    aiMessage('Das Motiv ist in deinem Entwurf. Name und Aussparungen wurden unverändert angewendet.');
-    toast('Dein KI-Motiv wurde übernommen.');
+    aiMessage(t('Das Motiv ist in deinem Entwurf. Name und Aussparungen wurden unverändert angewendet.'));
+    toast(t('Dein KI-Motiv wurde übernommen.'));
   } catch (error) {
-    aiMessage(error.name === 'AbortError' ? 'Anfrage abgebrochen. Ein bereits gestarteter lokaler Modelllauf kann noch zu Ende laufen.' : error instanceof TypeError ? 'Die lokale Verbindung wurde unterbrochen. Prüfe ComfyUI und den Verbindungsdienst.' : message(error), error.name === 'AbortError' ? '' : 'error');
+    aiMessage(error.name === 'AbortError' ? t('Anfrage abgebrochen. Ein bereits gestarteter lokaler Modelllauf kann noch zu Ende laufen.') : error instanceof TypeError ? t('Die lokale Verbindung wurde unterbrochen. Prüfe ComfyUI und den Verbindungsdienst.') : message(error), error.name === 'AbortError' ? '' : 'error');
   } finally { ai.generating = false; ai.controller = null; syncAiState(); }
 }
 
@@ -417,15 +418,15 @@ export function makeBrief(config, style, direction=''){
   const {model,geometryProfile,side,mode,styleId,names,numbering,fontFamily}=config;
   const params={model,geometryProfile,side,mode,styleId:laser&&!style.ink?'druck-pur':styleId,names,numbering,fontFamily,...(laser?{laser:config.laser}:{textColor:config.textColor,layers:config.layers})};
   return [
-    'Nutze $yubikey-5c-nfc-designer (KeyChromatic Studio) für einen neuen Entwurf. Arbeite mit der integrierten Bilderzeugung, wenn sie verfügbar ist.',
-    direction.trim()||'Entwirf eine eigenständige Variante von „'+style.label+'“. '+(style.motifRule||''),
-    laser?'Zeichne eine klare schwarze Silhouette auf Weiß. Große offene Formen. Die fertige Laserdatei belegt nur Schwarz und Weiß.':'Male eine randfüllende Illustration mit ruhiger Schriftzone. Ohne Text im Hintergrund.',
-    'Format 32 × 17 mm. Lochmitte links bei ('+profile.hole.x+' / 8.5) mm, Radius 3 mm. Platziere Gesichter, Augen und andere Schwerpunkte außerhalb des Lochs und der Schriftzone. Male kein Loch ins Bild.',
-    side==='front'?'Auf der Vorderseite bleibt der Kontakt bei (17.8 / 8.5) mm mit Radius '+profile.contact.radius+' mm frei.'+(model==='bio'?' Halte auch das LED-Fenster frei.':'')+' Setze die Schrift in die vertikale Zone des Profils.':'Setze die Schrift rechts vom Ringloch.',
-    'Keine religiösen Motive, Marken oder Geräteabbildung.',
-    'Beschriftungen exakt übernehmen. '+(numbering.enabled?'Nur die angegebene Nummernfolge.':'Keine Nummer hinzufügen.'),
-    labels.length===1&&labels[0].displayText?'Wenn die Schriftidee über Atelier Pinsel hinausgeht, gestalte den exakten Schriftzug separat als transparentes PNG. Prüfe jeden Buchstaben visuell und binde die Alphamaske an genau dieses Label.':'Verwende für Serien editierbare Schriftkonturen. Leere Namen bleiben leer.',
-    'Liefere ein im Studio öffnendes JSON-Projekt mit scripts/studio-project.mjs und eine maskierte Vorschau. Die Passprüfung bleibt offen. Ohne Dateiausführung liefere die separaten Bilder zum Import und kennzeichne die ungeprüfte Passung.',
+    t('Nutze $yubikey-5c-nfc-designer. Antworte auf Deutsch und nutze die integrierte Bilderzeugung, falls verfügbar.'),
+    direction.trim()||t('Entwirf eine eigenständige Variante von „{0}“.',t(style.label)),
+    laser?t('Zeichne eine schwarze Silhouette auf Weiß. Nutze kräftige Formen und halte die Schriftzone frei.'):t('Male eine randfüllende Illustration mit ruhiger Schriftzone. Ohne Text im Hintergrund.'),
+    t('Format 32 × 17 mm. Lochmitte links bei ({0} / 8,5) mm, Radius 3 mm. Halte Gesichter und Details von Loch und Schrift frei. Male kein Loch ins Bild.',localNumber(profile.hole.x)),
+    side==='front'?t('Halte den Kontakt vorn bei (17,8 / 8,5) mm mit Radius {0} mm frei. Setze die Schrift in die vertikale Zone.',profile.contact.radius)+(model==='bio'?' '+t('Halte auch das LED-Fenster frei.'):''):t('Setze die Schrift rechts vom Ringloch.'),
+    t('Keine religiösen Motive, Marken oder Geräteabbildung.'),
+    t('Beschriftungen exakt übernehmen.')+' '+(numbering.enabled?t('Nur die angegebene Nummernfolge.'):t('Keine Nummer hinzufügen.')),
+    labels.length===1&&labels[0].displayText?t('Gestalte besondere Schriftzüge separat als transparentes PNG. Prüfe jeden Buchstaben und binde die Maske an genau dieses Label.'):t('Verwende für Serien editierbare Schriftkonturen. Leere Namen bleiben leer.'),
+    t('Liefere ein Studio-Projekt mit scripts/studio-project.mjs und eine maskierte Vorschau. Die Passprüfung bleibt offen. Ohne Dateiausführung liefere die Bilder einzeln als ungeprüfte Entwürfe.'),
     JSON.stringify(params)
   ].join('\n\n');
 }
@@ -444,10 +445,10 @@ function bindAtelier(){
   $('brief-copy').addEventListener('click',async()=>{
     try{
       await navigator.clipboard.writeText($('brief-text').value);
-      $('brief-status').textContent='Kopiert. Füge den Auftrag in deinen Chat mit dem Skill ein.';
+      $('brief-status').textContent=t('Kopiert. Füge den Auftrag in deinen Chat mit dem Skill ein.');
     }catch{
       $('brief-full').open=true;$('brief-text').focus();$('brief-text').select();
-      $('brief-status').textContent='Der Auftrag ist markiert. Du kannst ihn jetzt manuell kopieren.';
+      $('brief-status').textContent=t('Der Auftrag ist markiert. Du kannst ihn jetzt manuell kopieren.');
     }
   });
   $('add-lettering').addEventListener('click',()=>$('lettering-file').click());
@@ -456,10 +457,10 @@ function bindAtelier(){
     const file=e.target.files?.[0];if(!file)return;
     try{
       const before=ui.previewRevision,labels=expandLabels(normalizeConfig(state));
-      if(labels.length!==1||!labels[0].displayText)throw Error('Bitte zuerst eine einzelne Beschriftung eintragen.');
-      if(file.size>3_000_000)throw Error('Bitte ein transparentes PNG bis 3 MB auswählen.');
+      if(labels.length!==1||!labels[0].displayText)throw Error(t('Bitte zuerst eine einzelne Beschriftung eintragen.'));
+      if(file.size>3_000_000)throw Error(t('Bitte ein transparentes PNG bis 3 MB auswählen.'));
       const dataUrl=await readFile(file);await checkLettering(dataUrl);
-      if(before!==ui.previewRevision)throw Error('Der Entwurf wurde geändert. Bitte den Schriftzug erneut auswählen.');
+      if(before!==ui.previewRevision)throw Error(t('Der Entwurf wurde geändert. Bitte den Schriftzug erneut auswählen.'));
       state.lettering={text:labels[0].displayText,dataUrl};syncConditionalControls();schedulePreview();
     }catch(error){toast(message(error),true)}finally{e.target.value=''}
   });
@@ -472,7 +473,7 @@ function bindEvents() {
     readForm();
     if(state.lettering){
       let ok=false;try{const labels=expandLabels(normalizeConfig({...state,lettering:null}));ok=labels.length===1 && labels[0].displayText===state.lettering.text;}catch{}
-      if(!ok){removeLettering();toast('Beschriftung geändert. Der bisherige Schriftzug wurde gelöst.');}
+      if(!ok){removeLettering();toast(t('Beschriftung geändert. Der bisherige Schriftzug wurde gelöst.'));}
     }
     schedulePreview();
   });
@@ -489,7 +490,7 @@ function bindEvents() {
   $('upload-art').addEventListener('click', () => $('art-file').click());
   $('art-file').addEventListener('change', async event => {
     const file = event.target.files?.[0]; if (!file) return;
-    try { if (file.size > 20_000_000) throw new Error('Bitte ein Bild mit höchstens 20 MB auswählen.'); await applyArtwork(await readFile(file), file.name); toast('Dein Motiv wurde übernommen.'); }
+    try { if (file.size > 20_000_000) throw new Error(t('Bitte ein Bild mit höchstens 20 MB auswählen.')); await applyArtwork(await readFile(file), file.name); toast(t('Dein Motiv wurde übernommen.')); }
     catch (error) { toast(message(error), true); } finally { event.target.value = ''; }
   });
   $('clear-art').addEventListener('click', () => { state.artDataUrl = null; ui.artworkName = ''; state.artFit = { zoom: 1, offsetX: 0, offsetY: 0 }; syncForm(); schedulePreview(); });
@@ -498,13 +499,13 @@ function bindEvents() {
   $('project-file').addEventListener('change', async event => {
     const file = event.target.files?.[0]; if (!file) return;
     try {
-      if (file.size > 32_200_000) throw new Error('Die Projektdatei ist zu groß.');
+      if (file.size > 32_200_000) throw new Error(t('Die Projektdatei ist zu groß.'));
       const loaded = parseProject(await file.text());
-      if (!ui.catalog.some(style => style.id === loaded.styleId)) throw new Error('Dieses Projekt verwendet einen nicht verfügbaren Designstil.');
+      if (!ui.catalog.some(style => style.id === loaded.styleId)) throw new Error(t('Dieses Projekt verwendet einen nicht verfügbaren Designstil.'));
       if(loaded.lettering)await checkLettering(loaded.lettering.dataUrl);
       workspaces.clear();ui.category='all';ui.search='';$('style-search').value='';ui.preview=null;
-      Object.assign(state, loaded);setView('print');resetGrid(); ui.artworkName = loaded.artDataUrl ? 'Motiv aus deinem Projekt' : ''; syncForm(); renderStyleGrid(); schedulePreview();
-      toast('Projekt geöffnet. Die Passung für den aktuellen Key bitte erneut prüfen.');
+      Object.assign(state, loaded);setView('print');resetGrid(); ui.artworkName = loaded.artDataUrl ? {key:'Motiv aus deinem Projekt'} : ''; syncForm(); renderStyleGrid(); schedulePreview();
+      toast(t('Projekt geöffnet. Die Passung für den aktuellen Key bitte erneut prüfen.'));
     } catch (error) { toast(message(error), true); } finally { event.target.value = ''; }
   });
   $('open-ai').addEventListener('click', () => { $('codex-dialog').close(); if (!$('ai-prompt').value.trim()) useStylePrompt(); $('ai-dialog').showModal(); });
@@ -517,17 +518,24 @@ function bindEvents() {
 }
 
 async function init() {
+  bindLanguage(()=>{
+    // Keep raw input fields (including unfinished text) and selection intact.
+    $('toast').hidden=true;
+    renderCategories();renderStyleGrid();syncConditionalControls();syncAiState();
+    if($('repository-link').href.startsWith('https://github.com/'))$('repository-link').setAttribute('aria-label',t('Quellcode auf GitHub'));
+    schedulePreview();
+  });
   bindEvents(); setExportAvailability(false); syncForm(); syncAiState();
   try { const endpoint = localStorage.getItem('keychromatic-local-endpoint'); if (endpoint) $('ai-endpoint').value = endpoint; } catch { /* Continue without storage. */ }
   const repository = document.querySelector('meta[name="repository-url"]')?.content;
-  if (repository && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(repository)) { $('repository-link').href = repository; $('repository-link').setAttribute('aria-label', 'Quellcode auf GitHub'); }
+  if (repository && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(repository)) { $('repository-link').href = repository; $('repository-link').setAttribute('aria-label', t('Quellcode auf GitHub')); }
   try {
     const assets = await loadAssets(); ui.catalog = assets.catalog; ui.ready = true;
     if (!ui.catalog.some(style => style.id === state.styleId)) state.styleId = ui.catalog[0].id;
     renderCategories(); renderStyleGrid(); syncForm(); await updatePreview();
   } catch (error) {
-    $('style-grid').replaceChildren(); $('preview-loading').hidden = true; $('preview-status').className = 'preview-status error'; $('preview-status-text').textContent = 'Designbibliothek nicht verfügbar';
-    $('export-message').className = 'export-message error'; $('export-message').textContent = `${message(error)} Öffne die App über GitHub Pages oder den lokalen Dienst; file:// unterstützt die Moduldateien nicht.`;
+    $('style-grid').replaceChildren(); $('preview-loading').hidden = true; $('preview-status').className = 'preview-status error'; $('preview-status-text').textContent = t('Designbibliothek nicht verfügbar');
+    $('export-message').className = 'export-message error'; $('export-message').textContent = `${message(error)} ${t('Öffne die App über GitHub Pages oder den lokalen Dienst.')}`;
     toast(message(error), true);
   }
 }

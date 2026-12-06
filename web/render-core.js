@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { brushOutline, alphaBounds, brushSupports } from './brush.js';
 // Original browser renderer. The same masked pixels drive preview and export.
 // SVG downloads intentionally embed those pixels; CLI exports provide vectors.
@@ -11,72 +12,72 @@ const plainObject = value => value !== null && typeof value === 'object' && !Arr
   && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
 function integer(value, fallback, min, max, label) {
   if (value === undefined || value === null || value === '') return fallback;
-  if (!['number', 'string'].includes(typeof value) || !Number.isSafeInteger(Number(value)) || Number(value) < min || Number(value) > max) throw new Error(`${label}: Ganzzahl von ${min} bis ${max} erforderlich.`);
+  if (!['number', 'string'].includes(typeof value) || !Number.isSafeInteger(Number(value)) || Number(value) < min || Number(value) > max) throw new Error(t('{0}: Ganzzahl von {1} bis {2} erforderlich.',label,min,max));
   return Number(value);
 }
 function numeric(value, fallback, min, max, label) {
   if (value === undefined || value === null || value === '') return fallback;
-  if (!['number', 'string'].includes(typeof value) || !Number.isFinite(Number(value)) || Number(value) < min || Number(value) > max) throw new Error(`${label}: Wert von ${min} bis ${max} erforderlich.`);
+  if (!['number', 'string'].includes(typeof value) || !Number.isFinite(Number(value)) || Number(value) < min || Number(value) > max) throw new Error(t('{0}: Wert von {1} bis {2} erforderlich.',label,min,max));
   return Number(value);
 }
 function choice(value, fallback, allowed, label) {
   if (value === undefined || value === null || value === '') return fallback;
-  if (!allowed.includes(value)) throw new Error(`${label}: unbekannte Auswahl.`);
+  if (!allowed.includes(value)) throw new Error(t('{0}: unbekannte Auswahl.',label));
   return value;
 }
 function boolean(value, fallback = false) { return value === undefined ? fallback : value === true; }
 
 export function normalizeConfig(input = {}) {
-  if (!plainObject(input)) throw new Error('Das Projekt muss ein JSON-Objekt sein.');
+  if (!plainObject(input)) throw new Error(t('Das Projekt muss ein JSON-Objekt sein.'));
   const rawNames = input.names === undefined ? [input.name === undefined ? 'Mira' : input.name] : input.names;
-  if (!Array.isArray(rawNames) || !rawNames.length || rawNames.length > 100) throw new Error('Bitte 1 bis 100 Namen angeben.');
+  if (!Array.isArray(rawNames) || !rawNames.length || rawNames.length > 100) throw new Error(t('Bitte 1 bis 100 Namen angeben.'));
   const names = rawNames.map(name => {
-    if (typeof name !== 'string' || Array.from(name).length > 120 || /[\u0000-\u001f\u007f]/u.test(name)) throw new Error('Namen dürfen höchstens 120 Zeichen und keine Steuerzeichen enthalten.');
+    if (typeof name !== 'string' || Array.from(name).length > 120 || /[\u0000-\u001f\u007f]/u.test(name)) throw new Error(t('Namen dürfen höchstens 120 Zeichen und keine Steuerzeichen enthalten.'));
     return name.trim();
   });
-  if (new Set(names.map(name => name.normalize('NFC'))).size !== names.length) throw new Error('Die Namensliste enthält einen doppelten Eintrag.');
+  if (new Set(names.map(name => name.normalize('NFC'))).size !== names.length) throw new Error(t('Die Namensliste enthält einen doppelten Eintrag.'));
   const rawNumbering = input.numbering === undefined ? {} : input.numbering;
-  if (!plainObject(rawNumbering)) throw new Error('Ungültige Nummerierungsangaben.');
-  const count = integer(rawNumbering.count ?? input.count, 1, 1, 100, 'Anzahl');
+  if (!plainObject(rawNumbering)) throw new Error(t('Ungültige Nummerierungsangaben.'));
+  const count = integer(rawNumbering.count ?? input.count, 1, 1, 100, t('Anzahl'));
   const hasFlatNumber = input.number !== undefined && input.number !== null && input.number !== '';
   const enabled = rawNumbering.enabled === undefined ? (hasFlatNumber || count > 1) : boolean(rawNumbering.enabled);
-  const start = integer(rawNumbering.start ?? input.numberStart ?? input.number, 1, 1, Number.MAX_SAFE_INTEGER, 'Startnummer');
-  if (names.length * (enabled ? count : 1) > 100) throw new Error('Maximal 100 beschriftete Keys pro Export.');
-  if (enabled && start > Number.MAX_SAFE_INTEGER - (count - 1)) throw new Error('Die Nummernfolge ist zu groß.');
-  if (enabled && names.some(name => /#\s*[+-]?\d+$/u.test(name))) throw new Error('Ein Name enthält bereits eine Nummer. Nummerierung ausschalten oder nur den Grundnamen eingeben.');
-  const model = choice(input.model, 'standard', ['standard', 'bio'], 'Modell');
-  const geometryProfile = choice(input.geometryProfile, model === 'bio' ? 'scan-v2' : 'original-v1', ['original-v1', 'scan-v2'], 'Geometrieprofil');
-  if (model === 'bio' && geometryProfile !== 'scan-v2') throw new Error('Das Bio-Profil benötigt die Geometrie scan-v2.');
+  const start = integer(rawNumbering.start ?? input.numberStart ?? input.number, 1, 1, Number.MAX_SAFE_INTEGER, t('Startnummer'));
+  if (names.length * (enabled ? count : 1) > 100) throw new Error(t('Maximal 100 beschriftete Keys pro Export.'));
+  if (enabled && start > Number.MAX_SAFE_INTEGER - (count - 1)) throw new Error(t('Die Nummernfolge ist zu groß.'));
+  if (enabled && names.some(name => /#\s*[+-]?\d+$/u.test(name))) throw new Error(t('Ein Name enthält bereits eine Nummer. Nummerierung ausschalten oder nur den Grundnamen eingeben.'));
+  const model = choice(input.model, 'standard', ['standard', 'bio'], t('Modell'));
+  const geometryProfile = choice(input.geometryProfile, model === 'bio' ? 'scan-v2' : 'original-v1', ['original-v1', 'scan-v2'], t('Geometrieprofil'));
+  if (model === 'bio' && geometryProfile !== 'scan-v2') throw new Error(t('Das Bio-Profil benötigt die Geometrie scan-v2.'));
   const artDataUrl = input.artDataUrl === undefined || input.artDataUrl === '' ? null : input.artDataUrl;
   if (artDataUrl !== null && (typeof artDataUrl !== 'string' || artDataUrl.length > MAX_IMAGE_CHARS
     || !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/u.test(artDataUrl))) {
-    throw new Error('Als eigenes Bild sind PNG, JPEG oder WebP bis etwa 20 MB zulässig.');
+    throw new Error(t('Als eigenes Bild sind PNG, JPEG oder WebP bis etwa 20 MB zulässig.'));
   }
   const fontFamily = input.fontFamily || 'sans-serif';
-  if (!FONT_FAMILIES.has(fontFamily)) throw new Error('Bitte eine der lokalen Schriftfamilien auswählen.');
-  if (input.textColor && !/^#[0-9a-f]{6}$/iu.test(input.textColor)) throw new Error('Die Textfarbe muss als #RRGGBB angegeben werden.');
+  if (!FONT_FAMILIES.has(fontFamily)) throw new Error(t('Bitte eine der lokalen Schriftfamilien auswählen.'));
+  if (input.textColor && !/^#[0-9a-f]{6}$/iu.test(input.textColor)) throw new Error(t('Die Textfarbe muss als #RRGGBB angegeben werden.'));
   const layers = input.layers || {}, laser = input.laser || {}, artFit = input.artFit || {};
-  if (![layers, laser, artFit].every(plainObject)) throw new Error('Ungültige Ebenen- oder Bildangaben.');
+  if (![layers, laser, artFit].every(plainObject)) throw new Error(t('Ungültige Ebenen- oder Bildangaben.'));
   const config = {
     schemaVersion: 1,
     styleId: input.styleId || 'neon-bloom', name: names[0], names,
     numbering: { enabled, start, count: enabled ? count : 1 },
-    model, side: choice(input.side, 'back', ['back', 'front'], 'Seite'),
-    mode: choice(input.mode, 'uv', ['uv', 'laser'], 'Ausgabe'), geometryProfile,
+    model, side: choice(input.side, 'back', ['back', 'front'], t('Seite')),
+    mode: choice(input.mode, 'uv', ['uv', 'laser'], t('Ausgabe')), geometryProfile,
     frontConfirmed: boolean(input.frontConfirmed), geometryConfirmed: boolean(input.geometryConfirmed),
     fontFamily, textColor: input.textColor || null, artDataUrl,
-    artFit: { zoom: numeric(artFit.zoom, 1, 1, 5, 'Bildzoom'), offsetX: numeric(artFit.offsetX, 0, -1, 1, 'Bildposition X'), offsetY: numeric(artFit.offsetY, 0, -1, 1, 'Bildposition Y') },
-    layers: { white: boolean(layers.white, true), varnish: choice(layers.varnish, 'none', ['none', 'name', 'full'], 'Lack') },
-    laser: { invert: boolean(laser.invert), threshold: integer(laser.threshold, 128, 1, 254, 'Schwellwert'),
-      dither: choice(laser.dither, 'threshold', ['threshold', 'floyd-steinberg'], 'Rasterung') },
+    artFit: { zoom: numeric(artFit.zoom, 1, 1, 5, t('Bildzoom')), offsetX: numeric(artFit.offsetX, 0, -1, 1, t('Bildposition X')), offsetY: numeric(artFit.offsetY, 0, -1, 1, t('Bildposition Y')) },
+    layers: { white: boolean(layers.white, true), varnish: choice(layers.varnish, 'none', ['none', 'name', 'full'], t('Lack')) },
+    laser: { invert: boolean(laser.invert), threshold: integer(laser.threshold, 128, 1, 254, t('Schwellwert')),
+      dither: choice(laser.dither, 'threshold', ['threshold', 'floyd-steinberg'], t('Rasterung')) },
   };
-  if (typeof config.styleId !== 'string' || !/^[a-z0-9-]{1,80}$/u.test(config.styleId)) throw new Error('Ungültiger Designstil.');
+  if (typeof config.styleId !== 'string' || !/^[a-z0-9-]{1,80}$/u.test(config.styleId)) throw new Error(t('Ungültiger Designstil.'));
   const labels=expandLabels(config);
   config.lettering=null;
   if(input.lettering!=null){
     const item=input.lettering;
-    if(!plainObject(item)||labels.length!==1||!item.text||item.text!==labels[0].displayText)throw new Error('Der Schriftzug braucht eine einzige, exakt passende Beschriftung.');
-    if(typeof item.dataUrl!=='string'||item.dataUrl.length>4_100_000||!/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/u.test(item.dataUrl))throw new Error('Der Schriftzug muss ein transparentes PNG bis 3 MB sein.');
+    if(!plainObject(item)||labels.length!==1||!item.text||item.text!==labels[0].displayText)throw new Error(t('Der Schriftzug braucht eine einzige, exakt passende Beschriftung.'));
+    if(typeof item.dataUrl!=='string'||item.dataUrl.length>4_100_000||!/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/u.test(item.dataUrl))throw new Error(t('Der Schriftzug muss ein transparentes PNG bis 3 MB sein.'));
     config.lettering={text:item.text,dataUrl:item.dataUrl};
   }
   return config;
@@ -89,7 +90,7 @@ export function expandLabels(config) {
     for (let i = 0; i < (numbering.enabled ? numbering.count : 1); i++) {
       const keyNumber = numbering.enabled ? numbering.start + i : null;
       const displayText = keyNumber === null ? originalName : `${originalName ? originalName + ' ' : ''}#${keyNumber}`;
-      if (Array.from(displayText).length > 120) throw new Error('Die vollständige Beschriftung mit Nummer darf höchstens 120 Zeichen haben.');
+      if (Array.from(displayText).length > 120) throw new Error(t('Die vollständige Beschriftung mit Nummer darf höchstens 120 Zeichen haben.'));
       labels.push({ originalName, keyNumber, displayText });
     }
   }
@@ -110,7 +111,7 @@ export function profileFor(config) {
 export function assertGeometryParity(geometry) {
   const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
   if (!same(geometry?.panel, { width: 32, height: 17, cornerRadius: 1 })
-    || !same(geometry?.raster, { width: 1512, height: 803, dpi: 1200 })) throw new Error('Die feste Druckgröße wurde verändert. Export abgebrochen.');
+    || !same(geometry?.raster, { width: 1512, height: 803, dpi: 1200 })) throw new Error(t('Die feste Druckgröße wurde verändert. Export abgebrochen.'));
   for (const geometryProfile of ['original-v1', 'scan-v2']) {
     for (const model of ['standard', 'bio']) {
       const profile = profileFor({ geometryProfile, model });
@@ -118,7 +119,7 @@ export function assertGeometryParity(geometry) {
         || !same(geometry.frontProfiles?.[model]?.contact, profile.contact)
         || !same(geometry.frontProfiles?.[model]?.extraExclusions, profile.extraExclusions)
         || !same(geometry.frontProfiles?.[model]?.textZone, profile.textZone)) {
-        throw new Error('Browser- und Skill-Geometrie stimmen nicht überein. Export abgebrochen.');
+        throw new Error(t('Browser- und Skill-Geometrie stimmen nicht überein. Export abgebrochen.'));
       }
     }
   }
@@ -134,22 +135,22 @@ export async function loadAssets() {
       ({ catalog: catalogFile, geometry } = JSON.parse(embedded.textContent));
     } else {
       const responses = await Promise.all(['catalog.json', 'geometry.json'].map(file => fetch(new URL(file, import.meta.url), { credentials: 'omit' })));
-      if (responses.some(response => !response.ok)) throw new Error('Designkatalog oder Geometrie konnte nicht geladen werden.');
+      if (responses.some(response => !response.ok)) throw new Error(t('Designkatalog oder Geometrie konnte nicht geladen werden.'));
       [catalogFile, geometry] = await Promise.all(responses.map(response => response.json()));
     }
     assertGeometryParity(geometry);
     const catalog = Array.isArray(catalogFile) ? catalogFile : catalogFile.styles;
-    if (!Array.isArray(catalog) || !catalog.length || new Set(catalog.map(style => style.id)).size !== catalog.length) throw new Error('Ungültiger Designkatalog.');
+    if (!Array.isArray(catalog) || !catalog.length || new Set(catalog.map(style => style.id)).size !== catalog.length) throw new Error(t('Ungültiger Designkatalog.'));
     for (const style of catalog) {
       if(style.plate){
-        if(typeof style.plate!=='string'||!/^[a-z][a-z0-9-]{0,40}$/.test(style.plate))throw new Error('Ungültige Illustration.');
+        if(typeof style.plate!=='string'||!/^[a-z][a-z0-9-]{0,40}$/.test(style.plate))throw new Error(t('Ungültige Illustration.'));
         for(const data of [style.thumbnail, ...(embedded || style.plateData !== undefined ? [style.plateData] : [])]){
-          if(typeof data!=='string'||data.length>2_000_000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(data))throw new Error('Ungültiges Katalogbild.');
+          if(typeof data!=='string'||data.length>2_000_000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(data))throw new Error(t('Ungültiges Katalogbild.'));
         }
       }
       if (typeof style.body !== 'string' || typeof style.defs !== 'string'
         || /<(?:script|foreignObject|iframe|image)\b|\bon\w+\s*=|(?:href|src)\s*=/iu.test(style.defs + style.body + (style.laserBody||''))
-        || /url\(\s*[^#]/iu.test(style.defs + style.body + (style.laserBody||''))) throw new Error('Der Katalog enthält eine nicht erlaubte externe Grafik.');
+        || /url\(\s*[^#]/iu.test(style.defs + style.body + (style.laserBody||''))) throw new Error(t('Der Katalog enthält eine nicht erlaubte externe Grafik.'));
     }
     return { catalog, geometry };
   })().catch(error => { assetsPromise = undefined; throw error; });
@@ -158,8 +159,8 @@ export async function loadAssets() {
 
 export function fitStatus(config) {
   const requirements = [];
-  if (config.side === 'front' && !config.frontConfirmed) requirements.push('Vorderseite am eigenen Key prüfen: Loch, Kontakt beziehungsweise Sensor und beim Bio beide LEDs müssen innerhalb der Aussparungen liegen.');
-  if (config.side === 'back' && config.geometryProfile === 'scan-v2' && !config.geometryConfirmed) requirements.push('Die scan-v2-Rückseite am eigenen Key prüfen: Gehäusekontur und Loch müssen passen.');
+  if (config.side === 'front' && !config.frontConfirmed) requirements.push(t('Vorderseite am eigenen Key prüfen: Loch, Kontakt beziehungsweise Sensor und beim Bio beide LEDs müssen innerhalb der Aussparungen liegen.'));
+  if (config.side === 'back' && config.geometryProfile === 'scan-v2' && !config.geometryConfirmed) requirements.push(t('Die scan-v2-Rückseite am eigenen Key prüfen: Gehäusekontur und Loch müssen passen.'));
   return { productionAllowed: requirements.length === 0, requirements };
 }
 
@@ -181,7 +182,7 @@ export function printableAt(x, y, config) {
 }
 
 export function coverageMask(config, width = PHYSICAL.widthPx, height = PHYSICAL.heightPx) {
-  if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1 || width * height > 40_000_000) throw new Error('Ungültige Rastergröße.');
+  if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1 || width * height > 40_000_000) throw new Error(t('Ungültige Rastergröße.'));
   const mask = new Uint8Array(width * height), profile = profileFor(config);
   const protectedShapes = [profile.hole, ...(config.side === 'front' ? [profile.contact, ...profile.extraExclusions] : [])];
   for (let y = 0; y < height; y++) {
@@ -199,7 +200,7 @@ export function coverageMask(config, width = PHYSICAL.widthPx, height = PHYSICAL
 }
 
 export function applyAlphaMask(pixels, mask) {
-  if (pixels.length !== mask.length * 4) throw new Error('Pixel- und Maskengröße stimmen nicht überein.');
+  if (pixels.length !== mask.length * 4) throw new Error(t('Pixel- und Maskengröße stimmen nicht überein.'));
   for (let i = 0; i < mask.length; i++) {
     pixels[i * 4 + 3] = Math.round(pixels[i * 4 + 3] * mask[i] / 255);
     if (!pixels[i * 4 + 3]) pixels.fill(0, i * 4, i * 4 + 3);
@@ -208,7 +209,7 @@ export function applyAlphaMask(pixels, mask) {
 }
 
 export function convertLaserPixels(pixels, mask, width, height, settings = {}) {
-  if (pixels.length !== width * height * 4 || mask.length !== width * height) throw new Error('Ungültige Laser-Rastergröße.');
+  if (pixels.length !== width * height * 4 || mask.length !== width * height) throw new Error(t('Ungültige Laser-Rastergröße.'));
   const threshold = settings.threshold ?? 128, invert = settings.invert === true;
   const dither = settings.dither === 'floyd-steinberg', values = new Float32Array(mask.length);
   for (let i = 0; i < mask.length; i++) {
@@ -240,7 +241,7 @@ export function convertLaserPixels(pixels, mask, width, height, settings = {}) {
 }
 
 function canvas() {
-  if (typeof document === 'undefined') throw new Error('Die Vorschau benötigt einen Browser.');
+  if (typeof document === 'undefined') throw new Error(t('Die Vorschau benötigt einen Browser.'));
   const result = document.createElement('canvas'); result.width = PHYSICAL.widthPx; result.height = PHYSICAL.heightPx;
   return result;
 }
@@ -248,7 +249,7 @@ function imageFromUrl(url) {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error('Das Bild konnte nicht gelesen werden.'));
+    image.onerror = () => reject(new Error(t('Das Bild konnte nicht gelesen werden.')));
     image.src = url;
   });
 }
@@ -274,7 +275,7 @@ async function customOutline(lettering) {
   if(!lettering) return null;
   const image=await imageFromUrl(lettering.dataUrl);
   const width=image.naturalWidth, height=image.naturalHeight;
-  if (width*height>6_000_000)throw new Error('Der Schriftzug darf höchstens 6 Megapixel haben.');
+  if (width*height>6_000_000)throw new Error(t('Der Schriftzug darf höchstens 6 Megapixel haben.'));
   const layer=document.createElement('canvas');layer.width=width;layer.height=height;
   const ctx=layer.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
   const pixels=ctx.getImageData(0,0,width,height);
@@ -300,7 +301,7 @@ function drawName(context, text, config, color, mono = false, outline=null) {
   const maxWidth = config.side === 'back' ? 22 : zone.maxWidth;
   const maxHeight = config.side === 'back' ? 6.2 : zone.maxHeight;
   const scale = Math.min(maxWidth / inkWidth, maxHeight / inkHeight), width = inkWidth * scale, height = inkHeight * scale;
-  if (!Number.isFinite(scale) || height < 1.15) { context.restore(); throw new Error('„'+text+'“ wird kleiner als 1,15 mm. Bitte Beschriftung kürzen oder eine schmalere Schrift wählen.'); }
+  if (!Number.isFinite(scale) || height < 1.15) { context.restore(); throw new Error(t('„{0}“ wird kleiner als 1,15 mm. Bitte Beschriftung kürzen oder eine schmalere Schrift wählen.',text)); }
   if (config.side === 'front') { context.translate(zone.centerX, 8.5); context.rotate(-Math.PI / 2); }
   else context.translate(19.75, 8.5);
   context.scale(scale, scale);
@@ -334,7 +335,7 @@ async function renderLayers(config, label, style) {
     context.drawImage(image,0,0,32,17);
   } else if (config.artDataUrl) {
     const image = await imageFromUrl(config.artDataUrl);
-    if (!image.naturalWidth || image.naturalWidth * image.naturalHeight > 40_000_000) throw new Error('Das Bild ist leer oder größer als 40 Megapixel.');
+    if (!image.naturalWidth || image.naturalWidth * image.naturalHeight > 40_000_000) throw new Error(t('Das Bild ist leer oder größer als 40 Megapixel.'));
     context.fillStyle = config.mode==='laser' && style.ink ? '#ffffff' : '#151020'; context.fillRect(0, 0, 32, 17);
     const scale = Math.max(32 / image.naturalWidth, 17 / image.naturalHeight) * config.artFit.zoom;
     const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
@@ -382,7 +383,7 @@ function svgFromPng(dataUrl, title, mode, layer) {
 async function prepared(input) {
   const config = normalizeConfig(input), { catalog, geometry } = await loadAssets();
   const style = catalog.find(item => item.id === config.styleId);
-  if (!style) throw new Error('Der ausgewählte Designstil ist nicht im Katalog.');
+  if (!style) throw new Error(t('Der ausgewählte Designstil ist nicht im Katalog.'));
   if(config.mode==='laser' && style.ink && !config.artDataUrl)config.laser={invert:config.laser.invert,dither:'threshold',threshold:128};
   return { config, style, geometry, labels: expandLabels(config), ...fitStatus(config) };
 }
@@ -395,8 +396,8 @@ export async function renderPreview(input) {
   // screen. The production raster above retains solid white for these areas.
   const placementUrl=config.mode==='laser'?finishMask(rendered.layers[layer],rendered.mask).toDataURL('image/png'):dataUrl;
   const warnings=[];
-  if(config.fontFamily==='brush' && !config.lettering && labels.some(l=>l.displayText && !brushSupports(l.displayText)))warnings.push('Atelier Pinsel deckt einzelne Zeichen dieser Serie nicht ab. Die betreffenden Namen erscheinen vollständig in der lokalen Standardschrift.');
-  if(config.mode==='laser'&&!style.ink&&!config.artDataUrl)warnings.push('Übernommenes Motiv aus einem älteren Projekt. Wähle im Archiv eine Zeichnung für die Gravur.');
+  if(config.fontFamily==='brush' && !config.lettering && labels.some(l=>l.displayText && !brushSupports(l.displayText)))warnings.push(t('Atelier Pinsel deckt einzelne Zeichen dieser Serie nicht ab. Die betreffenden Namen erscheinen vollständig in der lokalen Standardschrift.'));
+  if(config.mode==='laser'&&!style.ink&&!config.artDataUrl)warnings.push(t('Übernommenes Motiv aus einem älteren Projekt. Wähle im Archiv eine Zeichnung für die Gravur.'));
   return {
     placementUrl,dataUrl, svg: svgFromPng(dataUrl, labels[0].displayText, config.mode, layer), label: labels[0].displayText,
     labels, productionAllowed: preparedJob.productionAllowed, requirements: preparedJob.requirements,
@@ -406,10 +407,10 @@ export async function renderPreview(input) {
 }
 
 export async function exportJob(input, format = 'zip', selectedLayer = null) {
-  if (!['png', 'svg', 'zip'].includes(format)) throw new Error('Exportformat muss PNG, SVG oder ZIP sein.');
+  if (!['png', 'svg', 'zip'].includes(format)) throw new Error(t('Exportformat muss PNG, SVG oder ZIP sein.'));
   const { config, style, labels, productionAllowed, requirements } = await prepared(input);
   if (!productionAllowed) throw new Error(requirements.join(' '));
-  if (format !== 'zip' && labels.length !== 1) throw new Error('Für mehrere Namen oder Nummern bitte ZIP exportieren.');
+  if (format !== 'zip' && labels.length !== 1) throw new Error(t('Für mehrere Namen oder Nummern bitte ZIP exportieren.'));
   const files = [], entries = [], seenNames = new Set();
   let single;
   for (const label of labels) {
@@ -420,7 +421,7 @@ export async function exportJob(input, format = 'zip', selectedLayer = null) {
     seenNames.add(stem.normalize('NFC').toLowerCase());
     const outputLayers = [];
     const wantedLayer = selectedLayer || (config.mode === 'laser' ? 'laser' : 'color');
-    if (format !== 'zip' && !rendered.layers[wantedLayer]) throw new Error('Die angeforderte Druckebene ist nicht aktiviert.');
+    if (format !== 'zip' && !rendered.layers[wantedLayer]) throw new Error(t('Die angeforderte Druckebene ist nicht aktiviert.'));
     for (const [layer, target] of Object.entries(rendered.layers)) {
       if (format !== 'zip' && layer !== wantedLayer) continue;
       const png = withPngDpi(dataUrlBytes(target.toDataURL('image/png')));
@@ -458,9 +459,9 @@ export async function exportCalibration(input, format = 'svg') {
   const circle = (shape, color) => `<circle cx="${shape.x}" cy="${shape.y}" r="${shape.radius}" fill="none" stroke="${color}" stroke-width="0.08"/>`;
   const extra = config.side === 'front' ? circle(profile.contact, '#fa2488') + profile.extraExclusions.map(shape => `<rect x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}" rx="${shape.cornerRadius}" fill="none" stroke="#ff9d1c" stroke-width="0.08"/>`).join('') : '';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32mm" height="17mm" viewBox="0 0 32 17"><title>Passschablone — NICHT DRUCKEN</title><desc>32 x 17 mm. Nur zur Ausrichtung. Kein Motivdruck.</desc><rect x="0.04" y="0.04" width="31.92" height="16.92" rx="0.96" fill="none" stroke="#32c666" stroke-width="0.08"/>${circle(profile.hole, '#15c6ed')}${extra}</svg>`;
-  const stem = `Passschablone_${config.model}_${config.side}_${config.geometryProfile}_32x17mm_NICHT_DRUCKEN`;
+  const stem = `${safeFilename(t('Passschablone'))}_${config.model}_${config.side}_${config.geometryProfile}_32x17mm_${t('NICHT DRUCKEN').replaceAll(' ','_')}`;
   if (format === 'svg') return { blob: new Blob([svg], { type: 'image/svg+xml' }), filename: `${stem}.svg`, productionAllowed: false };
-  if (format !== 'png') throw new Error('Passschablonen können als SVG oder PNG exportiert werden.');
+  if (format !== 'png') throw new Error(t('Passschablonen können als SVG oder PNG exportiert werden.'));
   const target = canvas(), context = target.getContext('2d');
   context.drawImage(await svgImage(svg.replace('width="32mm" height="17mm"', 'width="1512" height="803"')), 0, 0);
   return { blob: new Blob([withPngDpi(dataUrlBytes(target.toDataURL('image/png')))], { type: 'image/png' }), filename: `${stem}.png`, productionAllowed: false };
@@ -473,10 +474,10 @@ export function serializeProject(input) {
   return JSON.stringify({ projectType: 'yubikey-designer', schemaVersion: 1, config }, null, 2) + '\n';
 }
 export function parseProject(text) {
-  if (typeof text !== 'string' || text.length > MAX_IMAGE_CHARS + 4_200_000) throw new Error('Die Projektdatei ist zu groß.');
+  if (typeof text !== 'string' || text.length > MAX_IMAGE_CHARS + 4_200_000) throw new Error(t('Die Projektdatei ist zu groß.'));
   let project;
-  try { project = JSON.parse(text); } catch { throw new Error('Die Datei enthält kein gültiges JSON-Projekt.'); }
-  if (!plainObject(project) || project.projectType !== 'yubikey-designer' || project.schemaVersion !== 1 || !plainObject(project.config)) throw new Error('Unbekanntes Projektformat.');
+  try { project = JSON.parse(text); } catch { throw new Error(t('Die Datei enthält kein gültiges JSON-Projekt.')); }
+  if (!plainObject(project) || project.projectType !== 'yubikey-designer' || project.schemaVersion !== 1 || !plainObject(project.config)) throw new Error(t('Unbekanntes Projektformat.'));
   const config = normalizeConfig(project.config); config.frontConfirmed = false; config.geometryConfirmed = false;
   return config;
 }

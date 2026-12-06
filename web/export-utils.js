@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 // Original dependency-free binary helpers. MIT.
 const encoder = new TextEncoder();
 const crcTable = Uint32Array.from({ length: 256 }, (_, value) => {
@@ -30,7 +31,7 @@ function pngChunk(type, body) {
 export function withPngDpi(input, dpi = 1200) {
   const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
   const signature = [137, 80, 78, 71, 13, 10, 26, 10];
-  if (!signature.every((value, i) => bytes[i] === value)) throw new Error('Ungültige PNG-Datei.');
+  if (!signature.every((value, i) => bytes[i] === value)) throw new Error(t('Ungültige PNG-Datei.'));
   const body = new Uint8Array(9), bodyView = new DataView(body.buffer);
   const perMeter = Math.round(dpi / 0.0254);
   bodyView.setUint32(0, perMeter); bodyView.setUint32(4, perMeter); body[8] = 1;
@@ -38,14 +39,14 @@ export function withPngDpi(input, dpi = 1200) {
   let offset = 8, inserted = false, ended = false;
   while (offset + 12 <= bytes.length) {
     const length = new DataView(bytes.buffer, bytes.byteOffset + offset, 4).getUint32(0);
-    if (offset + length + 12 > bytes.length) throw new Error('Unvollständige PNG-Datei.');
+    if (offset + length + 12 > bytes.length) throw new Error(t('Unvollständige PNG-Datei.'));
     const type = String.fromCharCode(...bytes.subarray(offset + 4, offset + 8));
     if (type !== 'pHYs') parts.push(bytes.subarray(offset, offset + length + 12));
     if (type === 'IHDR') { parts.push(pngChunk('pHYs', body)); inserted = true; }
     offset += length + 12;
     if (type === 'IEND') { ended = true; break; }
   }
-  if (!inserted || !ended || offset !== bytes.length) throw new Error('PNG-Struktur konnte nicht geprüft werden.');
+  if (!inserted || !ended || offset !== bytes.length) throw new Error(t('PNG-Struktur konnte nicht geprüft werden.'));
   return concatBytes(parts);
 }
 
@@ -55,16 +56,16 @@ export async function makeZip(files) {
   const seen = new Set();
   for (const file of files) {
     if (typeof file.name !== 'string' || /[\\\u0000]/.test(file.name) || file.name.startsWith('/') || file.name.split('/').includes('..')) {
-      throw new Error('Ungültiger Archiv-Dateiname.');
+      throw new Error(t('Ungültiger Archiv-Dateiname.'));
     }
     const identity = file.name.normalize('NFC').toLowerCase();
-    if (seen.has(identity)) throw new Error('Doppelter Archiv-Dateiname.');
+    if (seen.has(identity)) throw new Error(t('Doppelter Archiv-Dateiname.'));
     seen.add(identity);
     const name = encoder.encode(file.name);
     const data = typeof file.data === 'string' ? encoder.encode(file.data)
       : file.data instanceof Blob ? new Uint8Array(await file.data.arrayBuffer())
       : file.data instanceof Uint8Array ? file.data : new Uint8Array(file.data);
-    if (data.length > 0xffffffff || offset > 0xffffffff || name.length > 65535) throw new Error('Archiv ist zu groß.');
+    if (data.length > 0xffffffff || offset > 0xffffffff || name.length > 65535) throw new Error(t('Archiv ist zu groß.'));
     const crc = crc32(data), header = new Uint8Array(30), view = new DataView(header.buffer);
     view.setUint32(0, 0x04034b50, true); view.setUint16(4, 20, true);
     view.setUint16(6, 0x0800, true); // UTF-8 filenames; STORE, no dependency.
@@ -80,7 +81,7 @@ export async function makeZip(files) {
     central.push(directory, name);
     offset += header.length + name.length + data.length;
   }
-  if (files.length > 65535) throw new Error('Zu viele Archiv-Dateien.');
+  if (files.length > 65535) throw new Error(t('Zu viele Archiv-Dateien.'));
   const centralSize = central.reduce((sum, part) => sum + part.length, 0);
   const end = new Uint8Array(22), view = new DataView(end.buffer);
   view.setUint32(0, 0x06054b50, true); view.setUint16(8, files.length, true); view.setUint16(10, files.length, true);
