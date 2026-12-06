@@ -1,8 +1,8 @@
 {
-  "name": "yubikey-5c-nfc-designer",
-  "version": "0.4.1",
+  "name": "keytatou",
+  "version": "0.5.0",
   "private": true,
-  "description": "KeyChromatic Studio for personalized UV and laser artwork with fixed profiles, illustrated plates and separate brush lettering.",
+  "description": "KeyTatou Studio for personalized UV and laser artwork with fixed profiles, illustrated plates and separate brush lettering.",
   "license": "MIT",
   "engines": {
     "node": ">=22"

@@ -90,7 +90,7 @@ function buildWorkflow(request, model, jobId) {
     '6':{class_type:'CLIPTextEncode',inputs:{text:positive,clip:['4',1]}},
     '7':{class_type:'CLIPTextEncode',inputs:{text:negative,clip:['4',1]}},
     '8':{class_type:'VAEDecode',inputs:{samples:['3',0],vae:['4',2]}},
-    '9':{class_type:'SaveImage',inputs:{filename_prefix:`yubikey-designer/${jobId}`,images:['8',0]}},
+    '9':{class_type:'SaveImage',inputs:{filename_prefix:`keytatou/${jobId}`,images:['8',0]}},
   };
 }
 
@@ -311,7 +311,7 @@ if (require.main===module) {
     const bridge=createBridge();
     bridge.listen().then(url=>{
       const locationLabel=fs.existsSync(path.join(bridge.config.root,'index.html'))?'Open the local designer':'Local bridge endpoint';
-      process.stdout.write(`\nKeyChromatic Studio · local AI bridge\n${locationLabel}: ${url}\nLocal connection code: ${bridge.token}\nComfyUI backend: ${bridge.config.base}\nNo cloud API is used. Keep this terminal open.\n\n`);
+      process.stdout.write(`\nKeyTatou Studio · local AI bridge\n${locationLabel}: ${url}\nLocal connection code: ${bridge.token}\nComfyUI backend: ${bridge.config.base}\nNo cloud API is used. Keep this terminal open.\n\n`);
     }).catch(error=>{process.stderr.write(`Local bridge could not start: ${error.message}\n`);process.exitCode=1;});
     for (const event of ['SIGINT','SIGTERM']) process.once(event,()=>{bridge.server.close();bridge.server.closeAllConnections();process.exitCode=0;});
   } catch(error) { process.stderr.write(error.message+'\n');process.exitCode=1; }

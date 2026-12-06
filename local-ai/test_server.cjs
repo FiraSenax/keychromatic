@@ -42,7 +42,7 @@ async function main() {
     if(url.pathname==='/history/test-job-123') {
       if(fakeMode==='pending') return reply({});
       if(fakeMode==='execution-error') return reply({'test-job-123':{status:{status_str:'error',completed:false}}});
-      return reply({'test-job-123':{status:{status_str:'success',completed:true},outputs:{'9':{images:[{filename:'test.png',subfolder:'yubikey-designer',type:'output'}]}}}});
+      return reply({'test-job-123':{status:{status_str:'success',completed:true},outputs:{'9':{images:[{filename:'test.png',subfolder:'keytatou',type:'output'}]}}}});
     }
     if(url.pathname==='/view') {assert.equal(url.searchParams.get('type'),'output');res.writeHead(200,{'Content-Type':'image/png'});res.end(fakeMode==='invalid-image'?Buffer.from('bad'):image);return;}
     if(url.pathname==='/queue') {let body='';for await(const c of req)body+=c;deleted.push(JSON.parse(body));return reply({});}

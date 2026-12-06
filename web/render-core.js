@@ -130,7 +130,7 @@ let assetsPromise;
 export async function loadAssets() {
   if (!assetsPromise) assetsPromise = (async () => {
     let catalogFile, geometry;
-    const embedded = typeof document !== 'undefined' && document.getElementById('keychromatic-assets');
+    const embedded = typeof document !== 'undefined' && document.getElementById('keytatou-assets');
     if (embedded) {
       ({ catalog: catalogFile, geometry } = JSON.parse(embedded.textContent));
     } else {
@@ -434,7 +434,7 @@ export async function exportJob(input, format = 'zip', selectedLayer = null) {
     entries.push({ ...label, textSource:rendered.textSource, textHeightMm: rendered.textHeightMm, textBoundsMm: rendered.textBoundsMm, files: outputLayers });
   }
   const manifest = {
-    schemaVersion: 1, generator: 'yubikey-designer-browser', mode: config.mode,
+    schemaVersion: 1, generator: 'keytatou-browser', mode: config.mode,
     styleId: config.styleId, model: config.model, side: config.side, geometryProfile: config.geometryProfile,
     dimensionsMm: [32, 17], dimensionsPx: [1512, 803], densityDpi: 1200,
     geometry: profileFor(config), confirmation: { front: config.side === 'front' && config.frontConfirmed,

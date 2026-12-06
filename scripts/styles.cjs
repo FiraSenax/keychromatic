@@ -1,4 +1,4 @@
-/* KeyChromatic vector recipes and illustration catalog. */
+/* KeyTatou vector recipes and illustration catalog. */
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');

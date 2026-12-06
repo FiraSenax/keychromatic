@@ -328,7 +328,7 @@ async function applyArtwork(dataUrl, label) {
   syncForm(); schedulePreview();
 }
 function saveProject() {
-  try { readForm(); const result = serializeProject(state); download(new Blob([result], { type: 'application/json' }), 'KeyChromatic_Projekt.json'); toast(t('Projekt gespeichert. Verbindungscodes bleiben im Browser.')); }
+  try { readForm(); const result = serializeProject(state); download(new Blob([result], { type: 'application/json' }), 'KeyTatou_Projekt.json'); toast(t('Projekt gespeichert. Verbindungscodes bleiben im Browser.')); }
   catch (error) { toast(message(error), true); }
 }
 
@@ -377,7 +377,7 @@ async function connectAi() {
     for (const model of ai.models) { const option = document.createElement('option'); option.value = model.id; option.textContent = model.name || model.id; fragment.append(option); }
     $('ai-model').replaceChildren(fragment); $('ai-model').value = ai.model; $('ai-model-field').hidden = ai.models.length === 0;
     ai.connected = true;
-    try { localStorage.setItem('keychromatic-local-endpoint', endpoint); } catch { /* Browser storage is optional. */ }
+    try { localStorage.setItem('keytatou-local-endpoint', endpoint); } catch { /* Browser storage is optional. */ }
     aiMessage(t('Bereit. Dein Motiv wird vollständig lokal generiert.'));
   } catch (error) {
     ai.connected = false;
@@ -418,7 +418,7 @@ export function makeBrief(config, style, direction=''){
   const {model,geometryProfile,side,mode,styleId,names,numbering,fontFamily}=config;
   const params={model,geometryProfile,side,mode,styleId:laser&&!style.ink?'druck-pur':styleId,names,numbering,fontFamily,...(laser?{laser:config.laser}:{textColor:config.textColor,layers:config.layers})};
   return [
-    t('Nutze $yubikey-5c-nfc-designer. Antworte auf Deutsch und nutze die integrierte Bilderzeugung, falls verfügbar.'),
+    t('Nutze $keytatou. Antworte auf Deutsch und nutze die integrierte Bilderzeugung, falls verfügbar.'),
     direction.trim()||t('Entwirf eine eigenständige Variante von „{0}“.',t(style.label)),
     laser?t('Zeichne eine schwarze Silhouette auf Weiß. Nutze kräftige Formen und halte die Schriftzone frei.'):t('Male eine randfüllende Illustration mit ruhiger Schriftzone. Ohne Text im Hintergrund.'),
     t('Format 32 × 17 mm. Lochmitte links bei ({0} / 8,5) mm, Radius 3 mm. Halte Gesichter und Details von Loch und Schrift frei. Male kein Loch ins Bild.',localNumber(profile.hole.x)),
@@ -526,7 +526,7 @@ async function init() {
     schedulePreview();
   });
   bindEvents(); setExportAvailability(false); syncForm(); syncAiState();
-  try { const endpoint = localStorage.getItem('keychromatic-local-endpoint'); if (endpoint) $('ai-endpoint').value = endpoint; } catch { /* Continue without storage. */ }
+  try { const endpoint = localStorage.getItem('keytatou-local-endpoint') ?? localStorage.getItem('keychromatic-local-endpoint'); if (endpoint) $('ai-endpoint').value = endpoint; } catch { /* Continue without storage. */ }
   const repository = document.querySelector('meta[name="repository-url"]')?.content;
   if (repository && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(repository)) { $('repository-link').href = repository; $('repository-link').setAttribute('aria-label', t('Quellcode auf GitHub')); }
   try {

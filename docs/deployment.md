@@ -1,6 +1,6 @@
 # Publishing and verifying the studio
 
-[Live app](https://firasenax.github.io/keychromatic/) · [Workflow](../.github/workflows/pages.yml) · [Run history](https://github.com/FiraSenax/keychromatic/actions/workflows/pages.yml) · [Public checksums](https://firasenax.github.io/keychromatic/SHA256SUMS)
+[Live app](https://firasenax.github.io/keytatou/) · [Workflow](../.github/workflows/pages.yml) · [Run history](https://github.com/FiraSenax/keytatou/actions/workflows/pages.yml) · [Public checksums](https://firasenax.github.io/keytatou/SHA256SUMS)
 
 ## From pull request to deployment
 
@@ -22,7 +22,7 @@ In a clean checkout of the **deployed commit**, use Node 24 and a current authen
 
 ```sh
 set -eu
-export GITHUB_REPOSITORY=FiraSenax/keychromatic
+export GITHUB_REPOSITORY=FiraSenax/keytatou
 revision=$(git rev-parse HEAD)
 node scripts/build_web.cjs --site
 gh attestation verify _site/SHA256SUMS --repo "$GITHUB_REPOSITORY" \
@@ -35,7 +35,7 @@ A successful comparison establishes that the served files match the attested man
 
 ## Repository settings
 
-These settings live on GitHub. Forks must configure them separately. Inspect [active rules](https://github.com/FiraSenax/keychromatic/rules), the Pages environment, Actions permissions and Code security after changing ownership or adding maintainers.
+These settings live on GitHub. Forks must configure them separately. Inspect [active rules](https://github.com/FiraSenax/keytatou/rules), the Pages environment, Actions permissions and Code security after changing ownership or adding maintainers.
 
 - `Protect main` requires signed commits, an up-to-date pull request, resolved conversations, squash merges, all five named Actions checks and CodeQL results. It blocks deletion and force pushes. Its bypass list is empty.
 - `Owner review` requires a current approval from the code owner. Only `FiraSenax` can bypass this **review rule** during a PR merge. GitHub applies the exception to any PR merged by that account. Use it only for the sole maintainer's own work. Remove it once a second maintainer can review. The core checks remain mandatory.
@@ -45,7 +45,7 @@ These settings live on GitHub. Forks must configure them separately. Inspect [ac
 
 ## Recover from a failed deployment
 
-1. Inspect the failed job and the [last deployment](https://github.com/FiraSenax/keychromatic/deployments). A failed verification can occur after Pages has switched versions. Check the public manifest.
+1. Inspect the failed job and the [last deployment](https://github.com/FiraSenax/keytatou/deployments). A failed verification can occur after Pages has switched versions. Check the public manifest.
 2. For a transient failure, dispatch the complete workflow on the current `main`. This creates a fresh artifact and attestation. For a regression, submit a signed revert through a PR and merge after checks pass.
 3. If serving the site poses immediate risk, unpublish it via Pages settings and pause deployments pending review. Follow the [private reporting process](../SECURITY.md) for sensitive details.
 4. Resume from the reviewed `main` revision and verify the live bytes. Preserve the run URL and revision in the incident record.

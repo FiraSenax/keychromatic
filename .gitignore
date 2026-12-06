@@ -25,6 +25,7 @@ __pycache__/
 
 # Generated site and optional standalone build
 /_site/
+/docs/keytatou-offline.html
 /docs/keychromatic-offline.html
 
 # Never distribute customer renders, font binaries or source photos.

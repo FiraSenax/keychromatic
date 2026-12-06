@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17211f">
+  <meta name="theme-color" content="#261d27">
   <meta name="description" content="Dein YubiKey, dein Design. 122 Motive, 28 Gravurzeichnungen, Pinselschrift und eigene Entwürfe mit Codex.">
-  <title>KeyChromatic Studio — YubiKey Designer</title>
+  <title>KeyTatou Studio · Tattoostudio für Keys</title>
   <meta name="repository-url" content="">
   <link rel="icon" href="assets/designer-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="web/styles.css">
@@ -14,9 +14,9 @@
 <body>
   <a class="skip-link" href="#design-controls">Zu den Einstellungen</a>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="KeyChromatic Studio Startseite">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 3h16a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z" fill="currentColor"/><circle cx="11" cy="16" r="3" fill="#17211f"/><path d="m18 10 5 6-5 6" fill="none" stroke="#17211f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span>Key<span class="brand-light">Chromatic</span><small>STUDIO  /  YUBIKEY ATELIER</small></span>
+    <a class="brand" href="./" aria-label="KeyTatou Studio Startseite">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/designer-icon.svg" width="42" height="42" alt=""></span>
+      <span>Key<span class="brand-light">Tatou</span><small>Tattoostudio für Keys</small></span>
     </a>
     <nav class="mode-switch" aria-label="Fertigungsverfahren">
       <button class="mode-button active" type="button" data-mode="uv" aria-pressed="true"><span class="mode-dot"></span> UV-Druck</button>
@@ -61,7 +61,7 @@
       <div class="artwork-banner" id="artwork-banner" hidden><span><span class="status-dot"></span> <span id="artwork-name">Eigenes Motiv aktiv</span></span><button id="clear-art" type="button">Entfernen ×</button></div>
       <div class="preview-notices" id="preview-notices" aria-live="polite"></div>
       <section id="related" aria-label="Weitere Entwürfe"><header><h2>Weiterblättern</h2><a href="#archive">Zum Archiv ↗</a></header><div id="related-row"></div></section>
-      <div class="studio-footnote"><span>KeyChromatic Studio <b>/</b> Edition 04</span><span class="help-links"><a data-help href="docs/guide.html" target="_blank" rel="noopener">Anleitung</a></span></div>
+      <div class="studio-footnote"><span>KeyTatou Studio <b>/</b> Edition 04</span><span class="help-links"><a data-help href="docs/guide.html" target="_blank" rel="noopener">Anleitung</a></span></div>
     </section>
 
     <aside class="panel inspector-panel" id="design-controls" aria-label="Designeinstellungen">
@@ -81,7 +81,7 @@
   <footer class="page-footer"><span>Ein unabhängiges Open-Source-Projekt.</span><span>YubiKey und xTool bezeichnen die Kompatibilität.</span><a href="LICENSE" target="_blank" rel="noopener">MIT-Lizenz ↗</a></footer>
 
   <dialog id="codex-dialog" class="ai-dialog brief-dialog" aria-labelledby="brief-title">
-    <div class="dialog-header"><div><p class="eyebrow">KEYCHROMATIC  /  SKILL</p><h2 id="brief-title">Mit Codex gestalten</h2><p>Deine Idee wird zum Auftrag für Codex oder ChatGPT.</p></div><button class="icon-button" id="close-codex" type="button" aria-label="Fenster schließen">×</button></div>
+    <div class="dialog-header"><div><p class="eyebrow">KEYTATOU  /  SKILL</p><h2 id="brief-title">Mit Codex gestalten</h2><p>Deine Idee wird zum Auftrag für Codex oder ChatGPT.</p></div><button class="icon-button" id="close-codex" type="button" aria-label="Fenster schließen">×</button></div>
     <div class="brief-content">
       <label class="field-label" for="brief-idea">Was möchtest du gestalten?<textarea id="brief-idea" rows="3" maxlength="1600" class="text-input" autofocus placeholder="Beschreibe Motiv und Schrift …"></textarea></label>
       <p class="field-help" id="brief-sample"></p>
@@ -89,7 +89,7 @@
       <p>Der Auftrag enthält Namen und Profil. Bilder kannst du im Chat separat anhängen. Erst beim Absenden im Chat teilst du diese Inhalte.</p>
       <button class="primary-button" type="button" id="brief-copy">Auftrag kopieren</button>
       <p aria-live="polite" id="brief-status"></p>
-      <ol><li>Öffne deinen Chat mit dem <a href="https://github.com/FiraSenax/keychromatic#codex-und-chatgpt" target="_blank" rel="noopener noreferrer">KeyChromatic-Skill ↗</a> und füge den Auftrag ein.</li><li>Öffne das zurückgegebene Projekt hier über „Öffnen“. Einzelbilder kommen über „Eigenes Motiv“ und „Eigenen Schriftzug laden“ in den Entwurf.</li></ol>
+      <ol><li>Öffne deinen Chat mit dem <a href="https://github.com/FiraSenax/keytatou#codex-und-chatgpt" target="_blank" rel="noopener noreferrer">KeyTatou-Skill ↗</a> und füge den Auftrag ein.</li><li>Öffne das zurückgegebene Projekt hier über „Öffnen“. Einzelbilder kommen über „Eigenes Motiv“ und „Eigenen Schriftzug laden“ in den Entwurf.</li></ol>
       <details id="local-option"><summary>Optional auf dem eigenen Rechner</summary><p>Mit einer laufenden lokalen ComfyUI-Installation kannst du ein Hintergrundbild direkt übernehmen.</p><button id="open-ai" type="button" class="text-link">Lokalen Generator öffnen ↗</button></details>
     </div>
   </dialog>

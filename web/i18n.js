@@ -1,11 +1,12 @@
 // Stable German source messages followed by English, French, Swedish, Spanish.
 // Stored projects contain persistent design IDs. No locale data is stored in a job.
 export const LANGUAGES=Object.freeze({de:'Deutsch',en:'English',fr:'Français',sv:'Svenska',es:'Español'});
-const order=Object.keys(LANGUAGES), storageKey='keychromatic-studio-language';
+const order=Object.keys(LANGUAGES), storageKey='keytatou-studio-language';
 const source=`
+Tattoostudio für Keys|Tattoo studio for keys|Tatouages pour clés|Tatueringar för nycklar|Tatuajes para llaves
 Sprache|Language|Langue|Språk|Idioma
 Zu den Einstellungen|Skip to settings|Aller aux réglages|Gå till inställningarna|Ir a los ajustes
-KeyChromatic Studio Startseite|KeyChromatic Studio home|Accueil de KeyChromatic Studio|KeyChromatic Studios startsida|Inicio de KeyChromatic Studio
+KeyTatou Studio Startseite|KeyTatou Studio home|Accueil de KeyTatou Studio|KeyTatou Studios startsida|Inicio de KeyTatou Studio
 Fertigungsverfahren|Production method|Procédé de fabrication|Tillverkningsmetod|Método de producción
 UV-Druck|UV print|Impression UV|UV-tryck|Impresión UV
 Laser|Laser|Laser|Laser|Láser
@@ -130,7 +131,7 @@ Auftrag zum Kopieren|Brief to copy|Demande à copier|Uppdrag att kopiera|Encargo
 Der Auftrag enthält Namen und Profil. Bilder kannst du im Chat separat anhängen. Erst beim Absenden im Chat teilst du diese Inhalte.|The brief includes names and the profile. Attach images separately in chat. You share this content when you send it there.|La demande contient les noms et le profil. Joignez vos images dans la conversation. L’envoi du message partage ces éléments.|Uppdraget innehåller namn och profil. Bifoga bilder separat i chatten. Innehållet delas först när du skickar meddelandet där.|El encargo incluye los nombres y el perfil. Adjunta las imágenes en el chat. El contenido se comparte cuando envías el mensaje.
 Auftrag kopieren|Copy brief|Copier la demande|Kopiera uppdraget|Copiar encargo
 Öffne deinen Chat mit dem|Open a chat with the|Ouvrez une conversation avec le|Öppna en chatt med|Abre un chat con el
-KeyChromatic-Skill ↗|KeyChromatic skill ↗|skill KeyChromatic ↗|KeyChromatic-skillen ↗|skill de KeyChromatic ↗
+KeyTatou-Skill ↗|KeyTatou skill ↗|skill KeyTatou ↗|KeyTatou-skillen ↗|skill de KeyTatou ↗
 und füge den Auftrag ein.|and paste the brief.|et collez la demande.|och klistra in uppdraget.|y pega el encargo.
 Öffne das zurückgegebene Projekt hier über „Öffnen“. Einzelbilder kommen über „Eigenes Motiv“ und „Eigenen Schriftzug laden“ in den Entwurf.|Use “Open” to load the returned project here. Use “Your artwork” and “Import lettering” for separate images.|Chargez le projet reçu via « Ouvrir ». Pour des images séparées, utilisez « Votre image » et « Importer un lettrage ».|Läs in det färdiga projektet med ”Öppna”. Använd ”Eget motiv” och ”Läs in egen textbild” för separata bilder.|Carga el proyecto recibido con «Abrir». Para imágenes separadas, usa «Tu imagen» e «Importar rótulo».
 Optional auf dem eigenen Rechner|Optional local generation|Génération locale en option|Skapa lokalt på din dator|Generación local opcional
@@ -437,7 +438,7 @@ Archiv ist zu groß.|Archive exceeds limits.|Archive trop volumineuse.|Arkivet �
 Öffne die App über GitHub Pages oder den lokalen Dienst.|Open the app via GitHub Pages or the local service.|Ouvrez l’application via GitHub Pages ou le service local.|Öppna appen via GitHub Pages eller den lokala tjänsten.|Abre la aplicación desde GitHub Pages o el servicio local.
 NICHT DRUCKEN|DO NOT PRINT|NE PAS IMPRIMER|TRYCK INTE|NO IMPRIMIR
 Nur zur Ausrichtung.|For alignment only.|Uniquement pour l’alignement.|Endast för inpassning.|Solo para alinear.
-Nutze $yubikey-5c-nfc-designer. Antworte auf Deutsch und nutze die integrierte Bilderzeugung, falls verfügbar.|Use $yubikey-5c-nfc-designer. Reply in English and use built-in image generation if available.|Utilisez $yubikey-5c-nfc-designer. Répondez en français et utilisez la génération d’images intégrée si disponible.|Använd $yubikey-5c-nfc-designer. Svara på svenska och använd inbyggd bildgenerering om den finns.|Usa $yubikey-5c-nfc-designer. Responde en español y utiliza la generación de imágenes integrada si está disponible.
+Nutze $keytatou. Antworte auf Deutsch und nutze die integrierte Bilderzeugung, falls verfügbar.|Use $keytatou. Reply in English and use built-in image generation if available.|Utilisez $keytatou. Répondez en français et utilisez la génération d’images intégrée si disponible.|Använd $keytatou. Svara på svenska och använd inbyggd bildgenerering om den finns.|Usa $keytatou. Responde en español y utiliza la generación de imágenes integrada si está disponible.
 Entwirf eine eigenständige Variante von „{0}“.|Design an original variation on “{0}”.|Créez une variation originale de « {0} ».|Skapa en egen tolkning av ”{0}”.|Crea una variante original de «{0}».
 Zeichne eine schwarze Silhouette auf Weiß. Nutze kräftige Formen und halte die Schriftzone frei.|Draw a black silhouette on white. Use bold shapes and keep the text area clear.|Dessinez une silhouette noire sur blanc. Utilisez des formes marquées et dégagez la zone de texte.|Teckna en svart silhuett på vitt. Använd tydliga former och håll textytan fri.|Dibuja una silueta negra sobre blanco. Usa formas marcadas y deja libre la zona de texto.
 Male eine randfüllende Illustration mit ruhiger Schriftzone. Ohne Text im Hintergrund.|Paint an edge-to-edge illustration with a quiet text area. Keep the background free of lettering.|Créez une illustration à fond perdu avec une zone calme pour le texte. Laissez le fond sans lettres.|Skapa en utfallande illustration med en lugn textyta. Lämna bakgrunden utan bokstäver.|Crea una ilustración a sangre con una zona despejada para el texto. Deja el fondo sin letras.
@@ -501,7 +502,7 @@ export function localNumber(n){
 }
 export function initialLanguage(){
   let saved;
-  try{saved=localStorage.getItem(storageKey)}catch{}
+  try{saved=localStorage.getItem(storageKey) ?? localStorage.getItem('keychromatic-studio-language')}catch{}
   return identifyLanguage(new URL(location.href).searchParams.get('lang'),saved,navigator.languages);
 }
 export function rememberLanguage(next){
@@ -537,6 +538,7 @@ export function bindLanguage(onChange){
   const picker=document.getElementById('language-select');
   const render=()=>{
     document.documentElement.lang=language;
+    document.title='KeyTatou Studio · '+t('Tattoostudio für Keys');
     for(const apply of places)apply();
     picker.value=language;
     document.getElementById('language-abbr').textContent=language.toUpperCase();

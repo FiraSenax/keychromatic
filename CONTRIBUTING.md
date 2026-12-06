@@ -13,7 +13,7 @@ python -m pip --isolated install --only-binary=:all: --require-hashes -r require
 npm ci --ignore-scripts
 npm test
 npm run test:site
-export GITHUB_REPOSITORY=FiraSenax/keychromatic
+export GITHUB_REPOSITORY=FiraSenax/keytatou
 npm run build
 npm run verify:site
 npm run test:browser

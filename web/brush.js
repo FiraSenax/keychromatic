@@ -1,5 +1,5 @@
 import { t } from './i18n.js';
-// Original cubic pen strokes for the KeyChromatic brush alphabet.
+// Original cubic pen strokes for the KeyTatou brush alphabet.
 // A pair starts each stroke. The following triples of pairs are cubic segments.
 // No operating-system font or network resource is involved.
 const glyphs = {

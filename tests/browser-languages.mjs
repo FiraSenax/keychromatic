@@ -4,6 +4,17 @@ export async function checkLanguages(page,url){
   const choose=async lang=>at('language-select').selectOption(lang);
   const ready=()=>page.locator('#key-preview:not(.updating)').waitFor();
   const image=()=>at('key-preview').getAttribute('src');
+  await page.evaluate(()=>{
+    localStorage.setItem('keychromatic-studio-language','fr');
+    localStorage.setItem('keychromatic-local-endpoint','http://127.0.0.1:4055');
+  });
+  await page.reload();await ready();
+  assert.equal(await at('language-select').inputValue(),'fr');
+  assert.equal(await at('ai-endpoint').inputValue(),'http://127.0.0.1:4055');
+  await page.evaluate(()=>{
+    localStorage.removeItem('keychromatic-local-endpoint');
+  });
+  assert(await page.locator('.brand-mark img').evaluate(async image=>{await image.decode();return image.naturalWidth>0;}));
   const config=[
     ['en','Hibiscus Night','in English','bat','After the Bite'],
     ['fr','Nuit d’hibiscus','en français','chauve-souris','Après la morsure'],
@@ -17,6 +28,7 @@ export async function checkLanguages(page,url){
   for(const [lang,title,request,bat,bite] of config){
     await choose(lang);await ready();
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.title(),'KeyTatou Studio · '+(await page.locator('.brand small').textContent()));
     assert.equal(await at('artwork-title').innerText(),title);
     assert.equal(await at('name-input').inputValue(),'Åsa');
     assert(await at('fit-confirmed').isChecked());assert(await at('export-zip').isEnabled());
@@ -26,6 +38,7 @@ export async function checkLanguages(page,url){
     await at('style-search').fill('');
     await at('open-codex').click();
     const text=await at('brief-text').inputValue();
+    assert(text.split('\n')[0].includes('$keytatou.'));
     assert(text.includes(request));assert(text.includes('Åsa'));assert(text.includes(title));
     await at('close-codex').click();
     // Inspect DOM text and accessible labels on the visible and hidden controls.

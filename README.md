@@ -1,18 +1,26 @@
-# KeyChromatic Studio
+# KeyTatou Studio
 
-[**Open the studio**](https://firasenax.github.io/keychromatic/) · [Verify this deployment](docs/deployment.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[**Open the studio**](https://firasenax.github.io/keytatou/) · [Verify this deployment](docs/deployment.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-**Illustrated artwork and brush lettering for a 32 × 17 mm key.**
+**The tattoo studio for security keys.** Illustrated artwork and brush lettering for a 32 × 17 mm panel.
 
-KeyChromatic pairs a [Codex and ChatGPT skill](SKILL.md) with a browser editor for the YubiKey 5C NFC and the separate Bio profile. [Open the studio](https://firasenax.github.io/keychromatic/) and try Hibiskusnacht, Nach dem Biss, Chromschädel or a monochrome swarm of bats. Ring, contact and LED clearances follow the selected hardware profile from the first thumbnail through to export.
+[Download the offline studio](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou-offline.html) · [Download the skill](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou.zip)
+
+KeyTatou pairs a [Codex and ChatGPT skill](SKILL.md) with a browser editor for the YubiKey 5C NFC and the separate Bio profile. [Open the studio](https://firasenax.github.io/keytatou/) and try Hibiskusnacht, Nach dem Biss, Chromschädel or a monochrome swarm of bats. Ring, contact and LED clearances follow the selected hardware profile from the first thumbnail through to export.
 
 [Quick guide (DE)](docs/guide.html) · [Catalog with rear ring clearance](docs/style-gallery.svg) · [Fit and calibration](references/scan-v2.md) · [Artwork provenance](references/rights-and-provenance.md)
 
 ## Choose your language
 
-[Deutsch](https://firasenax.github.io/keychromatic/?lang=de) · [English](https://firasenax.github.io/keychromatic/?lang=en) · [Français](https://firasenax.github.io/keychromatic/?lang=fr) · [Svenska](https://firasenax.github.io/keychromatic/?lang=sv) · [Español](https://firasenax.github.io/keychromatic/?lang=es)
+[Deutsch](https://firasenax.github.io/keytatou/?lang=de) · [English](https://firasenax.github.io/keytatou/?lang=en) · [Français](https://firasenax.github.io/keytatou/?lang=fr) · [Svenska](https://firasenax.github.io/keytatou/?lang=sv) · [Español](https://firasenax.github.io/keytatou/?lang=es)
 
 The globe in the header switches the editor, catalog, quick guides and copied Codex brief. A language link takes precedence over a saved preference, followed by the first supported browser language and then German. An explicit selection is stored on your device when storage is available. Your names, project IDs and artwork remain unchanged. The selector also works in the offline studio. Developer documentation and technical file metadata use their source languages.
+
+## Moving from KeyChromatic
+
+KeyTatou is the new name of KeyChromatic. Bookmark [the new Pages address](https://firasenax.github.io/keytatou/). [GitHub redirects repository links and Git operations](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository). Project site addresses change with the repository name. Existing checkouts can use `git remote set-url origin https://github.com/FiraSenax/keytatou.git`.
+
+Use **Open** for an existing JSON project. Its schema, artwork IDs, embedded images and hardware profiles are unchanged. The editor reads the previous language and local endpoint preferences on the same origin. Fit confirmations are cleared on import as before. The laser CLI accepts earlier UV job manifests. Earlier immutable releases keep their original filenames and branding. For a local skill, install the new `keytatou` folder, try `$keytatou`, then move the previous `yubikey-5c-nfc-designer` folder out of your skills directory.
 
 ## The collection
 
@@ -23,17 +31,17 @@ The globe in the header switches the editor, catalog, quick guides and copied Co
 
 ## Codex und ChatGPT
 
-1. Wähle im [Studio](https://firasenax.github.io/keychromatic/) ein Profil und trage die Beschriftung ein. Öffne **Mit Codex gestalten**. Beschreibe deinen Wunsch und prüfe den kopierbaren Auftrag. Er enthält die Namen und Einstellungen. Du entscheidest, in welchem Chat du ihn absendest.
-2. Verwende den [Skill](SKILL.md) mit `$yubikey-5c-nfc-designer` im Chat. Eine Bildreferenz kannst du dort separat anhängen. Der Skill nutzt bei Bedarf das Bildwerkzeug des Chats, soweit verfügbar. Für eine besondere Handschrift kann er ein einzelnes Wortbild auf transparentem Grund erzeugen. Prüfe die Schreibweise selbst.
+1. Wähle im [Studio](https://firasenax.github.io/keytatou/) ein Profil und trage die Beschriftung ein. Öffne **Mit Codex gestalten**. Beschreibe deinen Wunsch und prüfe den kopierbaren Auftrag. Er enthält die Namen und Einstellungen. Du entscheidest, in welchem Chat du ihn absendest.
+2. Verwende den [Skill](SKILL.md) mit `$keytatou` im Chat. Eine Bildreferenz kannst du dort separat anhängen. Der Skill nutzt bei Bedarf das Bildwerkzeug des Chats, soweit verfügbar. Für eine besondere Handschrift kann er ein einzelnes Wortbild auf transparentem Grund erzeugen. Prüfe die Schreibweise selbst.
 3. Mit Dateiausführung erhältst du ein Studio-Projekt. Öffne dessen JSON-Datei über **Öffnen**. Bei getrennten Bildern nutze **Eigenes Motiv** und **Eigenen Schriftzug laden**. Prüfe Ausrichtung und Passung an deinem Key.
 
 Beispielauftrag
 
-> Nutze $yubikey-5c-nfc-designer für „Lia“ ohne Nummer. Ich möchte Fangzähne auf rotem Samt und einen weißen Schriftzug mit hohem L. Halte die Zähne oberhalb des Ringlochs. Gib mir einen Entwurf für die scan-v2-Rückseite als Studio-Projekt.
+> Nutze $keytatou für „Lia“ ohne Nummer. Ich möchte Fangzähne auf rotem Samt und einen weißen Schriftzug mit hohem L. Halte die Zähne oberhalb des Ringlochs. Gib mir einen Entwurf für die scan-v2-Rückseite als Studio-Projekt.
 
 Der statische Editor überträgt keine Aufträge an einen KI-Dienst. Der Katalog, die Pinselschrift und die Exporte funktionieren ohne Modellinstallation. **ComfyUI** ist unter „Optional auf dem eigenen Rechner“ verfügbar. [Einrichtung für lokale KI](docs/local-ai.md).
 
-[Download des Skill-Pakets](https://github.com/FiraSenax/keychromatic/releases/download/v0.4.1/yubikey-5c-nfc-designer.zip) · [Quellstand](SKILL.md)
+[Download des Skill-Pakets](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou.zip) · [Quellstand](SKILL.md)
 
 Für eine lokale Installation entpacke den Skill-Ordner unter `~/.codex/skills/` und führe im Ordner `npm ci --omit=dev --ignore-scripts` aus. Für das reine Projektformat mit Katalogmotiven genügt Node ab Version 22. Bei einem Chat ohne Dateiausführung sind die getrennten Bilder der direkte Weg ins Studio. Eine Vorlage für eine lokale Übergabe mit einem eigenen Wortbild steht im [Skill](SKILL.md#editierbares-projekt-zurückgeben).
 
