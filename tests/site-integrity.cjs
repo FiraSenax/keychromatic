@@ -51,3 +51,9 @@ for (const kind of ['symlink','hardlink','directory']) {
     assert.throws(() => build(root));
   });
 }
+
+test('a changed plate cannot be published under the approved digest', t=>{
+  const [root]=fixture(t);
+  fs.appendFileSync(path.join(root,'assets','plates','biss.jpg'),'changed');
+  assert.throws(()=>build(root));
+});

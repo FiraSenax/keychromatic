@@ -40,7 +40,7 @@ function manifest(dir) {
 
 function verify(root, dir, repository = process.env.GITHUB_REPOSITORY) {
   assert(fs.lstatSync(dir).isDirectory(), 'Expected a site directory');
-  const allowed = [...files, manifestName, 'docs', 'web', 'assets'].sort();
+  const allowed = [...files, manifestName, 'docs', 'web', 'assets', 'assets/plates'].sort();
   const actual = fs.readdirSync(dir, {recursive: true}).map(n => n.split(path.sep).join('/')).sort();
   assert.deepEqual(actual, allowed, 'Unexpected site inventory');
   for (const f of files) {
@@ -48,7 +48,12 @@ function verify(root, dir, repository = process.env.GITHUB_REPOSITORY) {
   }
   assert(readRegular(dir, 'web/geometry.json').equals(readRegular(root, 'assets/geometry.json')));
   const catalog = JSON.parse(readRegular(dir, 'web/catalog.json'));
-  assert.equal(catalog.styles.length, 50);
+  assert.equal(catalog.styles.length, 122);
+  assert.equal(catalog.styles.filter(s=>s.laserBody).length,28);
+  const { plates }=require('../assets/illustrations.json');
+  assert.equal(plates.length,44);
+  assert.deepEqual(plates.map(p=>p.id).sort(),catalog.styles.filter(s=>s.plate).map(s=>s.plate).sort());
+  for(const {id,sha256:hash} of plates)assert.equal(sha256(readRegular(dir,'assets/plates/'+id+'.jpg')),hash);
   assert.equal(catalog.geometryFileSha256, sha256(readRegular(dir, 'web/geometry.json')));
   const sums = manifest(dir);
   assert.equal(readRegular(dir, manifestName).toString(), sums, 'Manifest differs');

@@ -1,12 +1,12 @@
 # Original style catalog
 
-Use the 50 recipes in `assets/styles.json` for procedural artwork or original generated illustrations. Offer three relevant styles first; show the complete catalog when requested. Reuse an explicit choice without asking again. Keep the name and optional key number readable at physical print size.
+List all 122 choices with `node scripts/styles.cjs --list`. The 44 generated illustrations live under `atelier-*`. Start with `atelier-biss`, `atelier-graefin` or `atelier-nachtflug` for a vampire theme, `atelier-chrom` or `atelier-kette` for metal, and `atelier-hibiskus` for floral lettering. The 28 `druck-*` drawings support laser with `--ink`. See [the masked gallery](../docs/style-gallery.svg). The table below indexes the retained classic IDs.
 
 ## Interpret a requested mood
 
 | User wording | Original public styles | Visual direction |
 | --- | --- | --- |
-| Halloween | `halloween-haunt`, `pumpkin-patch`, `ghost-parade`, `gothic-night` | Pumpkins, original ghosts, moonlight and gothic arches |
+| Halloween | `halloween-haunt`, `pumpkin-patch`, `ghost-parade`, `gothic-night` | Pumpkins, original ghosts, moonlight and spider silk |
 | Heavy metal | `heavy-metal`, `molten-forge`, `industrial-steel`, `electric-storm` | Steel, chrome-like facets, lightning and hot fissures |
 | Techno / rave | `rave-pulse`, `acid-wave`, `laser-tunnel`, `midnight-equalizer` | Neon pulses, waves, light tunnels and sound bars |
 | Matrix | `digital-rain`, `glitch-signal`, `terminal-green`, `cyber-circuit` | Original green abstract glyph rain and digital signals |
@@ -15,7 +15,7 @@ Use the 50 recipes in `assets/styles.json` for procedural artwork or original ge
 
 These phrases select a visual mood, not a licensed franchise theme. Public names, shapes, symbols and fictional maps are independent. If the user asks for an unexpected combination, use the richer illustration lane with a detailed original background prompt and apply the same fixed mask afterward.
 
-## All 50 styles
+## The 50 classic styles
 
 | ID | Display name | Category | Mood |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ These phrases select a visual mood, not a licensed franchise theme. Public names
 | `halloween-haunt` | Halloween Haunt | seasonal | spooky, playful, moonlit |
 | `pumpkin-patch` | Pumpkin Patch | seasonal | warm, autumnal, mischievous |
 | `ghost-parade` | Ghost Parade | seasonal | friendly, spooky, playful |
-| `gothic-night` | Gothic Night | seasonal | dark, romantic, architectural |
+| `gothic-night` | Seidenfäden | seasonal | moonlit spider silk |
 | `heavy-metal` | Heavy Metal | metal | loud, sharp, defiant |
 | `molten-forge` | Molten Forge | metal | hot, powerful, forged |
 | `industrial-steel` | Industrial Steel | metal | rugged, mechanical, precise |
@@ -54,7 +54,7 @@ These phrases select a visual mood, not a licensed franchise theme. Public names
 | `epic-realm` | Epic Realm | fantasy | epic, ancient, adventurous |
 | `enchanted-forest` | Enchanted Forest | fantasy | magical, quiet, mysterious |
 | `dragon-scale` | Dragon Scale | fantasy | mythic, armored, powerful |
-| `ancient-runes` | Ancient Runes | fantasy | arcane, ancient, ceremonial |
+| `ancient-runes` | Papierfalten | fantasy | geometric paper folds |
 | `celestial-quest` | Celestial Quest | fantasy | wonder-filled, celestial, adventurous |
 | `urban-hunt` | Urban Hunt | chase | tense, urban, strategic |
 | `night-escape` | Night Escape | chase | urgent, nocturnal, cinematic |
@@ -95,7 +95,7 @@ The gallery is labeled **STYLE STUDIES, NOT PRINT TEMPLATES**. It deliberately o
 
 ## Use the richer illustration lane
 
-Read a recipe's `imagegenPrompt` when the user requests painterly detail or a richer version of the chosen look. This field contains an original text brief, not a hosted API dependency. Send the brief through the local ComfyUI client described in [local AI and laser](local-ai-and-laser.md), then apply the same fixed production mask and separate exact-name layer. Do not ask the image model to determine hole positions or physical dimensions. Avoid exposing an unmasked intermediate as the deliverable.
+Read a recipe's `imagegenPrompt` when the user requests painterly detail or a richer version of the chosen look. This field contains an original text brief, not a hosted API dependency. Use the built-in image tool when available, then apply the same fixed production mask and separate exact-name layer. Do not ask the image model to determine hole positions or physical dimensions. Avoid exposing an unmasked intermediate as the deliverable.
 
 Describe neon, gold, depth and shimmer as printed color effects unless the actual printer configuration and finishing workflow support a separate physical effect. The generic palette does not imply fluorescent ink, metallic ink or raised varnish.
 

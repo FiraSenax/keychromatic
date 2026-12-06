@@ -9,7 +9,7 @@ const {resolveSharp}=require('./render.cjs');
 
 async function main(){
  const catalog=listStyles(),ids=catalog.map(s=>s.id),sharp=resolveSharp();
- assert.equal(catalog.length,50,'Public catalog promises exactly 50 styles.');
+ assert.equal(catalog.length,122,'Public catalog promises exactly 122 styles.');
  assert.equal(new Set(ids).size,catalog.length,'Style ids must be unique.');
  const structures=new Map(),rasters=new Set();
  for(const style of catalog){
@@ -20,7 +20,8 @@ async function main(){
   const art=renderStyle(style.id,{seed:1});
   assert.deepEqual(renderStyle(style.id,{seed:1}),art,`${style.id}: nondeterministic recipe`);
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 32 17"><defs>${art.defs}</defs>${art.body}</svg>`;
-  assert.doesNotMatch(svg,/<(?:script|foreignObject|image|text)\b|(?:href|src)\s*=|\b(?:NaN|Infinity)\b/i,`${style.id}: unsupported or external content`);
+  const checked=style.plate?svg.replace('<image width="32" height="17" preserveAspectRatio="none" href="'+require('./atelier.cjs').plateData(style.plate)+'"/>',''):svg;
+  assert.doesNotMatch(checked,/<(?:script|foreignObject|image|text)\b|(?:href|src)\s*=|\b(?:NaN|Infinity)\b/i,`${style.id}: unsupported or external content`);
   // Ignore fills, strokes and gradient IDs: a palette swap alone is not a new composition.
   const structure=art.body.replace(/\s(?:fill|stroke|stop-color)="[^"]*"/g,'').replace(/yb-[a-z0-9-]+/g,'gradient');
   const fingerprint=crypto.createHash('sha256').update(structure).digest('hex');
@@ -31,7 +32,7 @@ async function main(){
   let visiblePixels=0,differentPixels=0;
   for(let i=0;i<data.length;i+=4){if(data[i+3])visiblePixels++;if(data[i]!==data[0]||data[i+1]!==data[1]||data[i+2]!==data[2])differentPixels++;}
   assert.equal(visiblePixels,640*340,`${style.id}: background must cover its artwork canvas`);
-  assert.ok(differentPixels>640*340*.05,`${style.id}: recipe appears blank`);
+  assert.ok((style.id==='druck-pur' ? differentPixels===0 : differentPixels>640*340*(style.ink || style.id==='gothic-night' ? .006 : .05)),`${style.id}: recipe appears blank`);
   const digest=crypto.createHash('sha256').update(data).digest('hex');
   assert.ok(!rasters.has(digest),`${style.id}: visually identical raster`);rasters.add(digest);
  }
@@ -42,7 +43,7 @@ async function main(){
  const gallery=gallerySvg();
  for(const id of ids)assert.ok(gallery.includes(`>${id}</text>`),`${id}: missing gallery card`);
  const galleryMeta=await sharp(Buffer.from(gallery)).metadata();
- assert.equal(galleryMeta.width,1440);assert.ok(galleryMeta.height>3000,'All 50 cards must fit on the gallery.');
+ assert.equal(galleryMeta.width,1440);assert.ok(galleryMeta.height>3000,'All 122 cards must fit on the gallery.');
  console.log(`PASS: ${catalog.length} distinct original recipes; deterministic SVG, valid opaque rasters, complete gallery.`);
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

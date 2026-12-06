@@ -9,13 +9,18 @@ const files = Object.freeze([
   'docs/local-ai.md',
   'docs/style-gallery.svg',
   'index.html',
+  ...require('../assets/illustrations.json').plates.map(({id})=> {
+    if(!/^[a-z][a-z0-9-]{0,40}$/.test(id)) throw new Error('Invalid illustration id');
+    return 'assets/plates/'+id+'.jpg';
+  }),
+  'web/brush.js',
   'web/app.js',
   'web/catalog.json',
   'web/export-utils.js',
   'web/geometry.json',
   'web/render-core.js',
   'web/styles.css',
-]);
+].sort());
 const csp = [
   "default-src 'none'",
   "script-src 'self'",

@@ -2,29 +2,34 @@
 
 [**Open the studio**](https://firasenax.github.io/keychromatic/) · [Verify this deployment](docs/deployment.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-**Turn a name and a mood into fixed-size UV-print artwork.**
+**Illustrated artwork and brush lettering for a 32 × 17 mm key.**
 
-A browser studio, guided agent skill and local renderer for personalizing security keys, primarily **YubiKey 5C NFC** with the **xTool O1 Omni Printer**. Choose from **50 original styles**, add a name, optionally number a set, and export artwork with the keyring, contact and other protected areas already excluded. Optional image generation runs on **your own machine** through a local ComfyUI installation.
+KeyChromatic pairs a [Codex and ChatGPT skill](SKILL.md) with a browser editor for the YubiKey 5C NFC and the separate Bio profile. [Open the studio](https://firasenax.github.io/keychromatic/) and try Hibiskusnacht, Nach dem Biss, Chromschädel or a monochrome swarm of bats. Ring, contact and LED clearances follow the selected hardware profile from the first thumbnail through to export.
 
-The artwork can change. The selected print geometry stays fixed.
+[Quick guide (DE)](docs/guide.html) · [Catalog with rear ring clearance](docs/style-gallery.svg) · [Fit and calibration](references/scan-v2.md) · [Artwork provenance](references/rights-and-provenance.md)
 
-[Quick guide (DE)](docs/guide.html) · [Browse the 50 styles](docs/style-gallery.svg) · [Local AI setup](docs/local-ai.html) · [Skill instructions](SKILL.md) · [Fit and calibration](references/scan-v2.md)
+## The collection
 
-## What it does
+- **122 UV styles** combine 44 AI illustrations, 28 hand-drawn graphic designs and 50 procedural classics. Browse florals, nocturnal wildlife, vampire imagery, metal, club culture, landscapes and materials.
+- **28 engraving designs** use solid silhouettes, including one plain background for lettering alone. The laser workspace hides color, white underbase and varnish. Import your own image for threshold or dithering. “Platzierung” shows the voids, “Laserdatei” shows the exact black and white output. White stays protected under inversion.
+- **Names are unnumbered by default.** A literal label such as `Mira #2`, a sequence or a list of names can be rendered in batches. Atelier Pinsel is a custom brush alphabet shared across platforms. For a bespoke wordmark, import a transparent PNG and check its spelling. The wordmark belongs to a single complete label. Changing that label removes the binding.
+- **Production files** measure 32 × 17 mm or 1512 × 803 pixels with 1200 dpi. UV can include white underbase and name-only or full varnish. The browser SVG embeds the preview raster. The CLI retains vector contours where the source consists of paths. Generated paintings and PNG wordmarks remain raster images. Fit is checked against the actual device.
 
-- **50 original procedural styles:** tropical flowers, Halloween, heavy metal, rave, digital rain, epic fantasy, urban pursuit, nature, geometric art and more.
-- **Names and key numbers:** `Mira`, `Mira #2`, or a reproducible series such as `Mira #1` through `Mira #3`.
-- **Front, back or both:** standard touch-contact and separate Bio sensor/bezel/LED exclusions.
-- **Fixed physical output:** 32 × 17 mm SVG and 1512 × 803 px transparent PNG with 1200 dpi metadata.
-- **Separate ink layers:** color, white-underbase and optional name-only or full-coverage varnish masks.
-- **Exact outlined lettering:** Unicode text from a suitable local font; no font binaries are bundled.
-- **Reusable design batches:** the same style and background across all names in a set.
-- **Optional illustrated backgrounds:** import a PNG while keeping the dimensions, lettering and exclusions under deterministic control.
-- **An interactive browser studio:** searchable style cards, live preview, model/side controls, artwork positioning, project save/load and PNG/SVG/ZIP downloads.
-- **Local AI:** connect to your own ComfyUI installation. No paid cloud image API and no shared generation service operated by this project.
-- **Optional laser output:** threshold or dithering, with protected areas kept white even when the artwork is inverted.
+## Codex und ChatGPT
 
-The built-in designs run without an image-generation service. The web app can be served through GitHub Pages or entirely from the local service. Browser SVG exports embed the same raster pixels used for the preview; the CLI also supplies SVG with outlined lettering and procedural vector artwork. A browser SVG is not presented as an outlined-vector export.
+1. Wähle im [Studio](https://firasenax.github.io/keychromatic/) ein Profil und trage die Beschriftung ein. Öffne **Mit Codex gestalten**. Beschreibe deinen Wunsch und prüfe den kopierbaren Auftrag. Er enthält die Namen und Einstellungen. Du entscheidest, in welchem Chat du ihn absendest.
+2. Verwende den [Skill](SKILL.md) mit `$yubikey-5c-nfc-designer` im Chat. Eine Bildreferenz kannst du dort separat anhängen. Der Skill nutzt bei Bedarf das Bildwerkzeug des Chats, soweit verfügbar. Für eine besondere Handschrift kann er ein einzelnes Wortbild auf transparentem Grund erzeugen. Prüfe die Schreibweise selbst.
+3. Mit Dateiausführung erhältst du ein Studio-Projekt. Öffne dessen JSON-Datei über **Öffnen**. Bei getrennten Bildern nutze **Eigenes Motiv** und **Eigenen Schriftzug laden**. Prüfe Ausrichtung und Passung an deinem Key.
+
+Beispielauftrag
+
+> Nutze $yubikey-5c-nfc-designer für „Lia“ ohne Nummer. Ich möchte Fangzähne auf rotem Samt und einen weißen Schriftzug mit hohem L. Halte die Zähne oberhalb des Ringlochs. Gib mir einen Entwurf für die scan-v2-Rückseite als Studio-Projekt.
+
+Der statische Editor überträgt keine Aufträge an einen KI-Dienst. Der Katalog, die Pinselschrift und die Exporte funktionieren ohne Modellinstallation. **ComfyUI** ist unter „Optional auf dem eigenen Rechner“ verfügbar. [Einrichtung für lokale KI](docs/local-ai.md).
+
+[Download des Skill-Pakets](https://github.com/FiraSenax/keychromatic/releases/download/v0.4.0/yubikey-5c-nfc-designer.zip) · [Quellstand](SKILL.md)
+
+Für eine lokale Installation entpacke den Skill-Ordner unter `~/.codex/skills/` und führe im Ordner `npm ci --omit=dev --ignore-scripts` aus. Für das reine Projektformat mit Katalogmotiven genügt Node ab Version 22. Bei einem Chat ohne Dateiausführung sind die getrennten Bilder der direkte Weg ins Studio. Eine Vorlage für eine lokale Übergabe mit einem eigenen Wortbild steht im [Skill](SKILL.md#editierbares-projekt-zurückgeben).
 
 ## Use the web studio
 
@@ -50,35 +55,6 @@ Open **Lokale KI** in the studio, use the displayed local address and enter the 
 
 No image model is bundled. Generation speed and quality depend on your model and hardware. The bridge supports its documented standard checkpoint workflow; arbitrary ComfyUI workflows are not implied. If a browser blocks a GitHub Pages page from reaching a loopback service, use the complete studio at the local bridge URL instead. See [the full local AI setup](docs/local-ai.md).
 
-## Ask the skill
-
-Give an agent that supports `SKILL.md` this repository's [skill instructions](SKILL.md). Keep the complete folder structure so its scripts, references and assets remain available. Installation and skill selection depend on the agent you use.
-
-For **local Codex**, clone this repository into a fresh
-`~/.agents/skills/yubikey-5c-nfc-designer` directory, then install the rendering
-dependencies there as described below. An existing clone can instead be copied
-as a complete folder into that location; do not copy private jobs or model files.
-Codex discovers skills in `~/.agents/skills` and project `.agents/skills` folders.
-Invoke it with `$yubikey-5c-nfc-designer` or select it with `/skills`.
-If the new skill does not appear, restart Codex. See the
-[official skill installation documentation](https://learn.chatgpt.com/docs/build-skills).
-
-The agent follows the same catalog and fixed geometry as the studio. Its local
-ComfyUI route requires execution on the computer running ComfyUI and the bridge;
-a hosted Codex workspace cannot reach your desktop through its own loopback address.
-
-Example requests:
-
-> „Mira, Rückseite, Halloween, mit der Nummer #2.“
-
-> „Drei Keys für Jonas, nummeriert ab #1, Techno/Rave in Neonpink und Türkis.“
-
-> „Robin im Stil einer nächtlichen Verfolgungsjagd. Zeig mir drei passende Stimmungen.“
-
-> „Luca, Vorderseite eines Bio. Nutze meine bereits geprüfte Passreferenz.“
-
-The skill collects the missing choices, selects an appropriate style, establishes any missing fit evidence, then creates the files. A new name or color does not require recalibrating an unchanged, already checked profile and setup.
-
 ## Run it locally
 
 ### Requirements
@@ -86,7 +62,7 @@ The skill collects the missing choices, selects an appropriate style, establishe
 - Node.js **22 or newer**.
 - Python **3.11 or newer**, available as `python3`.
 - The dependencies in [`package.json`](package.json) and [`requirements.txt`](requirements.txt).
-- An installed static TTF/OTF font containing the requested characters. The default discovery tries DejaVu Sans or Liberation Sans; use `--font` for another local font.
+- For external font outlines, an installed static TTF/OTF font containing the requested characters. The default discovery tries DejaVu Sans or Liberation Sans; use `--font` for another local font.
 - A system HarfBuzz library for complex-script shaping. The fallback rejects unsupported shaping rather than substituting letters.
 
 The following commands use a POSIX shell. They do not establish tested Windows support.
@@ -153,7 +129,7 @@ Automatic numbering requires the separate outlined text layer. It cannot change 
 
 ## Choose a mood
 
-The catalog contains 50 original recipes with a palette, mood description and illustration guidance. Start with a few relevant choices, then explore the complete gallery.
+Use `node scripts/styles.cjs --list` for the full 122-style catalog. The 44 illustrated plates use the `atelier-` prefix. The dual UV/laser silhouettes use `druck-`. The original 50 identifiers remain available. Two of them have new art, spider silk for `gothic-night` and paper folds for `ancient-runes`. Loading a saved project using these IDs will show the new artwork.
 
 | Mood | Example style IDs |
 | --- | --- |

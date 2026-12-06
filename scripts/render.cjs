@@ -194,12 +194,12 @@ function parseArgs(argv) {
   const values = new Map([
     ['--name', 'name'], ['--names-json', 'namesJson'], ['--style', 'style'],
     ['--side', 'side'], ['--out-dir', 'outDir'], ['--art', 'art'],
-    ['--font', 'font'], ['--varnish', 'varnish'],
+    ['--lettering','lettering'], ['--lettering-text','letteringText'], ['--font', 'font'], ['--varnish', 'varnish'],
     ['--number', 'number'], ['--count', 'count'], ['--number-start', 'numberStart'],
     ['--geometry-profile', 'geometryProfile'], ['--front-profile', 'frontProfile'],
   ]);
   const booleans = new Map([
-    ['--text-in-art', 'textInArt'], ['--front-confirmed', 'frontConfirmed'],
+    ['--brush','brush'], ['--ink','ink'], ['--text-in-art', 'textInArt'], ['--front-confirmed', 'frontConfirmed'],
     ['--geometry-confirmed', 'geometryConfirmed'], ['--help', 'help'],
   ]);
   const seen = new Set();
@@ -244,7 +244,11 @@ function parseArgs(argv) {
   if (options.textInArt && options.varnish === 'name') {
     throw new Error('--varnish name needs an outlined name. With --text-in-art, use --varnish none or full.');
   }
-  personalizeNames(options);
+  const {labels}=personalizeNames(options);
+  if ([options.brush,options.lettering,options.textInArt,options.font].filter(Boolean).length>1)throw Error('Choose one lettering source.');
+  if((options.lettering || options.letteringText) && (!options.lettering || labels.length!==1 || labels[0].displayText!==options.letteringText))
+    throw Error('Use --lettering with --lettering-text matching exactly one complete label.');
+  if(options.ink && options.varnish!=='none')throw Error('Varnish is for UV output.');
   return options;
 }
 
@@ -288,10 +292,11 @@ function nameMarkup(outline, side, color, monochrome = false, options = {}) {
     ? `translate(${number(19.75 - width / 2)} ${number(8.5 - height / 2)}) scale(${number(scale)})`
     : `translate(${number(zone.centerX - height / 2)} ${number(8.5 + width / 2)}) rotate(-90) scale(${number(scale)})`;
   const fill = monochrome ? '#ffffff' : color;
-  const stroke = monochrome ? '' : ' stroke="#120d23" stroke-opacity="0.85" stroke-width="0.13" stroke-linejoin="round" paint-order="stroke" vector-effect="non-scaling-stroke"';
+  const stroke = monochrome || options.ink || outline.shaping==='original-brush' ? '' : ' stroke="#120d23" stroke-opacity="0.85" stroke-width="0.13" stroke-linejoin="round" paint-order="stroke" vector-effect="non-scaling-stroke"';
   const bounds = side === 'back'
     ? { x: number(19.75 - width / 2), y: number(8.5 - height / 2), width: number(width), height: number(height) }
     : { x: number(zone.centerX - height / 2), y: number(8.5 - width / 2), width: number(height), height: number(width) };
+  if(outline.alphaPng)return {markup:`<image width="${outline.width}" height="${outline.height}" transform="${transform}" href="data:image/png;base64,${outline.alphaPng}"/>`,visibleHeightMm:number(height),bounds};
   return { markup: `<path d="${xml(outline.path)}" transform="${transform}" fill="${xml(fill)}"${stroke}/>`, visibleHeightMm: number(height), bounds };
 }
 
@@ -303,7 +308,7 @@ function buildArtwork(name, side, style, outline, artData, textInArt, options = 
   const selected = selectProfiles(options);
   const text = textInArt ? { markup: '', visibleHeightMm: null } : nameMarkup(outline, side, style.textColor || '#ffffff', false, options);
   const background = artData
-    ? `<rect width="32" height="17" fill="#151020"/><image x="0" y="0" width="32" height="17" preserveAspectRatio="none" href="data:image/png;base64,${artData}"/>`
+    ? `<rect width="32" height="17" fill="${options.ink ? '#fff' : '#151020'}"/><image x="0" y="0" width="32" height="17" preserveAspectRatio="none" href="data:image/png;base64,${artData}"/>`
     : style.body;
   const description = `${name}; ${side}; fixed 32 x 17 mm independent print panel. Geometry ${selected.geometryProfile}; front ${selected.frontProfile}; SHA-256 ${entryGeometryHash(side, selected)}. All functional exclusions are transparent on every ink layer. ${side === 'front' ? 'Check the actual contact, bezel and any indicator windows before production.' : 'Align the selected hole clearance to the physical key.'}`;
   const color = wrapSvg(side, artData ? '' : style.defs, background + text.markup, `${name} — ${style.label} — ${side}`, description, options);
@@ -374,7 +379,7 @@ async function run(options) {
   const outDir = resolveOutputDirectory(options.outDir);
   const sharp = resolveSharp();
   const { renderStyle } = require('./styles.cjs');
-  const style = renderStyle(options.style, { width: W, height: H, seed: 1 });
+  const style = renderStyle(options.style, { width: W, height: H, seed: 1, ink:options.ink });
   if (!style || typeof style.body !== 'string' || typeof style.defs !== 'string') throw new Error('Style renderer returned an invalid object.');
   if (fs.existsSync(path.join(outDir, 'manifest.json'))) throw new Error('This output directory already contains a manifest. Choose a new output directory to avoid mixing versions.');
   let artData = null;
@@ -383,7 +388,8 @@ async function run(options) {
     if (metadata.format !== 'png') throw new Error('--art accepts a PNG only.');
     artData = (await sharp(imagePath).png().toBuffer()).toString('base64');
   }
-  const font = options.textInArt ? null : findFont(options.font);
+  const {brushOutline}=await import('../web/brush.js');
+  const custom=options.lettering ? await require('./lettering.cjs').alphaOutline(sharp,options.lettering,options.letteringText,options.ink) : null;
   const sides = options.side === 'both' ? ['back', 'front'] : [options.side];
   const entries = [];
   const queued = [];
@@ -400,7 +406,9 @@ async function run(options) {
       nameStem = `${baseStem}_${hash}`;
     }
     seenStems.add(fileKey(nameStem));
-    const outline = options.textInArt ? null : outlineName(name, font);
+    const brush = (options.brush || style.edition && !options.font && !options.textInArt && !custom) ? brushOutline(name) : null;
+    if(options.brush && !brush)throw Error('Atelier Pinsel does not cover this name. Choose a local font or a transparent PNG.');
+    const outline = options.textInArt ? null : custom || brush || outlineName(name, findFont(options.font));
     for (const side of sides) {
       const productionAllowed = side === 'front' ? !!options.frontConfirmed
         : selected.geometryProfile === 'original-v1' || !!options.geometryConfirmed;
@@ -440,7 +448,7 @@ async function run(options) {
             : selected.geometryProfile === 'original-v1' ? 'legacy-layout' : !!options.geometryConfirmed,
           front: side === 'front' ? !!options.frontConfirmed : null },
         maskSha256: crypto.createHash('sha256').update(maskPath(side, options)).digest('hex'),
-        text: { source: options.textInArt ? 'embedded-art-requires-visual-check' : 'outlined-local-font',
+        text: { source: options.textInArt ? 'embedded-art-requires-visual-check' : custom ? 'single-label-alpha-requires-visual-check' : brush ? 'original-brush' : 'outlined-local-font',
           exactString: name, visibleHeightMm: art.visibleTextHeightMm,
           fontFamily: outline?.fontFamily || null, fontFile: outline?.fontFile || null,
           shaping: outline?.shaping || null, boundsMm: art.textBoundsMm,
@@ -467,7 +475,7 @@ async function run(options) {
     frontProfileSha256: selected.frontProfileSha256,
     geometry: { ...selected.geometry, extraFrontExclusions: selected.front.extraExclusions },
     profileProvenance: { frame: GEOMETRY.geometryProfiles[selected.geometryProfile], front: GEOMETRY.frontProfiles[selected.frontProfile] },
-    artwork: options.art ? { kind: 'provided-png', filename: path.basename(options.art), mapping: 'entire image mapped to 32 x 17 mm before native clipping', textInArt: options.textInArt } : { kind: 'original-procedural-style' },
+    artwork: options.art ? { kind: 'provided-png', filename: path.basename(options.art), mapping: 'entire image mapped to 32 x 17 mm before native clipping', textInArt: options.textInArt } : { kind: style.edition==='illustration' ? 'generated-illustration' : options.ink ? 'monochrome-imprint' : 'original-procedural-style' },
     layerSemantics: { color: 'visible color artwork', white: 'white underbase coverage; use as a white-channel mask', varnish: 'optional varnish coverage; use as a varnish-channel mask', preview: 'placement visualization only; never print' },
     notes: ['Print at 32 x 17 mm. Do not fit the artwork to the device overall dimensions.',
       'All exclusions are truly transparent in every production ink layer.',
@@ -500,6 +508,10 @@ function help() {
                         Confirms the selected FRONT's frame too, never a back.
 --art FILE.png          Optional full-panel PNG artwork; native mask remains fixed.
 --text-in-art           Name is already in artwork; one name only, no name-varnish.
+--brush                 Original Atelier Pinsel lettering (default on new styles).
+--lettering FILE.png    Transparent single-label wordmark, 6 MP maximum.
+--lettering-text TEXT   Required exact display label for that image. Verify spelling visually.
+--ink                   Use a druck-* silhouette for subsequent laser conversion.
 --font FILE.ttf         Optional local static TTF/OTF font; no fonts are bundled.
 --varnish none|name|full Default: none. Exclusions apply to every ink layer.
 --out-dir DIR           Fresh output folder (required).
