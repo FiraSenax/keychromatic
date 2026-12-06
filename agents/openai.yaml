@@ -1,6 +1,6 @@
 interface:
   display_name: "KeyTatou Studio"
-  short_description: "Das Tattoostudio für Security-Keys mit UV-Druck und Gravur"
-  default_prompt: "Nutze $keytatou für ein eigenes Motiv mit passender Schrift. Zeige den Entwurf mit ausgespartem Ringloch und liefere ein editierbares Studio-Projekt."
+  short_description: "YubiKey 5C NFC & Bio · UV / Laser · DE EN FR SV ES"
+  default_prompt: "$keytatou · Mein Motiv / My design / Mon motif / Mitt motiv / Mi diseño …"
   icon_small: "./assets/designer-icon.svg"
   icon_large: "./assets/designer-icon.svg"
