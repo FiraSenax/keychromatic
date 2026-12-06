@@ -1,0 +1,403 @@
+{
+  "origin": "Generated for KeyChromatic with the built-in image generation tool. Artwork only. Resized and encoded with sharp to metadata-free JPEG, quality 87 / 4:4:4.",
+  "prompt": "Stylized concept illustration for a miniature luxury art print. ONE edge-to-edge rectangular landscape painting in a wide 32:17 ratio, flat artwork filling the canvas. Art direction: {brief} Compose for a name that will be added separately: keep the middle-right (x 30–92%, y 30–70%) subdued and dark enough for a white inscription, with natural atmospheric or material texture there. Put the sharpest focal details near the left, upper or lower edge; shapes continue beyond the canvas. Strong silhouette legible at 32 mm. Absolutely no text, lettering, numbers, monogram, logos, mockups, device, ring hole, cutouts, frames, blank label panel, church, cross, religious symbols or sacred architecture.",
+  "placement": " The rectangle x=0–25%, y=31–69% will be partly removed in a later process, so leave only secondary texture there. Avoid placing focal features there. Keep key details within y=0–28% or y=74–100%. Paint the entire canvas continuously.",
+  "plates": [
+    {
+      "id": "hibiskus",
+      "label": "Hibiskusnacht",
+      "category": "Florales",
+      "brief": "Flamboyant large hibiscus flowers with centers in bottom left (12%,88%), top left (22%,12%), top right (94%,9%) and lower right (92%,92%). Vivid hot pink, orange, purple petals with detailed veins and pollen, brilliant teal foliage. Handpainted glowing illustration set against near-black plum. Keep the middle-left (14%,50%) covered by broad teal leaves, no flower center there.",
+      "composition": "perimeter",
+      "sourceSha256": "3552ed0d88030cc033af127d03e564f5015ae8817b063f978c3714b33b1c5020",
+      "sha256": "44e87cad024bb24365517f93e855326d2d8569aaa41fdcb784b695f9f66971ad"
+    },
+    {
+      "id": "mohn",
+      "label": "Mohnseide",
+      "category": "Florales",
+      "brief": "Huge vermilion Iceland poppies with crumpled, translucent backlit petals and dancing slender stems on dark petrol, asymmetrical vintage Japanese botanical poster, ink stippling.",
+      "composition": "standard",
+      "sourceSha256": "77fd98bc365160445352087d7a3bb3e3b00ac73f5747a4fe2855f1a2f0ad0e56",
+      "sha256": "38cf06580a326483e39d177ee42eac969af9cb858ae2639edcccadeae5f0a66c"
+    },
+    {
+      "id": "iris",
+      "label": "Iris in Tinte",
+      "category": "Florales",
+      "brief": "Ruffled bearded iris flowers in ultramarine, icy periwinkle and honey, curving blades, on aubergine. Layered egg tempera and ultrafine botanical drawing, petals cascade at left.",
+      "composition": "standard",
+      "sourceSha256": "66aadf7b82cb685bd665c2cbee52a2ddf451dbd31262c1c9f8a7eb9835eb44d3",
+      "sha256": "ddb997bb5cafd10da3d4cef622381a527e2e587533c525ae954f2c1558a7a263"
+    },
+    {
+      "id": "pfingstrose",
+      "label": "Pfingstrosensamt",
+      "category": "Florales",
+      "brief": "Powder pink peony with coral shadows, tawny bronze leaves, lush Dutch still life on wine, two oversized blossoms clipped by edges, matte painterly chiaroscuro.",
+      "composition": "standard",
+      "sourceSha256": "d546037eab0a8951412aa51613e59e73d9bd5ad57e433e742f98a2fc8a0b801d",
+      "sha256": "1b4ca4c8dff0833b37cc47a9176ba398dcc03551f99d0ce9c491ea2d1489e168"
+    },
+    {
+      "id": "magnolie",
+      "label": "Magnolienlicht",
+      "category": "Florales",
+      "brief": "Porcelain magnolia blossoms on twisting diagonal copper branches that cross the upper margin, muted eucalyptus and ivory petals set against deep pine. Japanese silk screen print, elegant shapes and delicate shadow.",
+      "composition": "standard",
+      "sourceSha256": "a634a852fde590a723fae5a6c35eb3beea9354537e38b4a965036a71cafd013d",
+      "sha256": "61fbaa02c3253ca44eed530d71ec7ccf845a16a277893e0e6f61b1203455b409"
+    },
+    {
+      "id": "dahlie",
+      "label": "Dahlienfeuer",
+      "category": "Florales",
+      "brief": "Vivid coral and mango dahlias, geometric curls in their petals, cinematic macro on midnight indigo, leaves in muted sage, tightly cropped focal cluster on left.",
+      "composition": "standard",
+      "sourceSha256": "02e18c195c05aba99b6b48ce63f3dc36551d4147d5df8391e5c890d3f0d6be95",
+      "sha256": "6e974fc0696fd3693b5c0648eeef7480d4cb133d88d0dd39f6625126e51524b0"
+    },
+    {
+      "id": "orchidee",
+      "label": "Wildorchidee",
+      "category": "Florales",
+      "brief": "Exotic lime-green and plum spotted orchid petals, cascade descending from top left and rising from bottom right, near-black plum background, striking fashion textile engraving.",
+      "composition": "standard",
+      "sourceSha256": "fcd4af343980aa32e0061eefd89975a16f0fa20f9bed58ea61ec43438de3c08d",
+      "sha256": "c922293ca87d2df731acb7d073f1955ea4e1041c211584ae8ad6d52e60f32f8c"
+    },
+    {
+      "id": "lotus",
+      "label": "Seerosengarten",
+      "category": "Florales",
+      "brief": "Luminous pink water lilies, round jade pads afloat on inky teal reflective water, painterly oil impasto, broken reflections along bottom edge, top-down.",
+      "composition": "standard",
+      "sourceSha256": "b87df307cdebf0c9c7274b341fb16c2d848688bb46b461b3ca1accf46c1f4296",
+      "sha256": "b3a0692dc01f756da248ee31ffc0c3c68014829cae1b533661a15635df624875"
+    },
+    {
+      "id": "pfau",
+      "label": "Pfauenauge",
+      "category": "Fauna",
+      "brief": "Peacock feather eyes in iridescent peacock teal, lapis and antique brass, swooping plumage from left crossing bottom, midnight petrol, ornate Art Nouveau enamel work.",
+      "composition": "standard",
+      "sourceSha256": "d5de215601291ab2b9024a926e1ef3b1053123be6aebfc84251ef337d0ac7e18",
+      "sha256": "d14cacb0e17efb338e6e873f9d22f7d538bc8252cd96a2b66c7611d4f4ae15f8"
+    },
+    {
+      "id": "falter",
+      "label": "Atlasfalter",
+      "category": "Fauna",
+      "brief": "Show a complete emperor moth with wings extended horizontally, spanning x 2–38%, entirely within top quarter of the canvas. Delicate sepia naturalist engraving on port wine, feathery antennae. A fern across lower right.",
+      "composition": "perimeter",
+      "sourceSha256": "0bbfa31a29255b47db1db028f62ce3e1202aceee8a923343bbc0d508914978ea",
+      "sha256": "afc1e6b97b1bd1ac70306a0a4e936a6d2bfdb612f76dac87c30c6eec42850056"
+    },
+    {
+      "id": "karpfen",
+      "label": "Koiteich",
+      "category": "Fauna",
+      "brief": "Two vermilion and cream koi fish, one at left and one swimming along bottom right, ultramarine pond and slender silver ripples, Japanese woodblock print with visible pigment texture.",
+      "composition": "standard",
+      "sourceSha256": "00abf778a92f52e37d735f2e9649485d0cc4ff6e12c699e5e99c2e2615fa2fda",
+      "sha256": "a7a538bbffde06cb0142b79725a5eb4fde780ed032044a925ea5e9f14867588b"
+    },
+    {
+      "id": "quallen",
+      "label": "Leuchtquallen",
+      "category": "Fauna",
+      "brief": "Glowing translucent jellyfish in electric cyan and coral, bells along top left, silky tentacles trailing across lower margin, deep midnight Atlantic blue, bioluminescent naturalist illustration.",
+      "composition": "standard",
+      "sourceSha256": "34528d812b3f15973f5cca7574b8cb412dee36cea5c50c1468b1e5e106f1b285",
+      "sha256": "1f705e8a2f69f62b99a49fbeb551899b21922bdc12de4c48e4ffb3276c2555fe"
+    },
+    {
+      "id": "kolibri",
+      "label": "Nektarflug",
+      "category": "Fauna",
+      "brief": "An iridescent emerald hummingbird poised in the upper left, flashing ruby throat, orange heliconia along lower right, jungle teal background, gouache brush and metallic glints.",
+      "composition": "standard",
+      "sourceSha256": "3d91006bbd40ba37bba9936f326cd3718f619b4006943eb08d2e3405e741e0d0",
+      "sha256": "39b5975626f72feca27fce7f6baacc7c18723c9bee1f152fdb163ea415bbe337"
+    },
+    {
+      "id": "fuchs",
+      "label": "Kupferfuchs",
+      "category": "Fauna",
+      "brief": "A copper red fox curled in the lower left among fern fronds, silhouetted fir grove, dark forest green dusk, 1930s illustrated travel print, fine fur in warm copper.",
+      "composition": "standard",
+      "sourceSha256": "490c6ddb6477ee7c50246acdf7bed02ac33754b7e7b9ee339bd0e0b6e2de1282",
+      "sha256": "3ad9ea24b6422a27066438ee2b0e44d6c3b31a04fe89ff2411e5344ce24878af"
+    },
+    {
+      "id": "meer",
+      "label": "Brandung",
+      "category": "Fernweh",
+      "brief": "Dramatic waves of Prussian blue with sculptural ivory foam cresting on the left and curling along bottom, midnight open water, Japanese carved print in layered indigo inks.",
+      "composition": "standard",
+      "sourceSha256": "9e822e885f9004a8fb69d875ae929f6c5e4a38ebf9a556f1072994030e18a05c",
+      "sha256": "115fe8fb6a8c26a8df98b656429836b632c8078028a5c344c76267334e85f703"
+    },
+    {
+      "id": "duene",
+      "label": "Wüstengold",
+      "category": "Fernweh",
+      "brief": "Terracotta desert dunes at twilight, fine wind ripples and raking gold sunlight at lower edge, enormous plum sky, screen printed vintage travel poster with pigment grain.",
+      "composition": "standard",
+      "sourceSha256": "29ae0dfa19f44bf9444123efd8cc2996f5cfbea2e8e53b0e3881ef18d4c4b7e1",
+      "sha256": "5c0d6994acf217312c474fc5edc39ea316b247d1dd4749046acb301a43212ae4"
+    },
+    {
+      "id": "berge",
+      "label": "Alpenglühen",
+      "category": "Fernweh",
+      "brief": "Layered alpine glaciers with coral-lit serrated summits on left descending toward right, indigo twilight and still lake at bottom, crisp atmospheric alpine lithograph.",
+      "composition": "standard",
+      "sourceSha256": "542125ef0171b833a441bcce04e9f8d9478f0a4fa6f920125fef9fd8a077bbb9",
+      "sha256": "377d6a4b06a91d9045df496de52bc9ab84fc1f6520e34c14577beef0cfb307e7"
+    },
+    {
+      "id": "tang",
+      "label": "Tangwald",
+      "category": "Fernweh",
+      "brief": "Forests of translucent amber kelp, sweeping blades and shafts of sea light on deep blue-green water, botanical cyanotype meets copper etching, pronounced underwater depth.",
+      "composition": "standard",
+      "sourceSha256": "5f5f11c299582f629e2169d43ea845e7631ad097a4d6e78f2443dce910f71dc4",
+      "sha256": "1e8c2a9a93a13c1152637586989a99317231ab8607ef6935bd17796082c0dfd4"
+    },
+    {
+      "id": "regen",
+      "label": "Regenstadt",
+      "category": "Fernweh",
+      "brief": "Rain-soaked futuristic Tokyo alley with cyan and carmine light reflected in wet asphalt, buildings to left and along lower edge, upper right deep violet mist, cinematic graphic novel painting. No signs or glyphs.",
+      "composition": "standard",
+      "sourceSha256": "8667cc465b1bc4293ff6b8c30ea896120b43f575e98bccbd1a095b25eacaa633",
+      "sha256": "2f97fb8559263fc958d9c49cf816d1d11618aa3c3ec4fee75bbfa299e000568e"
+    },
+    {
+      "id": "achat",
+      "label": "Achatstrom",
+      "category": "Materie",
+      "brief": "Polished agate cross section with concentric mineral bands of jade, sea glass, copper and ink blue pooled along the left and bottom, dark green center. Dramatic lapidary macro.",
+      "composition": "standard",
+      "sourceSha256": "e8da0dc57c8aa89c946633a267b97391c1d06ef509a2fe000c557b2d21f4da75",
+      "sha256": "3e608f0d40c0162446af393c01f761800548d62d3291d3139d330a457b920991"
+    },
+    {
+      "id": "opal",
+      "label": "Schwarzopal",
+      "category": "Materie",
+      "brief": "Black opal macro with fractured iridescent green, turquoise and orange fire caught in angular seams at the margins of dark obsidian, strong material tactility.",
+      "composition": "standard",
+      "sourceSha256": "3d73302b37f8a43b30fdf1b5ca827a4139367b3c5e3ed34fc36e56d52b2bbb6f",
+      "sha256": "41b0489e7b82b3b686d4a7e049a9759c4f4d745c590259ece1d5aa24485b71f8"
+    },
+    {
+      "id": "marmor",
+      "label": "Papiermarmor",
+      "category": "Materie",
+      "brief": "Hand-marbled ebru paper, feathery combed curls in persimmon, rose, pistachio and teal sweep around a dark claret pool, visible paper tooth, rare book endpaper.",
+      "composition": "standard",
+      "sourceSha256": "d78e3dee82c669fec34426180a16939d5775bf0dacf56dff979ee2e886d346fa",
+      "sha256": "541c56d2cc73b51757b8eca9727cc2124671b56864a5f05590833d5078d89702"
+    },
+    {
+      "id": "seide",
+      "label": "Kupferseide",
+      "category": "Materie",
+      "brief": "Folded shot silk billowing like sails, burnt copper highlights against deep petrol shadows, diagonal movement along margins, fine woven sheen, fashion photography.",
+      "composition": "standard",
+      "sourceSha256": "5b9dcbfd184d96dc720d2c8e05fcdac5aab3f52bcb3fb1ebaf36cae0010ff2da",
+      "sha256": "e5b5554fda68f469110a48eb39016c3eef1f4df86f3ec1f2e27006c9eda8db61"
+    },
+    {
+      "id": "koralle",
+      "label": "Korallenrot",
+      "category": "Materie",
+      "brief": "Intricate fan corals in poppy red and sunlit apricot, branching around deep indigo sea, hand-coloured 19th century marine engraving with clear silhouettes.",
+      "composition": "standard",
+      "sourceSha256": "80407151b1a6ae8e947462a14bfe6038c8d499581ac9ae1158b19f3fc13c21ef",
+      "sha256": "9ed062192e43094a74d7d6801f11c6b25a5afb5a97a227983fa26bc4695b3cc7"
+    },
+    {
+      "id": "vinyl",
+      "label": "Plattenladen",
+      "category": "Nachtleben",
+      "brief": "Close-up of lacquered vinyl records and a stylus at left, orange and hot-pink concentric reflections, analogue halftone textures, plum blackout behind. 1970s record-sleeve photography, no labels.",
+      "composition": "standard",
+      "sourceSha256": "9b819c4aed7eeb747d1b0a242b94e1d6c1aa6bd98d1d06545e867a45eb28f1d5",
+      "sha256": "a4e93464768f9f12ec9448bb2b94b50bd7762cca619bfc7ccf6ebfd166860f2f"
+    },
+    {
+      "id": "buehne",
+      "label": "Clubnebel",
+      "category": "Nachtleben",
+      "brief": "Low angle in a nightclub with neon lime and violet fans of light slicing through smoke, silhouettes crowded along bottom edge, deep violet above. Expressive grainy concert photography, no performers or equipment in center.",
+      "composition": "standard",
+      "sourceSha256": "da03e7951dfb6ddf74517dfbc293566a71085c90ac664346e8d7e3c1d742e752",
+      "sha256": "dd2364ce1eea50910cb89e2d8c1dcfd06cdfb13e6e17a7a48ec1ea5de36392a5"
+    },
+    {
+      "id": "verstarker",
+      "label": "Rückkopplung",
+      "category": "Nachtleben",
+      "brief": "Burnt-orange electric guitar body clipped along left edge and chrome guitar strings running across bottom, hot backstage rim light, black velvet shadows. Gritty analog macro photography.",
+      "composition": "standard",
+      "sourceSha256": "9768487ad74295d83f7b42a38476c786f82f71a66a0257b3dc8a9a918e29c1d7",
+      "sha256": "9bf558f7123639e123c7c39d8c1db53f0954e636e000ab13ec924adbeb31ead5"
+    },
+    {
+      "id": "beton",
+      "label": "Betontakt",
+      "category": "Nachtleben",
+      "brief": "Bold brutalist concrete building, stepped cantilevered facades in pale sand and vermilion against flat dusky black sky. Dramatic Swiss architectural screenprint.",
+      "composition": "standard",
+      "sourceSha256": "c43f87ee3f5d48ecbd402c612409755c9de7ac207ac33ccaa96c20194ae210fb",
+      "sha256": "614e3747db3db98400929fe4263031065af00e3bcb29ca9361423d2f0d54e3d6"
+    },
+    {
+      "id": "orbit",
+      "label": "Ringplanet",
+      "category": "Kosmos",
+      "brief": "A glowing Saturn and its rings entirely in the TOP QUARTER, above a shadowy indigo horizon. Crisp amber planetary sphere centered at (22%,15%). Star chart aesthetic.",
+      "composition": "perimeter",
+      "sourceSha256": "4c82195c7d6be617079bbce0cb8ac63346e1e02d80a74887ec321a5a07683d58",
+      "sha256": "5d9eb07aa5c49ed3000e416f019fbef359cab6643295f322a350dd341454c29c"
+    },
+    {
+      "id": "nebula",
+      "label": "Sternenstaub",
+      "category": "Kosmos",
+      "brief": "Dense nebula columns in coral, turquoise and molten gold along the left and bottom, spectacular deep space dust and tiny distant stars, indigo void. Detailed astronomical painting.",
+      "composition": "standard",
+      "sourceSha256": "ae5de6ecdeda71147c9a629d4a739d038fcca912d6627736288deb1f303258b6",
+      "sha256": "e0652605fcdf79e88daeb23990c92ce9a234815c472e28e1b5a2421a105e9904"
+    },
+    {
+      "id": "rennbahn",
+      "label": "Steilkurve",
+      "category": "Tempo",
+      "brief": "An orange vintage sports coupe seen in side profile racing across the bottom quarter, entire body visible with wheel centers at y 90%. Abstract diagonal racing stripes along top. Midnight graphite and tangerine racing screen print, no lettering.",
+      "composition": "perimeter",
+      "sourceSha256": "4e1cb8b0998966f4fa6c4a6274e2b216e9e7d8f58ee1bfd57577dbab49352024",
+      "sha256": "394d68fd1827f833cc6b6e795c5121c60a09969959f8bd961d9c1a1c024cb2cc"
+    },
+    {
+      "id": "faltschicht",
+      "label": "Plakatabriss",
+      "category": "Grafik",
+      "brief": "Torn layered screenprinted paper fragments in ultramarine, vermilion, citrine and bone on indigo black, rough pulled silkscreen texture, elegant angular collage in the margins. Absolutely no letterforms, collage is abstract.",
+      "composition": "standard",
+      "sourceSha256": "fc8396134eeb5a2def471e80dfd442f7c3b8e38011dc3d27821a88160d322f28",
+      "sha256": "52ea86d2ac783c16307d50e42bf2f5c63e61021390af03e6a87baf3bb0cab33b"
+    },
+    {
+      "id": "biss",
+      "label": "Nach dem Biss",
+      "category": "Vampir & Goth",
+      "brief": "Gothic vampire lips lacquered oxblood and two unmistakable pearl fangs in the upper left, single ruby red droplet at the corner, torn silk crimson ribbon at bottom, pitch black velvet ground. Fashion horror poster in rich painted gouache. Mouth entirely above midline, fangs visible.",
+      "composition": "ring",
+      "sourceSha256": "2df11d88591119db13f19c504b29e2213938e952d7cde120874aa093fd5deae9",
+      "sha256": "fb5aa2a6fea7162e92e3c1131d69f80ae8c84cbf901d26f6c8f5d0a549eed05e"
+    },
+    {
+      "id": "graefin",
+      "label": "Die Gräfin",
+      "category": "Vampir & Goth",
+      "brief": "Close cropped adult vampire countess profile facing right, pale cheek, windswept dark hair and ruby eye, visible elegant fang, exquisite high black ruff. Crimson eclipsed moon at top right, velvet shadow, dark romantic oil portrait. Face in upper left third.",
+      "composition": "ring",
+      "sourceSha256": "87ea39b910ccdaa52c73c756f2741ef383a0382d727a8168030881777ba26430",
+      "sha256": "870e42398df5695830c84d9c2f9da07d774342c8868489799b250317358736e7"
+    },
+    {
+      "id": "nachtflug",
+      "label": "Blutmondflug",
+      "category": "Vampir & Goth",
+      "brief": "Black bats silhouetted in flight past an enormous blood red moon near the upper left, wispy scarlet clouds in bottom corners, immense inky night void. Classic horror screenprint, atmospheric grain.",
+      "composition": "ring",
+      "sourceSha256": "9c187cfc8d1f30ab031d3bc4b0c93ee58065cedc65e8d24d811ab5b1fe1164b3",
+      "sha256": "7738c2643e301388ab39fa8e3203ada81f44e5fb8a417bdf69b1a19c2229ad48"
+    },
+    {
+      "id": "samt",
+      "label": "Schwarze Rosen",
+      "category": "Vampir & Goth",
+      "brief": "Monumental crimson roses and near-black petals, pearlescent edges and red enamel beads framing lower left and upper right, plum black velvet, baroque oil painting, flowers only.",
+      "composition": "perimeter",
+      "sourceSha256": "e77596f628c553878a306f3e53eee4c992b4841c6bebc62b56bf5888d43ee0b6",
+      "sha256": "0ec2f52110e21f60ca84a070d9a320ba470ffc2043d7639269ac4127f7d05672"
+    },
+    {
+      "id": "rabe",
+      "label": "Rabenschatten",
+      "category": "Vampir & Goth",
+      "brief": "Jet black raven in profile with silver etched feathers and a pale glass eye. Clipped garnet circle behind its head at upper left, scattered black feathers against sanguine dark, etching and handpainted oils.",
+      "composition": "ring",
+      "sourceSha256": "e68b527b1891a34e1a3a0ae1449beb23b9acae1f59b868f0772652e824b997d2",
+      "sha256": "9544eac45d6640ec70aa02d0a150c1591d46cad389132eee18320b74c019dc5d"
+    },
+    {
+      "id": "spitze",
+      "label": "Trauerspitze",
+      "category": "Vampir & Goth",
+      "brief": "Extraordinary intricately woven black lace and garnet pendants, close macro threads crisscrossing warm ruby silk, antique jewelry and subtle shadow across center. Only fabric and jewelry.",
+      "composition": "perimeter",
+      "sourceSha256": "519dff3cb20cfea107249144bdf87e8399c6d09dc7082107d518f9a8cd976a14",
+      "sha256": "63000803a06dbd3232bc28ad639b34e028eeb63458e9eb647ae12da309cb59b3"
+    },
+    {
+      "id": "fledermaus",
+      "label": "Flügelsamt",
+      "category": "Vampir & Goth",
+      "brief": "Magnificent charcoal fruit bat with wings unfurled, expressive upright ears, pale blue rim light on wing membranes. Sharp crescent moon at right and rich indigo mist, vintage naturalist horror poster. Subject at upper left.",
+      "composition": "ring",
+      "sourceSha256": "322bde9f3258ac3d824bc667d86939fb8d0048499706b8042a88d01a6ffc0ac8",
+      "sha256": "6dc318395657da236cf939308528763409d8bd72e1ed6a96344e4613f809c629"
+    },
+    {
+      "id": "karmin",
+      "label": "Karminrausch",
+      "category": "Vampir & Goth",
+      "brief": "Massive liquid ruby splash with glossy ink droplets cresting along top and bottom, dramatic black lacquer throughout middle. Ultra realistic high speed photography, entirely abstract.",
+      "composition": "perimeter",
+      "sourceSha256": "304736afce154805f18c204b655cb53bcdab6a195c55bd46fa0b959bb9ea907a",
+      "sha256": "b40dd448c27b43c082b31e50b58514deec7edb1c49bb4a205696dcf1cc4da0b2"
+    },
+    {
+      "id": "chrom",
+      "label": "Chromschädel",
+      "category": "Metal",
+      "brief": "A single gleaming silver human skull face fully contained in top 28% on the left, both eye sockets and jaw visible, reflected vermilion hot light, torn chrome along lower right, brushed near-black titanium. Extreme metal record sleeve, skull only, no birds.",
+      "composition": "perimeter",
+      "sourceSha256": "2d5c9c730eead28c0fcd83dfd58e50cdd6862c301d311dd7b77d7eb4a1aa4e62",
+      "sha256": "3632c29fe5cc3c535157882a8cfb7ef09b2e27e6dbd67f86adf98985bfb64f50"
+    },
+    {
+      "id": "kette",
+      "label": "Kaltstahl",
+      "category": "Metal",
+      "brief": "Heavy chrome chains in crisscross waves along edges with fierce red and white reflections, black shadow in center. Industrial photorealism, only chains.",
+      "composition": "perimeter",
+      "sourceSha256": "010c45b93b70feaa2ea5337638cd6640a6702d02eb176ff35a4870ccb629f594",
+      "sha256": "015861ae1822b944f02e5b13b922c5d16db281f0ee1e6d568b0e4474bee5026f"
+    },
+    {
+      "id": "kessel",
+      "label": "Glutwerk",
+      "category": "Metal",
+      "brief": "Spectacular liquid copper stream splashing into a boiling foundry at bottom left, angular dark metallic shards against coal and fire, high speed photo, solely hot glowing metal, no animals or figures.",
+      "composition": "perimeter",
+      "sourceSha256": "33bae921433b5b9d642d9097da4e227fbf36c10f5b5c0d2e68591b404aae3577",
+      "sha256": "8923e84b92518c27fe5445c8aecde4cc5efb8c9ebf4128c11950c3e23035c25f"
+    },
+    {
+      "id": "schall",
+      "label": "Doppelpedal",
+      "category": "Metal",
+      "brief": "Tight crop of thunderous double kick drums, copper cymbal flashing at upper left, metal hardware in brutal vermilion stage light, analog black halftone texture, no labels or performers. Visual rhythm at edges of black.",
+      "composition": "ring",
+      "sourceSha256": "4e0f000a165ed641ec05b944a2e13d676d4ca359b943a71bd14cd7858b9ef5e0",
+      "sha256": "f28cef8141f20b687795fba6a560ac904e89bea0365d9bbf912415eb497ea49e"
+    }
+  ]
+}
