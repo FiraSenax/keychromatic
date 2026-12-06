@@ -35,7 +35,7 @@ Open **Design with AI** in [Studio](https://firasenax.github.io/keytatou/?lang=e
 | Destination | How to use it |
 |---|---|
 | ChatGPT / Codex | Invoke `$keytatou` with the [skill](SKILL.md). A session with image generation can create custom artwork. The chat brief includes the exact labels and settings. |
-| Claude | In [Customize → Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude), upload [keytatou.zip](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou.zip) and enable the skill where custom skills are available. Ask Claude to use KeyTatou. [Claude can analyze images](https://support.claude.com/en/articles/9002504-can-claude-produce-images), plan compositions and use the catalog. For a new painted illustration, use an authorized image generator or the separate image prompt. |
+| Claude | In **Plugins → Add → Upload plugin** (or [Customize → Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) in the previous interface), upload [keytatou.zip](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou.zip) and enable the skill where custom skills are available. Ask Claude to use KeyTatou. [Claude can analyze images](https://support.claude.com/en/articles/9002504-can-claude-produce-images), plan compositions and use the catalog. For a new painted illustration, use an authorized image generator or the separate image prompt. |
 | Claude Code | Unzip the same archive under `~/.claude/skills/` so the guide is at `~/.claude/skills/keytatou/SKILL.md`. Invoke `/keytatou`. [Personal skills](https://code.claude.com/docs/en/skills) can also link to an existing local installation. Node 22+ supports catalog projects and prompts. |
 | Image model | Paste the art prompt directly into a tool such as [GPT Image](https://developers.openai.com/api/docs/guides/image-generation) or [Gemini 3 Pro Image](https://ai.google.dev/gemini-api/docs/image-generation). Choose a model that accepts your reference when doing edits. Save the returned file and import it via **Your artwork**. No skill is required in that tool. |
 
@@ -70,7 +70,7 @@ Der statische Editor überträgt keine Aufträge an einen KI-Dienst. Der Katalog
 
 [Download des Skill-Pakets](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou.zip) · [Quellstand](SKILL.md)
 
-Für Claude Code entpacke den Skill unter `~/.claude/skills/` und starte mit `/keytatou`. In Claude kannst du dasselbe ZIP über die Skill-Verwaltung hochladen. Für ein einzelnes Bild wähle im Studio **Mit KI gestalten → Bildmodell**. Der Hintergrundauftrag übernimmt die Aussparungen. Den Namen setzt du im Studio.
+Für Claude Code entpacke den Skill unter `~/.claude/skills/` und starte mit `/keytatou`. In Claude kannst du dasselbe ZIP über **Plugins → Add → Upload plugin** hochladen. Für ein einzelnes Bild wähle im Studio **Mit KI gestalten → Bildmodell**. Der Hintergrundauftrag übernimmt die Aussparungen. Den Namen setzt du im Studio.
 
 Für eine lokale Codex-Installation entpacke den Skill-Ordner unter `~/.codex/skills/` und führe im Ordner `npm ci --omit=dev --ignore-scripts` aus. Für das reine Projektformat mit Katalogmotiven genügt Node ab Version 22. Bei einem Chat ohne Dateiausführung sind die getrennten Bilder der direkte Weg ins Studio. Eine Vorlage für eine lokale Übergabe mit einem eigenen Wortbild steht im [Skill](references/skill-de.md).
 
