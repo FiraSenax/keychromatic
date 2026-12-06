@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
 const testMode = args.includes('--test');
 const outIndex = args.indexOf('--out');
-const destination = outIndex < 0 ? path.join(root, 'docs/keychromatic-offline.html') : path.resolve(args[outIndex + 1] || '');
+const destination = outIndex < 0 ? path.join(root, 'docs/keytatou-offline.html') : path.resolve(args[outIndex + 1] || '');
 if (args.some((arg, i) => !['--test', '--out'].includes(arg) && i !== outIndex + 1)) throw new Error('Usage: node scripts/build_standalone.cjs [--test] [--out FILE.html]');
 if (!destination.endsWith('.html')) throw new Error('Output must be an HTML file.');
 
@@ -38,7 +38,7 @@ let code = bundleModule('web/i18n.js','__locale')
   + bundleModule('web/app.js', '__app', { ...locale, './render-core.js': '__core' });
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
   .replace('<link rel="stylesheet" href="web/styles.css">', () => `<style>${css}</style>`)
-  .replace('href="assets/designer-icon.svg"', `href="data:image/svg+xml;base64,${icon}"`)
+  .replaceAll('"assets/designer-icon.svg"', `"data:image/svg+xml;base64,${icon}"`)
   .replace('<script type="module" src="web/app.js"></script>', '');
 if (testMode) {
   html = html.replace('</body>', '<aside style="position:fixed;bottom:8px;left:8px;z-index:2000;padding:8px;background:#fff;color:#111;border:1px solid #222"><button id="qa-test">Browser-Selbsttest ausführen</button><output id="qa-result">Noch nicht geprüft</output></aside></body>');
@@ -46,7 +46,7 @@ if (testMode) {
 }
 // A function replacement preserves literal $$, $&, $` and $' in application
 // code. A replacement string would reinterpret them and corrupt the bundle.
-html = html.replace('</body>', () => `<script type="application/json" id="keychromatic-assets">${embedded}</script><script type="module">${code.replace(/<\/script/gi, '<\\/script')}</script></body>`);
+html = html.replace('</body>', () => `<script type="application/json" id="keytatou-assets">${embedded}</script><script type="module">${code.replace(/<\/script/gi, '<\\/script')}</script></body>`);
 fs.mkdirSync(path.dirname(destination), { recursive: true });
 fs.writeFileSync(destination, html);
 console.log(`Standalone studio written: ${destination}`);

@@ -56,6 +56,16 @@ async function main() {
       await assert.rejects(runLaser({ inputDir: sourceDir, outDir }), /fresh or empty/);
     }
     assert.deepEqual(new Map(fs.readdirSync(sourceDir).map(filename => [filename, hash(fs.readFileSync(path.join(sourceDir, filename)))])), before, 'UV inputs must remain unchanged.');
+    assert.equal(source.generator, 'keytatou');
+    const oldDir = path.join(temporary, 'legacy');
+    fs.cpSync(sourceDir, oldDir, { recursive:true });
+    fs.writeFileSync(path.join(oldDir, 'manifest.json'), JSON.stringify({ ...source, generator:'yubikey-5c-nfc-designer' }));
+    const migrated = await runLaser({ inputDir:oldDir, outDir:path.join(temporary, 'converted'), method:'threshold' });
+    assert.equal(migrated.generator, 'keytatou-laser');
+    for (const {files} of migrated.entries) {
+      assert.deepEqual(fs.readFileSync(path.join(temporary, 'converted', files.laser.png)),
+                       fs.readFileSync(path.join(temporary, 'threshold', files.laser.png)));
+    }
     await assert.rejects(runLaser({ inputDir: sourceDir, outDir: path.join(sourceDir, 'nested') }), /outside the input UV job/);
     await assert.rejects(runLaser({ inputDir: sourceDir, outDir: path.resolve(__dirname, '../laser-job') }), /outside the installed skill folder/);
 

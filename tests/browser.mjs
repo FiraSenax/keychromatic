@@ -176,7 +176,7 @@ try {
     if (!route) await page.locator('#key-preview').waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), route + ' overflows viewport');
   }
-  const offline=await mkdtemp(path.join(os.tmpdir(),'keychromatic-offline-'));
+  const offline=await mkdtemp(path.join(os.tmpdir(),'keytatou-offline-'));
   const portable=await browser.newContext({locale:'sv-SE',offline:true});
   try{
     const file=path.join(offline,'studio.html');
@@ -185,6 +185,7 @@ try {
     p.on('pageerror',err=>problems.push(err.message));
     await p.goto(pathToFileURL(file).href);
     await p.locator('#key-preview').waitFor();
+    assert(await p.locator('.brand-mark img').evaluate(async image=>{await image.decode();return image.src.startsWith('data:');}));
     assert.equal(await p.locator('#language-select').inputValue(),'sv');
     assert.equal(await p.locator('#artwork-title').innerText(),'Hibiskusnatt');
     await p.locator('#language-select').selectOption('es');

@@ -1,5 +1,5 @@
 {
-  "origin": "Generated for KeyChromatic with the built-in image generation tool. Artwork only. Resized and encoded with sharp to metadata-free JPEG, quality 87 / 4:4:4.",
+  "origin": "Generated for KeyChromatic (now KeyTatou) with the built-in image generation tool. Artwork only. Resized and encoded with sharp to metadata-free JPEG, quality 87 / 4:4:4.",
   "prompt": "Stylized concept illustration for a miniature luxury art print. ONE edge-to-edge rectangular landscape painting in a wide 32:17 ratio, flat artwork filling the canvas. Art direction: {brief} Compose for a name that will be added separately: keep the middle-right (x 30–92%, y 30–70%) subdued and dark enough for a white inscription, with natural atmospheric or material texture there. Put the sharpest focal details near the left, upper or lower edge; shapes continue beyond the canvas. Strong silhouette legible at 32 mm. Absolutely no text, lettering, numbers, monogram, logos, mockups, device, ring hole, cutouts, frames, blank label panel, church, cross, religious symbols or sacred architecture.",
   "placement": " The rectangle x=0–25%, y=31–69% will be partly removed in a later process, so leave only secondary texture there. Avoid placing focal features there. Keep key details within y=0–28% or y=74–100%. Paint the entire canvas continuously.",
   "plates": [

@@ -7,25 +7,25 @@ const landing={
     'Use a fit template at 100% scale. Align the ring on the left and USB on the right. The ring clearance is 6 mm across. On the front check the full contact, or the Bio sensor, metal rim and both LEDs. Confirm only after checking the actual key. Opening a project resets confirmation.',
     'Keep 32 × 17 mm in your layout software. PNG measures 1512 × 803 px at 1200 dpi. The browser SVG contains the same raster. ZIP includes all selected layers and labels. UV cutouts are transparent. White is an optional underbase. Choose varnish for the lettering or the full design.',
     'Placement shows the cutouts. Laser file shows the exact black and white export. Black engraves. The ring and other protected areas stay white even when inverted. Import an image to adjust threshold and dithering. Check material suitability and machine settings separately.',
-    'Copy a brief with the label and profile and paste it in a chat with the KeyChromatic skill. Attach any references there. Open the returned JSON in the studio or import the background and transparent lettering separately. Check every letter. A wordmark is tied to one label.'],
+    'Copy a brief with the label and profile and paste it in a chat with the KeyTatou skill. Attach any references there. Open the returned JSON in the studio or import the background and transparent lettering separately. Check every letter. A wordmark is tied to one label.'],
   fr:['Votre clé. Votre motif.','Choisissez parmi 122 motifs UV ou 28 dessins de gravure. Le studio applique les découpes fixes du profil choisi.',
     'Saisissez le nom avec son orthographe exacte. Laissez la numérotation désactivée pour un nom seul. Pour une série, précisez le premier numéro et la quantité. Saisissez un nom par ligne dans une liste. La suite recommence pour chaque personne, avec 100 textes maximum par export.',
     'Utilisez le gabarit à l’échelle 1:1. Orientez le trou à gauche et le connecteur USB à droite. La découpe du trou mesure 6 mm de diamètre. Au recto, vérifiez tout le contact ou, sur le Bio, le capteur, son anneau et les deux LED. Confirmez après vérification sur la clé réelle. Ouvrir un projet réinitialise la confirmation.',
     'Conservez le format de 32 × 17 mm dans votre logiciel. Le PNG mesure 1512 × 803 px à 1200 ppp. Le SVG du navigateur intègre la même image matricielle. Le ZIP rassemble les calques et les textes choisis. En UV, les découpes sont transparentes. La sous-couche blanche est facultative. Appliquez le vernis au texte ou au motif entier.',
     '« Placement » montre les découpes. « Fichier laser » affiche les pixels exacts à exporter. Le noir sera gravé. Le trou et les zones protégées restent blancs après inversion. Importez une image pour régler le seuil et le tramage. Vérifiez séparément le matériau et les réglages machine.',
-    'Copiez la demande avec le nom et le profil et collez-la dans une conversation avec le skill KeyChromatic. Joignez vos références dans la conversation. Ouvrez le JSON reçu dans le studio ou importez le fond et le lettrage transparent séparément. Vérifiez chaque lettre. Un lettrage est associé à un seul texte.'],
+    'Copiez la demande avec le nom et le profil et collez-la dans une conversation avec le skill KeyTatou. Joignez vos références dans la conversation. Ouvrez le JSON reçu dans le studio ou importez le fond et le lettrage transparent séparément. Vérifiez chaque lettre. Un lettrage est associé à un seul texte.'],
   sv:['Din nyckel. Ditt motiv.','Välj bland 122 motiv för UV-tryck eller 28 teckningar för gravyr. Studion använder fasta urtag för den valda profilen.',
     'Ange namnet med rätt stavning. Låt numreringen vara avstängd om du bara vill ha namnet. Ange startnummer och antal för en serie. I en lista skriver du ett namn per rad. Nummerföljden börjar om för varje person. Högst 100 texter ingår i en export.',
     'Använd passningsmallen i skala 1:1. Placera hålet till vänster och USB-kontakten till höger. Urtaget för hålet är 6 mm i diameter. Kontrollera hela kontaktytan på framsidan. På Bio gäller det sensorn, metallringen och båda lysdioderna. Bekräfta först efter kontroll på den fysiska nyckeln. Bekräftelsen återställs när du öppnar ett projekt.',
     'Behåll formatet 32 × 17 mm i ditt layoutprogram. PNG-filen är 1512 × 803 px vid 1200 dpi. SVG-filen från webbläsaren innehåller samma rasterbild. ZIP-filen samlar valda lager och texter. Urtagen är genomskinliga vid UV-tryck. Vit grundfärg är valfri. Välj lack för texten eller hela motivet.',
     '”Placering” visar urtagen. ”Laserfil” visar exakt vilka svarta och vita pixlar som exporteras. Svarta ytor graveras. Hålet och övriga skyddade ytor förblir vita även vid invertering. Läs in en bild för att justera tröskelvärde och rastrering. Kontrollera materialets lämplighet och maskinens inställningar separat.',
-    'Kopiera uppdraget med namn och profil till en chatt med KeyChromatic-skillen. Bifoga referenser i chatten. Öppna JSON-filen från chatten i studion eller läs in bakgrund och genomskinlig textbild separat. Kontrollera varje bokstav. Textbilden hör till en enda text.'],
+    'Kopiera uppdraget med namn och profil till en chatt med KeyTatou-skillen. Bifoga referenser i chatten. Öppna JSON-filen från chatten i studion eller läs in bakgrund och genomskinlig textbild separat. Kontrollera varje bokstav. Textbilden hör till en enda text.'],
   es:['Tu llave. Tu diseño.','Elige entre 122 diseños de impresión UV o 28 dibujos para grabar. El estudio aplica los recortes fijos del perfil elegido.',
     'Introduce el nombre con su grafía exacta. Deja la numeración desactivada para mostrar solo el nombre. Para una serie, indica el número inicial y la cantidad. En una lista, escribe un nombre por línea. La secuencia empieza de nuevo para cada persona. Cada exportación admite hasta 100 textos.',
     'Usa la plantilla a escala 1:1. Coloca el orificio a la izquierda y el conector USB a la derecha. El recorte del orificio mide 6 mm de diámetro. En el anverso comprueba toda la zona táctil. En el Bio comprueba el sensor, el aro metálico y ambos LED. Confirma tras verificar la llave física. Al abrir un proyecto se restablece la confirmación.',
     'Mantén el formato de 32 × 17 mm en tu programa. El PNG mide 1512 × 803 px a 1200 ppp. El SVG del navegador incluye el mismo mapa de bits. El ZIP reúne todas las capas y textos seleccionados. En UV los recortes son transparentes. La base blanca es opcional. Elige barniz para las letras o para todo el diseño.',
     '«Posición» muestra los recortes. «Archivo láser» muestra exactamente los píxeles que se exportan. Se graba el negro. El orificio y las zonas protegidas siguen en blanco al invertir. Importa una imagen para ajustar el umbral y el tramado. Comprueba por separado el material y los ajustes de la máquina.',
-    'Copia el encargo con el nombre y el perfil y pégalo en un chat con el skill de KeyChromatic. Adjunta allí tus referencias. Abre el JSON recibido en el estudio o importa por separado el fondo y el rótulo transparente. Comprueba cada letra. El rótulo está vinculado a un único texto.']
+    'Copia el encargo con el nombre y el perfil y pégalo en un chat con el skill de KeyTatou. Adjunta allí tus referencias. Abre el JSON recibido en el estudio o importa por separado el fondo y el rótulo transparente. Comprueba cada letra. El rótulo está vinculado a un único texto.']
 };
 const setup={
   en:['The optional bridge connects your studio to ComfyUI on this computer. You can use the library and the skill without the bridge.',
@@ -57,15 +57,15 @@ function render(){
   const suffix='?lang='+lang;
   document.documentElement.lang=lang;
   const back=document.querySelector('.guide-back');
-  back.textContent='← KeyChromatic Studio';
+  back.textContent='← KeyTatou Studio';
   for(const a of document.querySelectorAll('a[href$=".html"]'))a.href+=suffix;
   if(lang==='de')return;
   const local=location.pathname.endsWith('local-ai.html');
   const main=document.querySelector('main');
   const [title,lead,...captions]=local?[t('Deine lokale KI.'),...setup[lang]]:landing[lang];
-  document.title=title+' · KeyChromatic Studio';
+  document.title=title+' · KeyTatou Studio';
   const head=tag('div','','guide-hero');
-  head.append(tag('p','KEYCHROMATIC / '+t('Anleitung'),'eyebrow'),tag('h1',title),tag('p',lead));
+  head.append(tag('p','KEYTATOU / '+t('Anleitung'),'eyebrow'),tag('h1',title),tag('p',lead));
   main.replaceChildren(head);
   const sections=local?[['start','Erste Einrichtung'],['verbinden','Lokale Verbindung'],['modelle','Motiv lokal generieren']]:
     [['gestaltung','Personalisieren'],['passung','Passschablone'],['export','UV-Druck'],['laser','Laser'],['skill','Mit Codex gestalten']];
@@ -79,7 +79,7 @@ function render(){
   }
   const aside=tag('section','','guide-section');
   aside.append(local?link(captions[3],'local-ai.md'):link(t('Optional auf dem eigenen Rechner'),'local-ai.html'+suffix));
-  main.append(aside,link('← KeyChromatic Studio','../index.html'+suffix));
+  main.append(aside,link('← KeyTatou Studio','../index.html'+suffix));
   const footer=document.querySelector('footer');if(footer)footer.textContent=t('Ein unabhängiges Open-Source-Projekt.');
 }
 render();

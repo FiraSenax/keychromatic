@@ -120,7 +120,7 @@ async function runLaser(rawOptions) {
   const manifestPath = inputFile(inputDir, 'manifest.json');
   if (fs.statSync(manifestPath).size > 8 * 1024 * 1024) throw new Error('Source manifest is too large.');
   const manifestBytes = fs.readFileSync(manifestPath), source = JSON.parse(manifestBytes);
-  if (source.generator !== 'yubikey-5c-nfc-designer' || !Array.isArray(source.entries) || !source.entries.length || source.entries.length > 200) throw new Error('Expected a renderer production-job manifest.');
+  if (!['keytatou','yubikey-5c-nfc-designer'].includes(source.generator) || !Array.isArray(source.entries) || !source.entries.length || source.entries.length > 200) throw new Error('Expected a renderer production-job manifest.');
   const inputs = source.entries.map(entry => {
     if (entry.productionAllowed !== true) throw new Error('The source job contains a review-only entry. Establish its actual fit before exporting laser artwork.');
     if (!['back', 'front'].includes(entry.side)) throw new Error('Invalid side in source manifest.');
@@ -153,7 +153,7 @@ async function runLaser(rawOptions) {
       frameSha256: entry.frameSha256, frontProfileSha256: entry.frontProfileSha256, maskSha256: entry.maskSha256,
       productionAllowed: true, sourceColorFile: colorFile, sourceColorSha256: sha(original), files: { laser: { png: pngName, svg: svgName } }, qa });
   }
-  const manifest = { schemaVersion: 1, generator: 'yubikey-5c-nfc-designer-laser', mode: 'laser',
+  const manifest = { schemaVersion: 1, generator: 'keytatou-laser', mode: 'laser',
     dimensionsMm: [32, 17], dimensionsPx: [1512, 803], densityDpi: 1200, svgType: 'raster-backed',
     sourceManifestSha256: sha(manifestBytes), conversion: { method: options.method, threshold: options.threshold, invert: options.invert },
     semantics: { black: 'engrave', white: 'do not engrave', exclusions: 'All functional exclusions and exterior pixels stay white, including when inverted.' },

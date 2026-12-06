@@ -2,7 +2,7 @@
 
 ## Report privately
 
-Use [Report a vulnerability](https://github.com/FiraSenax/keychromatic/security/advisories/new) to contact the maintainer confidentially. Include the affected commit, your browser or runtime version, the impact and a minimal example with synthetic data. Please leave connection codes, private images, device identifiers and customer projects out of the report. Coordinate publication through the advisory.
+Use [Report a vulnerability](https://github.com/FiraSenax/keytatou/security/advisories/new) to contact the maintainer confidentially. Include the affected commit, your browser or runtime version, the impact and a minimal example with synthetic data. Please leave connection codes, private images, device identifiers and customer projects out of the report. Coordinate publication through the advisory.
 
 Security fixes target the current `main` branch. Local installations and offline copies need to be updated by their operators. The [deployment guide](docs/deployment.md) explains how to identify a published build and verify its provenance.
 

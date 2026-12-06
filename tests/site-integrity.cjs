@@ -8,7 +8,7 @@ const {files} = require('../scripts/site-policy.cjs');
 const {build, verify, manifestName} = require('../scripts/site-integrity.cjs');
 
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'keychromatic-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'keytatou-'));
   t.after(() => fs.rmSync(root, {recursive:true, force:true}));
   for (const f of [...files, 'assets/geometry.json']) {
     fs.mkdirSync(path.dirname(path.join(root, f)), {recursive:true});

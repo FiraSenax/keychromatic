@@ -468,7 +468,7 @@ async function run(options) {
   fs.mkdirSync(outDir, { recursive: true });
   for (const [filename, content] of queued) fs.writeFileSync(path.join(outDir, filename), content);
   const manifest = {
-    schemaVersion: 2, generator: 'yubikey-5c-nfc-designer',
+    schemaVersion: 2, generator: 'keytatou',
     numbering: personalization.numbering,
     geometryProfile: selected.geometryProfile, frontProfile: selected.frontProfile,
     geometrySha256: selected.geometrySha256, frameSha256: selected.frameSha256,

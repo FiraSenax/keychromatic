@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'keychromatic-bundle-'));
+const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'keytatou-bundle-'));
 try {
   const output = path.join(temporary, 'studio.html');
   execFileSync(process.execPath, [path.join(root, 'scripts/build_standalone.cjs'), '--test', '--out', output]);
@@ -17,7 +17,7 @@ try {
   const modulePath = path.join(temporary, 'bundle.mjs');
   fs.writeFileSync(modulePath, modules[0][1]);
   execFileSync(process.execPath, ['--check', modulePath]);
-  const embedded = JSON.parse(html.match(/<script type="application\/json" id="keychromatic-assets">([\s\S]*?)<\/script>/)[1]);
+  const embedded = JSON.parse(html.match(/<script type="application\/json" id="keytatou-assets">([\s\S]*?)<\/script>/)[1]);
   assert.deepEqual(embedded.geometry, JSON.parse(fs.readFileSync(path.join(root, 'assets/geometry.json'))));
   assert.equal(embedded.catalog.styles.length, 122);
   const plates=embedded.catalog.styles.filter(style=>style.plate);
