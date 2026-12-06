@@ -16,6 +16,18 @@ KeyTatou pairs a [Codex and ChatGPT skill](SKILL.md) with a browser editor for t
 
 The globe in the header switches the editor, catalog, quick guides and copied Codex brief. A language link takes precedence over a saved preference, followed by the first supported browser language and then German. An explicit selection is stored on your device when storage is available. Your names, project IDs and artwork remain unchanged. The selector also works in the offline studio. Developer documentation and technical file metadata use their source languages.
 
+## $keytatou
+
+| Skill guide | Try it in a chat |
+|---|---|
+| [Deutsch](references/skill-de.md) | Nutze $keytatou für „Jörg“ ohne Nummer. Setze zwei Fangzähne über das Ringloch. |
+| [English](references/skill-en.md) | Use $keytatou for “Ivy” with no number. Place two fangs above the ring hole. |
+| [Français](references/skill-fr.md) | Avec $keytatou, crée un motif pour « Éloïse » sans numéro. Place deux crocs au-dessus du trou de l’anneau. |
+| [Svenska](references/skill-sv.md) | Använd $keytatou för ”Åsa” utan nummer. Placera två huggtänder ovanför hålet för nyckelringen. |
+| [Español](references/skill-es.md) | Usa $keytatou para «Íñigo» sin número. Coloca dos colmillos por encima del orificio de la anilla. |
+
+Use the same skill in Codex and ChatGPT. Write in your language or explicitly choose the reply language at any time. The skill follows your choice, then the Studio brief, then the conversation. A name never determines the language. Copied settings include `replyLanguage`. The project command accepts earlier settings, regional tags such as `fr-CA` and an explicit `--lang sv` override. Language changes leave the project bytes intact. The skill card is shared across languages. The guides, catalog search, Studio links and project handoff are localized. Low-level renderer diagnostics and technical references retain their source languages.
+
 ## Moving from KeyChromatic
 
 KeyTatou is the new name of KeyChromatic. Bookmark [the new Pages address](https://firasenax.github.io/keytatou/). [GitHub redirects repository links and Git operations](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository). Project site addresses change with the repository name. Existing checkouts can use `git remote set-url origin https://github.com/FiraSenax/keytatou.git`.

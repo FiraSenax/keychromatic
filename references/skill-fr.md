@@ -1,0 +1,27 @@
+# Français · KeyTatou Studio
+
+> Avec $keytatou, crée le verso d’une clé pour « Éloïse », sans numéro. Je voudrais deux crocs au-dessus du trou de l’anneau et un lettrage blanc sur du velours rouge. Envoie-moi le projet du studio.
+
+**[Ouvrir le studio en français](https://firasenax.github.io/keytatou/?lang=fr)**
+
+## De la demande au motif
+
+Reprends les noms, la face, le modèle et le procédé demandés. Par défaut, prépare le verso d’une YubiKey 5C NFC en impression UV avec le profil scan-v2. Numérote uniquement sur demande. Conserve « Éloïse #2 » tel quel. Pour une série, reprends la séquence convenue pour chaque nom. Dans le studio, laisse le nom vide pour obtenir un motif sans texte.
+
+Cherche un motif avec `node scripts/studio-project.mjs --list --lang fr --search croc`. Ajoute `--mode laser` pour la gravure. Reporte la valeur `id` dans `styleId`. Si la personne hésite sur le style, présente jusqu’à trois aperçus avec les découpes. Pour une illustration originale, utilise l’outil de création d’images de la conversation s’il est disponible. À défaut, propose un motif du catalogue ou une description prête à utiliser. Précise la méthode employée. Réserve ComfyUI aux demandes de traitement local. Transmets les références uniquement à un service autorisé.
+
+Compose un fond bord à bord au format 32 sur 17, sans nom, appareil, trou ni repères. Sur le profil scan-v2, la zone à évider pour l’anneau mesure 6 mm de diamètre. Son centre se situe à gauche, à 4,0 mm du bord gauche et à 8,5 mm du haut. Place les crocs, les yeux et les cœurs des fleurs au-dessus ou en dessous. Dégage la zone de texte à droite. Au recto, préserve le contact ou le capteur et, sur le modèle Bio, les deux voyants. Vérifie le profil choisi. Si un détail est coupé, déplace le motif en gardant le masque fixe. Évite les symboles religieux. Pour la gravure, dessine des formes noires nettes sur fond blanc. Écarte la couleur, la sous-couche blanche et le vernis.
+
+## Lettrage et remise du projet
+
+Pour une série, utilise l’alphabet au pinceau ou une police locale qui couvre tous les caractères. Pour un lettrage sur mesure, crée un PNG transparent séparé. Vérifie chaque lettre, accent et chiffre sur un fond sombre. Associe le lettrage à un seul libellé identique. Modifier le nom supprime cette association. Si le texte fait déjà partie de l’image, vérifie l’ensemble et utilise `--text-in-art` avec le moteur de rendu.
+
+Enregistre le dernier bloc JSON de la demande du studio dans `settings.json`, dans un dossier privé `JOB`. Pour un nouveau projet, commence par exemple avec `{"names":["Éloïse"],"styleId":"atelier-biss"}`. Depuis le dossier du skill, exécute la commande suivante.
+
+```sh
+node scripts/studio-project.mjs --lang fr --config "$JOB/settings.json" --out "$JOB/Brouillon.json"
+```
+
+Ajoute `--art "$JOB/image.png"` pour ton illustration et `--lettering "$JOB/nom.png" --lettering-text "Éloïse"` pour le lettrage. Charge le JSON avec **Ouvrir**. Vérifie l’aperçu avec les découpes et joins-le au projet. Si tu ne peux pas exécuter de fichiers, fournis les images disponibles comme brouillons à vérifier, à importer avec **Votre image** et **Importer un lettrage**.
+
+Utilise le **Gabarit** à taille réelle (32 × 17 mm). Vérifie le contour et le trou de l’anneau sur la clé physique, ainsi que toutes les zones fonctionnelles au recto. Le projet reste un brouillon jusqu’à cette vérification. Consulte les [outils](skill-tools.md) pour les commandes, les couches et la validation. Évite de prescrire des réglages de machine.

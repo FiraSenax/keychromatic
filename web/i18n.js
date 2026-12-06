@@ -571,3 +571,10 @@ export function searchTerms(id,category){
   if(category==='Vampir & Goth')words.push('vampir vampire vampyr vampiro gothic gothique gótico');
   return words.join(' ');
 }
+
+const CATEGORY_LABELS = { seasonal: 'Halloween', metal: 'Metal', electronic: 'Rave', digital: 'Digital', fantasy: 'Fantasy', chase: 'Verfolgung', nature: 'Natur', floral: 'Florales', botanical: 'Florales', technical: 'Technisch', landscape: 'Landschaften', material: 'Materialien', playful: 'Verspielt', geometric: 'Geometrisch', atmospheric: 'Atmosphäre', abstract: 'Abstrakt', minimal: 'Minimal', space: 'Kosmos', retro: 'Retro' };
+export function categoryOf(style) { return categoryLabel(style.category || style.group || 'Weitere'); }
+function categoryLabel(category) { return CATEGORY_LABELS[category] || category; }
+export function catalogSearchText(style){
+  return [style.id, style.label, t(style.label), style.mood, categoryOf(style), t(categoryOf(style)),searchTerms(style.id,categoryOf(style)), ...(style.tags || [])].join(' ');
+}

@@ -39,6 +39,7 @@ export async function checkLanguages(page,url){
     await at('open-codex').click();
     const text=await at('brief-text').inputValue();
     assert(text.split('\n')[0].includes('$keytatou.'));
+    assert.equal(JSON.parse(text.split('\n').at(-1)).replyLanguage,lang);
     assert(text.includes(request));assert(text.includes('Åsa'));assert(text.includes(title));
     await at('close-codex').click();
     // Inspect DOM text and accessible labels on the visible and hidden controls.

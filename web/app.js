@@ -1,4 +1,4 @@
-import { t, currentLanguage, localNumber, bindLanguage, searchTerms } from './i18n.js';
+import { t, currentLanguage, localNumber, bindLanguage, categoryOf, catalogSearchText } from './i18n.js';
 import { profileFor, expandLabels, checkLettering, loadAssets, normalizeConfig, renderPreview, exportJob, exportCalibration, serializeProject, parseProject } from './render-core.js';
 
 const $ = id => document.getElementById(id);
@@ -15,7 +15,6 @@ const state = {
 };
 const ui = { catalog: [], category: 'all', search: '', view: 'print', preview: null, previewRevision: 0, previewTimer: null, exportBusy: false, ready: false, artworkName: '', toastTimer: null };
 const ai = { connected: false, connecting: false, generating: false, controller: null, model: '', models: [] };
-const CATEGORY_LABELS = { seasonal: 'Halloween', metal: 'Metal', electronic: 'Rave', digital: 'Digital', fantasy: 'Fantasy', chase: 'Verfolgung', nature: 'Natur', floral: 'Florales', botanical: 'Florales', technical: 'Technisch', landscape: 'Landschaften', material: 'Materialien', playful: 'Verspielt', geometric: 'Geometrisch', atmospheric: 'Atmosphäre', abstract: 'Abstrakt', minimal: 'Minimal', space: 'Kosmos', retro: 'Retro' };
 const SEARCH_ALIASES = {
   matrix: ['digital-rain', 'terminal-green', 'glitch-signal', 'cyber-circuit'],
   manhunt: ['urban-hunt', 'night-escape', 'pursuit-alert', 'jungle-survival', 'stealth-topography'],
@@ -26,8 +25,6 @@ const SEARCH_ALIASES = {
   'heavy mattel': ['heavy-metal', 'molten-forge', 'industrial-steel', 'electric-storm'],
 };
 
-function categoryOf(style) { return categoryLabel(style.category || style.group || 'Weitere'); }
-function categoryLabel(category) { return CATEGORY_LABELS[category] || category; }
 function currentStyle() { return ui.catalog.find(style => style.id === state.styleId) || ui.catalog[0]; }
 export function nameFieldsFor(config) {
   const names = Array.isArray(config.names) && config.names.length ? config.names : [config.name || ''];
@@ -168,7 +165,7 @@ function renderStyleGrid() {
   const query = normalizedSearch(ui.search), aliases = Object.entries(SEARCH_ALIASES).filter(([alias]) => query.length >= 3 && (query.includes(alias) || alias.includes(query))).flatMap(([, ids]) => ids);
   const styles = activeCatalog().filter(style => {
     if (ui.category !== 'all' && categoryOf(style) !== ui.category) return false;
-    const haystack = normalizedSearch([style.id, style.label, t(style.label), style.mood, categoryOf(style), t(categoryOf(style)),searchTerms(style.id,categoryOf(style)), ...(style.tags || [])].join(' '));
+    const haystack = normalizedSearch(catalogSearchText(style));
     return !query || haystack.includes(query) || aliases.includes(style.id);
   });
   const fragment = document.createDocumentFragment();
@@ -416,7 +413,7 @@ export function makeBrief(config, style, direction=''){
   const laser=config.mode==='laser',profile=profileFor(config),labels=expandLabels(config);
   // Omit images and confirmations. Only text visible in the dialog is copied.
   const {model,geometryProfile,side,mode,styleId,names,numbering,fontFamily}=config;
-  const params={model,geometryProfile,side,mode,styleId:laser&&!style.ink?'druck-pur':styleId,names,numbering,fontFamily,...(laser?{laser:config.laser}:{textColor:config.textColor,layers:config.layers})};
+  const params={replyLanguage:currentLanguage(),model,geometryProfile,side,mode,styleId:laser&&!style.ink?'druck-pur':styleId,names,numbering,fontFamily,...(laser?{laser:config.laser}:{textColor:config.textColor,layers:config.layers})};
   return [
     t('Nutze $keytatou. Antworte auf Deutsch und nutze die integrierte Bilderzeugung, falls verfügbar.'),
     direction.trim()||t('Entwirf eine eigenständige Variante von „{0}“.',t(style.label)),

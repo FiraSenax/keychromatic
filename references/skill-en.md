@@ -1,0 +1,27 @@
+# English · KeyTatou Studio
+
+> Use $keytatou to design the back of a key for “Ivy”, with no number. Place two fangs above the ring hole and white lettering on red velvet. Send me the Studio project.
+
+**[Open Studio in English](https://firasenax.github.io/keytatou/?lang=en)**
+
+## From brief to artwork
+
+Use the names, side, model and process from the conversation. The defaults are YubiKey 5C NFC, back, scan-v2 and UV printing. Add numbering only on request. Keep “Ivy #2” literal. For a batch, repeat the requested sequence for each name. An empty name in Studio gives artwork with no text.
+
+Search the catalog with `node scripts/studio-project.mjs --list --lang en --search fang`. Add `--mode laser` for engraving designs. Use the returned `id` as `styleId`. If the style is open, show up to three masked options. For a custom illustration, use the chat's image tool if available. Otherwise offer a catalog design or a detailed image brief. Describe the method actually used. ComfyUI is optional for explicitly local jobs. Share references only with an authorised service.
+
+Create edge-to-edge artwork in a 32 by 17 ratio. Keep names, hardware, holes and guides out of the background image. On scan-v2 the centre of the 6 mm ring clearance is at (4.0, 8.5) mm on the left. Place fangs, eyes and flower centres above or below this area. Leave space for lettering on the right. On the front keep the contact or sensor clear, including both LEDs on Bio. Check the selected profile. Recompose the artwork if details collide with the fixed mask. Avoid religious symbols. For engraving use strong black shapes on white. Omit colour, white underbase and varnish.
+
+## Lettering and delivery
+
+Use the brush alphabet or a local font covering every character for batches. For bespoke lettering, create a separate transparent PNG. Check every letter, accent and digit against a dark background. Bind it to one exact label. Changing the name breaks this binding. If lettering is already in the artwork, verify the composite and use `--text-in-art` with the renderer.
+
+Save the final JSON settings block from a Studio brief as `settings.json` in a private folder `JOB`. A new job can start with `{"names":["Ivy"],"styleId":"atelier-biss"}`. Run from the skill directory.
+
+```sh
+node scripts/studio-project.mjs --lang en --config "$JOB/settings.json" --out "$JOB/Draft.json"
+```
+
+For a custom image add `--art "$JOB/art.png"`. For a wordmark add `--lettering "$JOB/word.png" --lettering-text "Ivy"`. Load the JSON with **Open** in Studio. Check the masked preview and deliver it with the project. Without file execution, provide available source images as unverified drafts for **Your artwork** and **Import lettering**.
+
+Use **Fit template** at actual size (32 × 17 mm). Check the outline and ring hole against the physical key, including all functional areas on the front. Keep the work marked as a draft until checked. See [tools](skill-tools.md) for commands, layers and fit confirmations. Omit machine settings.
