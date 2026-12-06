@@ -1,3 +1,4 @@
+import {pairedStyleId} from '../web/composition.js';
 // Exercise the command that the skill actually runs, including the copied brief.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -37,11 +38,11 @@ try{
       assert(guide.includes('**'+t(key)+'**'),tag+'/'+key);
     const list=(...args)=>JSON.parse(invoke(['--list','--lang',tag,...args]));
     const catalog=list(),laser=list('--mode','laser');
-    assert.equal(catalog.length,122);
+    assert.equal(catalog.length,138);
     assert.equal(catalog.find(x=>x.id==='neon-bloom').category,t('Florales'));
-    assert.equal(laser.length,28);
+    assert.equal(laser.length,44);
     for(const s of styles.listStyles()){
-      assert.deepEqual(catalog.find(x=>x.id===s.id),{id:s.id,label:t(s.label),category:t(categoryOf(s))});
+      assert.deepEqual(catalog.find(x=>x.id===s.id),{id:s.id,label:t(s.label),category:t(categoryOf(s)),pairedStyleId:pairedStyleId(s.id,'laser'),symbol:Boolean(s.ink&&s.id!=='druck-pur')});
       assert.equal(laser.some(x=>x.id===s.id),Boolean(s.ink));
     }
     assert(list('--mode','laser','--search',term[tag]).some(s=>s.id==='druck-fang'));

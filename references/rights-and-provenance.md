@@ -2,7 +2,7 @@
 
 ## Package scope
 
-The `LICENSE` file applies the MIT License to KeyTatou Studio's original code, documentation, 50 classic recipes, 28 silhouette designs, the custom brush alphabet and independently written schematic production masks. The compatible technical package/skill name remains `keytatou`. The procedural style library contains original SVG constructions. No vendor photos, logos, font binaries, copied artwork, game sprites, model weights or private job examples are bundled.
+The `LICENSE` file applies the MIT License to KeyTatou Studio's original code, documentation, 50 classic recipes, 44 silhouette designs, the custom brush alphabet and independently written schematic production masks. The compatible technical package/skill name remains `keytatou`. The procedural style library contains original SVG constructions. No vendor photos, logos, font binaries, copied artwork, game sprites, model weights or private job examples are bundled.
 
 `assets/designer-icon.svg` is an original geometric interface symbol authored for this project and covered by the same license. If the hosting platform also materializes its own reserved `assets/icon.svg`, omit that host-managed copy from a public source release and point interface metadata to `assets/designer-icon.svg`; do not infer a third-party icon license from this project’s MIT License.
 

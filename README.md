@@ -45,10 +45,18 @@ The skill checks available tools. Without an image generator it can prepare a ca
 
 ## The collection
 
-- **122 UV styles** combine 44 AI illustrations, 28 hand-drawn graphic designs and 50 procedural classics. Browse florals, nocturnal wildlife, vampire imagery, metal, club culture, landscapes and materials.
-- **28 engraving designs** use solid silhouettes, including one plain background for lettering alone. The laser workspace hides color, white underbase and varnish. Import your own image for threshold or dithering. “Platzierung” shows the voids, “Laserdatei” shows the exact black and white output. White stays protected under inversion.
+- **138 UV styles** combine 44 AI illustrations, 44 hand-drawn graphic designs and 50 procedural classics. Browse florals, nocturnal wildlife, vampire imagery, metal, club culture, landscapes and materials.
+- **44 engraving designs** use solid silhouettes, including one plain background for lettering alone. The laser workspace hides color, white underbase and varnish. Import your own image for threshold or dithering. “Platzierung” shows the voids, “Laserdatei” shows the exact black and white output. White stays protected under inversion.
 - **Names are unnumbered by default.** A literal label such as `Mira #2`, a sequence or a list of names can be rendered in batches. Atelier Pinsel is a custom brush alphabet shared across platforms. For a bespoke wordmark, import a transparent PNG and check its spelling. The wordmark belongs to a single complete label. Changing that label removes the binding.
 - **Production files** measure 32 × 17 mm or 1512 × 803 pixels with 1200 dpi. UV can include white underbase and name-only or full varnish. The browser SVG embeds the preview raster. The CLI retains vector contours where the source consists of paths. Generated paintings and PNG wordmarks remain raster images. Fit is checked against the actual device.
+
+## Arrange a design
+
+Choose **Arrange** to position the artwork, lettering and symbol independently. Drag a layer or rotate and scale it with the corner handle. Enter precise values in mm, percent and degrees. The **Symbol gallery** contains 43 drawings. When changing process, an untouched engraving follows the UV design. Manually chosen designs stay with each process for the session. Undo and redo work within the current arrangement. Arrow keys move 0.1 mm, Shift and an arrow move 1 mm. Start with a built-in symbol or add a PNG, JPEG or WebP. The default symbol sits below the ring hole. The preview warns about potential cropping of lettering and symbols. Review every label in a batch. Projects include the active process, positions and imported symbol. Old projects open with their original layout.
+
+In UV mode **Sticker** provides artwork and cut paths for the current profile. The SVG has Print and Cut layers. Hide Cut when printing. In the ZIP, print the PNG and use cut.svg for cutting. The size is 32 × 17 mm with no bleed. Test a sample first. **Compare photo** places your photo beside the draft and clears it when closed. A photo cannot confirm the fit. The optional comparison PNG includes the photo and any visible contour. Photos stay in memory on the device and are excluded from Studio projects, chat briefs and production exports. Sticker contours follow the project clearances. Check the material and alignment on your own hardware, especially the narrow strip next to the Bio LEDs.
+
+For an annotated preview from a Studio project use `node scripts/studio-preview.mjs --lang en --project /path/to/project.json --out /path/to/preview.png` with Chrome or Playwright Chromium and the development dependency `playwright-core`. It renders the first label with the offline browser renderer. See [Studio tools](references/skill-tools.md#composition) for layer settings and the distinction between a proof and production artwork.
 
 ## Codex und ChatGPT
 
@@ -166,7 +174,7 @@ Automatic numbering requires the separate outlined text layer. It cannot change 
 
 ## Choose a mood
 
-Use `node scripts/styles.cjs --list` for the full 122-style catalog. The 44 illustrated plates use the `atelier-` prefix. The dual UV/laser silhouettes use `druck-`. The original 50 identifiers remain available. Two of them have new art, spider silk for `gothic-night` and paper folds for `ancient-runes`. Loading a saved project using these IDs will show the new artwork.
+Use `node scripts/styles.cjs --list` for the full 138-style catalog. The 44 illustrated plates use the `atelier-` prefix. The dual UV/laser silhouettes use `druck-`. The original 50 identifiers remain available. Two of them have new art, spider silk for `gothic-night` and paper folds for `ancient-runes`. Loading a saved project using these IDs will show the new artwork.
 
 | Mood | Example style IDs |
 | --- | --- |

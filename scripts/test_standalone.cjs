@@ -19,13 +19,13 @@ try {
   execFileSync(process.execPath, ['--check', modulePath]);
   const embedded = JSON.parse(html.match(/<script type="application\/json" id="keytatou-assets">([\s\S]*?)<\/script>/)[1]);
   assert.deepEqual(embedded.geometry, JSON.parse(fs.readFileSync(path.join(root, 'assets/geometry.json'))));
-  assert.equal(embedded.catalog.styles.length, 122);
+  assert.equal(embedded.catalog.styles.length, 138);
   const plates=embedded.catalog.styles.filter(style=>style.plate);
   assert.equal(plates.length,44);
   for(const plate of plates)assert.equal(plate.plateData,require('./atelier.cjs').plateData(plate.plate));
   assert(!html.includes('src="web/app.js"'));
   assert(!html.includes('href="web/styles.css"'));
-  console.log('PASS: standalone studio preserves JavaScript syntax, literal dollar signs and all 122 fixed-geometry styles.');
+  console.log('PASS: standalone studio preserves JavaScript syntax, literal dollar signs and all 138 fixed-geometry styles.');
 } finally {
   fs.rmSync(temporary, { recursive: true, force: true });
 }

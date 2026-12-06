@@ -3,6 +3,66 @@
 export const LANGUAGES=Object.freeze({de:'Deutsch',en:'English',fr:'Français',sv:'Svenska',es:'Español'});
 const order=Object.keys(LANGUAGES), storageKey='keytatou-studio-language';
 const source=`
+Für die automatische Vorschau brauchst du Chrome oder Playwright Chromium sowie playwright-core. Öffne das Projekt alternativ im Studio.|Automated previews require Chrome or Playwright Chromium and playwright-core. You can also open the project in Studio.|L’aperçu automatique nécessite Chrome ou Playwright Chromium et playwright-core. Vous pouvez aussi ouvrir le projet dans le studio.|Automatisk förhandsvisning kräver Chrome eller Playwright Chromium och playwright-core. Du kan även öppna projektet i studion.|La vista previa automática requiere Chrome o Playwright Chromium y playwright-core. También puedes abrir el proyecto en el estudio.
+Symbolgalerie|Symbol gallery|Galerie de symboles|Symbolgalleri|Galería de símbolos
+Symbolfarbe|Symbol colour|Couleur du symbole|Symbolfärg|Color del símbolo
+Drehen und skalieren|Rotate and scale|Pivoter et redimensionner|Rotera och skala|Girar y escalar
+Hibiskussiegel|Hibiscus seal|Sceau d’hibiscus|Hibiskussigill|Sello de hibisco
+Samtrose|Velvet rose|Rose de velours|Sammetsros|Rosa de terciopelo
+Pfauenfeder|Peacock feather|Plume de paon|Påfågelfjäder|Pluma de pavo real
+Schirmqualle|Bell jellyfish|Méduse en cloche|Klockmanet|Medusa campana
+Kolibriflug|Hummingbird in flight|Vol de colibri|Kolibri i flykt|Vuelo de colibrí
+Korallenzweig|Coral branch|Branche de corail|Korallgren|Rama de coral
+Stahlsaiten|Steel strings|Cordes d’acier|Stålsträngar|Cuerdas de acero
+Stadtsilhouette|Skyline|Silhouette urbaine|Stadssilhuett|Silueta urbana
+Nachtfahrt|Night drive|Virée nocturne|Nattkörning|Viaje nocturno
+Seidenfalten|Silk folds|Plis de soie|Sidenveck|Pliegues de seda
+Klöppelspitze|Bobbin lace|Dentelle aux fuseaux|Knypplad spets|Encaje de bolillos
+Kürbisgrinsen|Pumpkin grin|Sourire de citrouille|Pumpaflin|Sonrisa de calabaza
+Spuk|Apparition|Apparition|Spöke|Espectro
+Lindwurm|Lindworm|Dragon serpent|Lindorm|Dragón serpiente
+Leiterbahn|Circuit trace|Piste conductrice|Ledningsbana|Pista conductora
+Taganbruch|Daybreak|Point du jour|Gryning|Alba
+Werkzeuge|Tools|Outils|Verktyg|Herramientas
+Anordnen|Arrange|Disposer|Placera|Colocar
+Sticker|Sticker|Autocollant|Dekal|Pegatina
+Fotovergleich|Compare photo|Comparer la photo|Jämför foto|Comparar foto
+Ebene|Layer|Calque|Lager|Capa
+Schrift|Lettering|Lettrage|Text|Texto
+Symbol|Symbol|Symbole|Symbol|Símbolo
+Rückgängig|Undo|Annuler|Ångra|Deshacer
+Wiederholen|Redo|Rétablir|Gör om|Rehacer
+Symbol auswählen|Choose a symbol|Choisir un symbole|Välj symbol|Elegir símbolo
+Kein Symbol|No symbol|Aucun symbole|Ingen symbol|Sin símbolo
+Eigenes Symbol|Your symbol|Votre symbole|Egen symbol|Símbolo propio
+Versatz X in mm|X offset in mm|Décalage X en mm|X-förskjutning i mm|Desplazamiento X en mm
+Versatz Y in mm|Y offset in mm|Décalage Y en mm|Y-förskjutning i mm|Desplazamiento Y en mm
+Größe|Size|Taille|Storlek|Tamaño
+Winkel|Angle|Angle|Vinkel|Ángulo
+In der Vorschau ziehen. Pfeiltasten bewegen um 0,1 mm, mit Umschalt um 1 mm.|Drag in the preview. Arrow keys move by 0.1 mm, or 1 mm with Shift.|Faites glisser dans l’aperçu. Les flèches déplacent de 0,1 mm, ou de 1 mm avec Maj.|Dra i förhandsvisningen. Piltangenterna flyttar 0,1 mm, eller 1 mm med Skift.|Arrastra en la vista previa. Las flechas desplazan 0,1 mm, o 1 mm con Mayús.
+Ebene verschieben|Move layer|Déplacer le calque|Flytta lager|Mover capa
+Schließen|Close|Fermer|Stäng|Cerrar
+Stickerwerkstatt|Sticker workshop|Atelier d’autocollants|Dekalverkstad|Taller de pegatinas
+Druckbild|Print artwork|Visuel à imprimer|Tryckbild|Imagen para imprimir
+Schnittkontur|Cut contour|Contour de découpe|Skärkontur|Contorno de corte
+{0} Pfade|{0} paths|{0} tracés|{0} banor|{0} trazados
+Die SVG enthält die Ebenen Print und Cut. Blende Cut beim Drucken aus. Das ZIP enthält zusätzlich druckfertige PNGs und eine separate cut.svg.|The SVG has Print and Cut layers. Hide Cut when printing. The ZIP also includes print PNGs and a separate cut.svg.|Le SVG contient les calques Print et Cut. Masquez Cut à l’impression. Le ZIP inclut aussi les PNG à imprimer et un fichier cut.svg séparé.|SVG-filen har lagren Print och Cut. Dölj Cut vid utskrift. ZIP-filen innehåller även PNG-filer för utskrift och en separat cut.svg.|El SVG incluye las capas Print y Cut. Oculta Cut al imprimir. El ZIP también incluye los PNG de impresión y un archivo cut.svg separado.
+Ohne Beschnitt. Prüfe Größe und Schnitt zuerst auf einem Muster.|No bleed. Test the size and cut on a sample first.|Sans fond perdu. Vérifiez la taille et la découpe sur un échantillon.|Utan utfall. Prova storlek och skärning på ett prov först.|Sin sangrado. Prueba primero el tamaño y el corte en una muestra.
+Sticker als SVG|Sticker as SVG|Autocollant SVG|Dekal som SVG|Pegatina en SVG
+Stickerpaket laden|Download sticker pack|Télécharger le lot|Hämta dekalpaket|Descargar paquete
+Entwurf|Design|Maquette|Utkast|Boceto
+Dein Foto|Your photo|Votre photo|Ditt foto|Tu foto
+Kontur|Contour|Contour|Kontur|Contorno
+Foto auswählen|Choose photo|Choisir une photo|Välj foto|Elegir foto
+Fotografiere den Key von oben mit dem Ringloch links. Richte das Foto an der Kontur aus. Die Passprüfung bleibt unabhängig davon.|Photograph the key from above with the ring hole on the left. Align the photo with the contour. Check the physical fit separately.|Photographiez la clé de dessus, trou à gauche. Alignez la photo sur le contour. Vérifiez séparément l’ajustement sur la clé.|Fotografera nyckeln ovanifrån med ringhålet till vänster. Rikta in fotot efter konturen. Kontrollera passformen separat.|Fotografía la llave desde arriba con el orificio a la izquierda. Alinea la foto con el contorno. Comprueba el ajuste físico por separado.
+Kontur im Foto anzeigen|Show contour on photo|Afficher le contour sur la photo|Visa kontur på fotot|Mostrar contorno en la foto
+Foto wechseln|Change photo|Changer de photo|Byt foto|Cambiar foto
+Vergleich als PNG|Comparison as PNG|Comparaison en PNG|Jämförelse som PNG|Comparación en PNG
+Dein Foto bleibt auf diesem Gerät. Beim Schließen verwirft das Studio das Foto. Nur im Vergleichsbild wird es auf Wunsch gespeichert.|Your photo stays on this device. Closing this window clears it from the studio. Only the comparison image you choose to save includes the photo.|Votre photo reste sur cet appareil. Fermer cette fenêtre l’efface du studio. Seule l’image comparative que vous enregistrez inclut la photo.|Fotot stannar på enheten. När fönstret stängs tas fotot bort från studion. Det ingår bara i jämförelsebilden om du sparar den.|Tu foto permanece en este dispositivo. Al cerrar la ventana se elimina del estudio. Solo se incluye en la comparación que decidas guardar.
+Die Schrift könnte am Rand oder an einer Aussparung abgeschnitten werden.|The lettering may be clipped at an edge or opening.|Le lettrage risque d’être coupé par un bord ou une ouverture.|Texten kan skäras av vid en kant eller öppning.|El texto podría quedar recortado en un borde o una abertura.
+Das Symbol könnte am Rand oder an einer Aussparung abgeschnitten werden.|The symbol may be clipped at an edge or opening.|Le symbole risque d’être coupé par un bord ou une ouverture.|Symbolen kan skäras av vid en kant eller öppning.|El símbolo podría quedar recortado en un borde o una abertura.
+Sticker benötigen den UV-Modus.|Stickers require UV mode.|Les autocollants nécessitent le mode UV.|Dekaler kräver UV-läge.|Las pegatinas requieren el modo UV.
+Passendes Motiv · {0}|Matching design · {0}|Motif assorti · {0}|Matchande motiv · {0}|Diseño a juego · {0}
 Tattoostudio für Keys|Tattoo studio for keys|Tatouages pour clés|Tatueringar för nycklar|Tatuajes para llaves
 Sprache|Language|Langue|Språk|Idioma
 Zu den Einstellungen|Skip to settings|Aller aux réglages|Gå till inställningarna|Ir a los ajustes

@@ -14,7 +14,7 @@ try{
 const sharp=render.resolveSharp();
 const catalog=styles.listStyles();
 assert.equal(catalog.filter(p=>p.plate).length,44);
-assert.equal(catalog.filter(p=>p.ink).length,28);
+assert.equal(catalog.filter(p=>p.ink).length,44);
 for (const style of catalog.filter(s=>s.plate)){
   const url=new URL('../assets/plates/'+style.plate+'.jpg',import.meta.url);
   const p=await sharp(await readFile(url)).metadata();

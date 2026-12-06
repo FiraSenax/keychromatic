@@ -24,14 +24,14 @@ export const inventory=Object.freeze([
     'skill-sv','skill-tools','styles','xtool-omni'].map(f=>'references/'+f+'.md'),
   ...['atelier','calibrate_front','imprints','laser','lettering','local_ai','render','style_recipes',
     'styles','test_laser'].map(f=>'scripts/'+f+'.cjs'),
-  'scripts/image-brief.mjs','scripts/skill-language.mjs','scripts/studio-project.mjs','scripts/text_paths.py',
+  'scripts/image-brief.mjs','scripts/skill-language.mjs','scripts/studio-project.mjs','scripts/studio-preview.mjs','scripts/text_paths.py',
   'local-ai/server.cjs','local-ai/test_server.cjs',
   'scripts/build-release.mjs',
   ...['build_standalone','build_web','site-integrity','site-policy','verify-live',
     'test_geometry','test_numbering','test_standalone','test_styles'].map(f=>'scripts/'+f+'.cjs'),
   'scripts/test_web_state.mjs',
   'tests/site-integrity.cjs','tests/test_web_core.cjs','tests/check_batch.py',
-  ...['atelier','browser-languages','browser','build-release','image-tools','languages','skill-languages'].map(f=>'tests/'+f+'.mjs')
+  ...['atelier','browser-languages','browser-workbench','composition','browser','build-release','image-tools','languages','skill-languages'].map(f=>'tests/'+f+'.mjs')
 ].sort());
 
 export async function makeSkill(source=root) {

@@ -1,3 +1,4 @@
+import {pairedStyleId} from '../web/composition.js';
 // Each CLI invocation chooses a language once. Designs never store this value.
 import { LANGUAGES, t, selectLanguage, categoryOf, catalogSearchText } from '../web/i18n.js';
 import styles from './styles.cjs';
@@ -35,7 +36,7 @@ export function catalog(tag,mode='uv',query=''){
   return styles.listStyles().filter(s=>mode!=='laser'||s.ink).filter(s=>{
     const terms=fold(catalogSearchText(s));
     return words.every(w=>terms.includes(w));
-  }).map(s=>({id:s.id,label:t(s.label),category:t(categoryOf(s))}));
+  }).map(s=>({id:s.id,label:t(s.label),category:t(categoryOf(s)),pairedStyleId:pairedStyleId(s.id,mode==='laser'?'uv':'laser'),symbol:Boolean(s.ink&&s.id!=='druck-pur')}));
 }
 export function handoff(tag,config){
   selectLanguage(tag);

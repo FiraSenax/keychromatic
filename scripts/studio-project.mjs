@@ -18,6 +18,15 @@ export async function makeProject(input,opts={}) {
     ...input,lettering:null,artDataUrl:null,geometryConfirmed:false,frontConfirmed:false});
   const style=styles.listStyles().find(s=>s.id===config.styleId);
   if(!style || (mode==='laser'&&!style.ink))throw Error(opts.cliTag?msg(opts.cliTag,'style')+' (--list --mode '+config.mode+')':'Unknown style for this process. See scripts/styles.cjs --list.');
+  if(config.mark?.styleId && !styles.listStyles().some(s=>s.id===config.mark.styleId&&s.ink&&s.id!=='druck-pur'))throw Error(t('Der ausgewählte Designstil ist nicht im Katalog.'));
+  if(opts.mark){
+    if(config.mark)throw Error(t('Ungültige Ebenen- oder Bildangaben.'));
+    if(fs.statSync(opts.mark).size>20_000_000)throw Error(t('Bitte ein Bild mit höchstens 20 MB auswählen.'));
+    const img=renderer.resolveSharp()(opts.mark,{limitInputPixels:40_000_000});
+    if(!['png','jpeg','webp'].includes((await img.metadata()).format))throw Error(t('Das Motiv muss eine PNG-, JPG- oder WebP-Datei sein.'));
+    const data=await img.rotate().resize(800,800,{fit:'inside',withoutEnlargement:true}).png().toBuffer();
+    config.mark={dataUrl:'data:image/png;base64,'+data.toString('base64')};
+  }
   if(opts.art){
     const sharp=renderer.resolveSharp();
     try {
@@ -46,14 +55,14 @@ export async function makeProject(input,opts={}) {
 }
 const usage='node scripts/studio-project.mjs [--lang de|en|fr|sv|es]\n'+
   '  --list [--mode uv|laser] [--search …]\n'+
-  '  --config settings.json --out project.json [--art art.png] [--lettering word.png --lettering-text …]';
+  '  --config settings.json --out project.json [--art art.png] [--mark icon.png] [--lettering word.png --lettering-text …]';
 export async function main(){
-  const strings=['config','out','art','lettering','lettering-text','lang','search','mode'];
+  const strings=['config','out','art','lettering','lettering-text','mark','lang','search','mode'];
   const {values:opts}=parseArgs({options:{...Object.fromEntries(strings.map(k=>[k,{type:'string'}])),list:{type:'boolean'}}});
   let tag=languageOf(opts.lang);
   selectLanguage(tag);
   if(opts.list){
-    if(strings.slice(0,5).some(k=>Object.hasOwn(opts,k)))throw Error(msg(tag,'args')+'\n'+usage);
+    if(strings.slice(0,6).some(k=>Object.hasOwn(opts,k)))throw Error(msg(tag,'args')+'\n'+usage);
     const result=catalog(tag,opts.mode,opts.search);
     console.log(JSON.stringify(result,null,2));
     return;

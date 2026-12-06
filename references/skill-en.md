@@ -29,3 +29,15 @@ node scripts/studio-project.mjs --lang en --config "$JOB/settings.json" --out "$
 For a custom image add `--art "$JOB/art.png"`. For a wordmark add `--lettering "$JOB/word.png" --lettering-text "Ivy"`. Load the JSON with **Open** in Studio. Check the masked preview and deliver it with the project. Without file execution, provide available source images as unverified drafts for **Your artwork** and **Import lettering**.
 
 Use **Fit template** at actual size (32 × 17 mm). Check the outline and ring hole against the physical key, including all functional areas on the front. Keep the work marked as a draft until checked. See [tools](skill-tools.md) for commands, layers and fit confirmations. Omit machine settings.
+
+## Layers and stickers
+
+Choose **Arrange** to position the artwork, lettering and symbol independently. Drag a layer or rotate and scale it with the corner handle. Enter precise values in mm, percent and degrees. The **Symbol gallery** contains 43 drawings. When changing process, an untouched engraving follows the UV design. Manually chosen designs stay with each process for the session.
+
+In UV mode **Sticker** provides artwork and cut paths for the current profile. The SVG has Print and Cut layers. Hide Cut when printing. In the ZIP, print the PNG and use cut.svg for cutting. The size is 32 × 17 mm with no bleed. Test a sample first. **Compare photo** places your photo beside the draft and clears it when closed. A photo cannot confirm the fit.
+
+Preserve `placement` and `mark` from the brief. Use `--mark` to import custom artwork as a symbol. With Chrome or Playwright Chromium and playwright-core, run the following command to preview the first label of the saved JSON. Without a browser, open the JSON in Studio or return the project for visual review.
+
+```sh
+node scripts/studio-preview.mjs --lang en --project "$JOB/Draft.json" --out "$JOB/preview.png"
+```

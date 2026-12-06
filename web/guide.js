@@ -2,25 +2,25 @@
 // as the fallback for a browser without script execution.
 import {t,initialLanguage,selectLanguage} from './i18n.js';
 const landing={
-  en:['Your key. Your design.','Choose from 122 UV designs or 28 engraving drawings. The studio uses fixed clearances for your selected profile.',
+  en:['Your key. Your design.','Choose from 138 UV designs or 44 engraving drawings. The studio uses fixed clearances for your selected profile.',
     'Enter a name with its original spelling. Leave numbering off for a plain name. Set a starting number and quantity for a series. In a list use one name per line. Each person gets their own sequence, with up to 100 labels per export.',
     'Use a fit template at 100% scale. Align the ring on the left and USB on the right. The ring clearance is 6 mm across. On the front check the full contact, or the Bio sensor, metal rim and both LEDs. Confirm only after checking the actual key. Opening a project resets confirmation.',
     'Keep 32 × 17 mm in your layout software. PNG measures 1512 × 803 px at 1200 dpi. The browser SVG contains the same raster. ZIP includes all selected layers and labels. UV cutouts are transparent. White is an optional underbase. Choose varnish for the lettering or the full design.',
     'Placement shows the cutouts. Laser file shows the exact black and white export. Black engraves. The ring and other protected areas stay white even when inverted. Import an image to adjust threshold and dithering. Check material suitability and machine settings separately.',
     'Copy a brief with the label and profile and paste it in a chat with the KeyTatou skill. Attach any references there. Open the returned JSON in the studio or import the background and transparent lettering separately. Check every letter. A wordmark is tied to one label.'],
-  fr:['Votre clé. Votre motif.','Choisissez parmi 122 motifs UV ou 28 dessins de gravure. Le studio applique les découpes fixes du profil choisi.',
+  fr:['Votre clé. Votre motif.','Choisissez parmi 138 motifs UV ou 44 dessins de gravure. Le studio applique les découpes fixes du profil choisi.',
     'Saisissez le nom avec son orthographe exacte. Laissez la numérotation désactivée pour un nom seul. Pour une série, précisez le premier numéro et la quantité. Saisissez un nom par ligne dans une liste. La suite recommence pour chaque personne, avec 100 textes maximum par export.',
     'Utilisez le gabarit à l’échelle 1:1. Orientez le trou à gauche et le connecteur USB à droite. La découpe du trou mesure 6 mm de diamètre. Au recto, vérifiez tout le contact ou, sur le Bio, le capteur, son anneau et les deux LED. Confirmez après vérification sur la clé réelle. Ouvrir un projet réinitialise la confirmation.',
     'Conservez le format de 32 × 17 mm dans votre logiciel. Le PNG mesure 1512 × 803 px à 1200 ppp. Le SVG du navigateur intègre la même image matricielle. Le ZIP rassemble les calques et les textes choisis. En UV, les découpes sont transparentes. La sous-couche blanche est facultative. Appliquez le vernis au texte ou au motif entier.',
     '« Placement » montre les découpes. « Fichier laser » affiche les pixels exacts à exporter. Le noir sera gravé. Le trou et les zones protégées restent blancs après inversion. Importez une image pour régler le seuil et le tramage. Vérifiez séparément le matériau et les réglages machine.',
     'Copiez la demande avec le nom et le profil et collez-la dans une conversation avec le skill KeyTatou. Joignez vos références dans la conversation. Ouvrez le JSON reçu dans le studio ou importez le fond et le lettrage transparent séparément. Vérifiez chaque lettre. Un lettrage est associé à un seul texte.'],
-  sv:['Din nyckel. Ditt motiv.','Välj bland 122 motiv för UV-tryck eller 28 teckningar för gravyr. Studion använder fasta urtag för den valda profilen.',
+  sv:['Din nyckel. Ditt motiv.','Välj bland 138 motiv för UV-tryck eller 44 teckningar för gravyr. Studion använder fasta urtag för den valda profilen.',
     'Ange namnet med rätt stavning. Låt numreringen vara avstängd om du bara vill ha namnet. Ange startnummer och antal för en serie. I en lista skriver du ett namn per rad. Nummerföljden börjar om för varje person. Högst 100 texter ingår i en export.',
     'Använd passningsmallen i skala 1:1. Placera hålet till vänster och USB-kontakten till höger. Urtaget för hålet är 6 mm i diameter. Kontrollera hela kontaktytan på framsidan. På Bio gäller det sensorn, metallringen och båda lysdioderna. Bekräfta först efter kontroll på den fysiska nyckeln. Bekräftelsen återställs när du öppnar ett projekt.',
     'Behåll formatet 32 × 17 mm i ditt layoutprogram. PNG-filen är 1512 × 803 px vid 1200 dpi. SVG-filen från webbläsaren innehåller samma rasterbild. ZIP-filen samlar valda lager och texter. Urtagen är genomskinliga vid UV-tryck. Vit grundfärg är valfri. Välj lack för texten eller hela motivet.',
     '”Placering” visar urtagen. ”Laserfil” visar exakt vilka svarta och vita pixlar som exporteras. Svarta ytor graveras. Hålet och övriga skyddade ytor förblir vita även vid invertering. Läs in en bild för att justera tröskelvärde och rastrering. Kontrollera materialets lämplighet och maskinens inställningar separat.',
     'Kopiera uppdraget med namn och profil till en chatt med KeyTatou-skillen. Bifoga referenser i chatten. Öppna JSON-filen från chatten i studion eller läs in bakgrund och genomskinlig textbild separat. Kontrollera varje bokstav. Textbilden hör till en enda text.'],
-  es:['Tu llave. Tu diseño.','Elige entre 122 diseños de impresión UV o 28 dibujos para grabar. El estudio aplica los recortes fijos del perfil elegido.',
+  es:['Tu llave. Tu diseño.','Elige entre 138 diseños de impresión UV o 44 dibujos para grabar. El estudio aplica los recortes fijos del perfil elegido.',
     'Introduce el nombre con su grafía exacta. Deja la numeración desactivada para mostrar solo el nombre. Para una serie, indica el número inicial y la cantidad. En una lista, escribe un nombre por línea. La secuencia empieza de nuevo para cada persona. Cada exportación admite hasta 100 textos.',
     'Usa la plantilla a escala 1:1. Coloca el orificio a la izquierda y el conector USB a la derecha. El recorte del orificio mide 6 mm de diámetro. En el anverso comprueba toda la zona táctil. En el Bio comprueba el sensor, el aro metálico y ambos LED. Confirma tras verificar la llave física. Al abrir un proyecto se restablece la confirmación.',
     'Mantén el formato de 32 × 17 mm en tu programa. El PNG mide 1512 × 803 px a 1200 ppp. El SVG del navegador incluye el mismo mapa de bits. El ZIP reúne todas las capas y textos seleccionados. En UV los recortes son transparentes. La base blanca es opcional. Elige barniz para las letras o para todo el diseño.',
@@ -76,6 +76,32 @@ function render(){
     section.append(tag('p','0'+(i+1),'eyebrow'),tag('h2',t(key)),tag('p',captions[i]));
     if(local&&i===0)section.append(tag('code','npm run local'));
     main.append(section);nav.append(link(t(key),'#'+id));
+  }
+  if(!local){
+    const [title,arr,stick]=({
+  "en": [
+    "Layers and stickers",
+    "Choose Arrange to position the artwork, lettering and symbol independently. Drag a layer or rotate and scale it with the corner handle. Enter precise values in mm, percent and degrees. The Symbol gallery contains 43 drawings. When changing process, an untouched engraving follows the UV design. Manually chosen designs stay with each process for the session.",
+    "In UV mode Sticker provides artwork and cut paths for the current profile. The SVG has Print and Cut layers. Hide Cut when printing. In the ZIP, print the PNG and use cut.svg for cutting. The size is 32 × 17 mm with no bleed. Test a sample first. Compare photo places your photo beside the draft and clears it when closed. A photo cannot confirm the fit."
+  ],
+  "fr": [
+    "Calques et autocollants",
+    "Choisissez Disposer pour placer le motif, le lettrage et le symbole séparément. Faites glisser un calque ou utilisez la poignée pour le faire pivoter et le redimensionner. Les champs acceptent les mm, les pourcentages et les degrés. La Galerie de symboles contient 43 dessins. Au changement de procédé, une gravure encore intacte suit le motif UV. Le studio conserve les choix manuels pour chaque procédé pendant la session.",
+    "En mode UV, Autocollant fournit le visuel et les tracés de découpe du profil sélectionné. Le SVG contient les calques Print et Cut. Masquez Cut à l’impression. Dans le ZIP, imprimez le PNG et utilisez cut.svg pour la découpe. Le format est de 32 × 17 mm sans fond perdu. Testez un échantillon. Comparer la photo affiche votre photo à côté de la maquette et l’efface à la fermeture. Une photo ne valide pas l’ajustement."
+  ],
+  "sv": [
+    "Lager och dekaler",
+    "Välj Placera för att flytta motiv, text och symbol var för sig. Dra i ett lager eller använd hörnhandtaget för att rotera och skala det. Ange exakta värden i mm, procent och grader. Symbolgalleri innehåller 43 teckningar. När du byter metod följer en orörd gravyr UV-motivet. Studion behåller manuella val för varje metod under sessionen.",
+    "I UV-läget ger Dekal tryckbild och skärbanor för den valda profilen. SVG-filen har lagren Print och Cut. Dölj Cut vid utskrift. Använd PNG-filen i ZIP för utskrift och cut.svg för skärning. Formatet är 32 × 17 mm utan utfall. Prova på ett prov först. Jämför foto visar ditt foto bredvid utkastet och tar bort det när fönstret stängs. Ett foto bekräftar inte passformen."
+  ],
+  "es": [
+    "Capas y pegatinas",
+    "Elige Colocar para mover el diseño, el texto y el símbolo por separado. Arrastra una capa o usa el tirador de la esquina para girarla y cambiar su tamaño. Introduce valores en mm, porcentajes y grados. La Galería de símbolos contiene 43 dibujos. Al cambiar de método, un grabado sin editar sigue al diseño UV. El estudio conserva las selecciones manuales de cada método durante la sesión.",
+    "En modo UV, Pegatina ofrece imágenes y trazados de corte del perfil seleccionado. El SVG incluye las capas Print y Cut. Oculta Cut al imprimir. Del ZIP, usa el PNG para imprimir y cut.svg para cortar. El formato es de 32 × 17 mm sin sangrado. Prueba primero con una muestra. Comparar foto muestra tu foto junto al boceto y la elimina al cerrar. Una foto no confirma el ajuste."
+  ]
+})[lang];
+    const part=tag('section','','guide-section');part.id='layout';
+    part.append(tag('h2',title),tag('p',arr),tag('p',stick));main.append(part);nav.append(link(title,'#layout'));
   }
   const aside=tag('section','','guide-section');
   aside.append(local?link(captions[3],'local-ai.md'):link(t('Optional auf dem eigenen Rechner'),'local-ai.html'+suffix));

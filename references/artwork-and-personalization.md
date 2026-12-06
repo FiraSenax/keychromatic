@@ -2,7 +2,7 @@
 
 ## Choose the artwork lane
 
-Use the original procedural styles for a fast, reproducible design. Read [the style catalog](styles.md) for the 122 choices and [the style recipes](../assets/styles.json) for their palettes, mood descriptions and tags. Keep the chosen style constant across a name or number batch.
+Use the original procedural styles for a fast, reproducible design. Read [the style catalog](styles.md) for the 138 choices and [the style recipes](../assets/styles.json) for their palettes, mood descriptions and tags. Keep the chosen style constant across a name or number batch.
 
 For richer illustration, use the image tool in the active chat when available to generate an original background as a **32:17 landscape rectangle**. Read [local AI and laser](local-ai-and-laser.md); the project does not use a hosted owner-funded image API. Request no hardware, holes, contact discs, dimensions, brand marks or lettering. Keep the profile's name area visually quiet. Supply the resulting PNG with `--art`; the renderer adds exact outlined text and applies the fixed native geometry afterward. The image model must never determine physical dimensions or exclusions.
 

@@ -1,0 +1,186 @@
+import {preview} from '../scripts/studio-preview.mjs';
+import {makeProject} from '../scripts/studio-project.mjs';
+import {mkdtemp,rm} from 'node:fs/promises';
+import os from 'node:os';
+import assert from 'node:assert/strict';
+import sharp from 'sharp';
+import path from 'node:path';
+import {readFile,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {coverageMask} from '../web/render-core.js';
+import {LANGUAGES,messages} from '../web/i18n.js';
+
+export async function checkWorkbench(page,url){
+  const click=id=>page.locator(id).click();
+  const ready=()=>page.locator('#key-preview:not(.updating)').waitFor();
+  const field=id=>page.locator(id).inputValue();
+  const active=()=>page.locator('.style-card.selected').getAttribute('data-style');
+  const choose=id=>click('[data-style="'+id+'"]');
+  const uv=()=>click('[data-mode=uv]'),laser=()=>click('[data-mode=laser]');
+  const layer=k=>click('[data-target="'+k+'"]');
+  const set=(id,value)=>page.locator(id).fill(value);
+  const file=async id=>{
+    const [download]=await Promise.all([page.waitForEvent('download'),click(id)]);
+    return download.path();
+  };
+  const bytes=async id=>readFile(await file(id));
+  const capture=process.env.KEYTATOU_PROOFS;
+  const keep=async (name,buffer)=>{if(capture)await writeFile(path.join(capture,name),buffer)};
+  const shot=async (selector,name)=>{if(capture){await ready();await keep(name,await page.locator(selector).screenshot({animations:'disabled'}));}};
+  await page.goto(url+'?lang=de');await ready();
+  await choose('atelier-chrom');await laser();assert.equal(await active(),'druck-schadel');
+  assert(await page.locator('#open-sticker').isHidden());
+  await uv();await choose('atelier-biss');await laser();assert.equal(await active(),'druck-fang');
+  await choose('druck-gitarre');await uv();await choose('atelier-hibiskus');await laser();
+  assert.equal(await active(),'druck-gitarre');await click('#use-pair');assert.equal(await active(),'druck-hibiskus');
+  await uv();await choose('atelier-biss');
+  await set('#name-input','Vega');await click('#open-arrange');await ready();
+  const surface=page.locator('#drag-surface');await surface.scrollIntoViewIfNeeded();
+  const box=await surface.boundingBox(),x=box.x+box.width*.6,y=box.y+box.height*.5;
+  await page.mouse.move(x,y);await page.mouse.down();
+  await page.mouse.move(x-box.width/16,y-box.height/17,{steps:5});await page.mouse.up();
+  assert.equal(await field('#place-x'),'-2');assert.equal(await field('#place-y'),'-1');
+  await click('#arr-undo');assert.equal(await field('#place-x'),'0');
+  await click('#arr-redo');assert.equal(await field('#place-x'),'-2');
+  await surface.press('ArrowRight');await surface.press('Shift+ArrowDown');
+  assert.equal(await field('#place-x'),'-1.9');assert.equal(await field('#place-y'),'0');
+  await ready();
+  const handle=await page.locator('#arr-handle').boundingBox(),hx=handle.x+handle.width/2,hy=handle.y+handle.height/2;
+  await page.mouse.move(hx,hy);await page.mouse.down();await page.mouse.move(hx+45,hy-24,{steps:5});await page.mouse.up();
+  assert(Number(await field('#place-scale'))>100);
+  assert(Number(await field('#place-rotation'))<0);
+  await click('#arr-undo');assert.equal(await field('#place-rotation'),'0');assert.equal(await field('#place-scale'),'100');
+  await set('#place-rotation','-8');await set('#place-scale','109');
+  await layer('mark');assert.equal(await page.locator('#mark-library option').count(),44);
+  assert.equal(await page.locator('#mark-cards button').count(),43);
+  await click('[data-symbol=druck-falter]');assert.equal(await field('#mark-library'),'druck-falter');
+  await page.locator('#mark-color').fill('#ffd6c4');
+  await set('#place-y','-5');await ready();
+  assert.match(await page.locator('#preview-notices').innerText(),/Symbol/);
+  await click('#place-reset');await set('#place-scale','60');
+  await shot('#arrangement','Galerie.png');await layer('art');await set('#place-scale','105');await layer('text');await ready();
+  await shot('.preview-panel','Studio.png');
+  const projectFile=await file('#save-project');
+  const before=JSON.parse(await readFile(projectFile));
+  assert.equal(before.config.mark.color,'#ffd6c4');
+  await verifyProof(projectFile);
+  assert.equal(before.config.mark.styleId,'druck-falter');
+  assert.equal(before.config.placement.text.rotation,-8);
+  assert.equal(before.config.placement.art.scale,1.05);
+  assert.equal(before.config.placement.mark.scale,.6);
+  await keep('Vega.json',JSON.stringify(before,null,2)+'\n');
+  await keep('Vega.png',Buffer.from((await page.locator('#key-preview').getAttribute('src')).split(',')[1],'base64'));
+  const fixture=await sharp({create:{width:32,height:32,channels:3,background:'#4acbdd'}}).png().toBuffer();
+  const networks=[];
+  const spy=req=>{if(/^https?:/.test(req.url())&&!['image'].includes(req.resourceType())||req.method()!=='GET')networks.push(req.method())};
+  page.on('request',spy);
+  await click('#open-photo');
+  await page.setInputFiles('#photo-file',{buffer:fixture,mimeType:'image/png',name:'private-photo.png'});
+  await page.locator('#photo-fields').waitFor();await page.check('#photo-lines');
+  await page.locator('#photo-angle').press('ArrowRight');
+  const comparison=await bytes('#photo-save'),meta=await sharp(comparison).metadata();
+  assert.equal(meta.width,2016);assert.equal(meta.height,636);assert.equal(meta.exif,undefined);
+  const rgb=await sharp(comparison).extract({left:1500,top:330,width:1,height:1}).removeAlpha().raw().toBuffer();
+  assert.deepEqual(Array.from(rgb),[74,203,221]);
+  await page.keyboard.press('Escape');await click('#open-photo');
+  assert(await page.locator('#photo-fields').isHidden());
+  const a=await page.locator('#photo-canvas').evaluate(c=>c.getContext('2d').getImageData(400,200,1,1).data[3]);
+  assert.equal(a,0);
+  await click('#close-photo');page.off('request',spy);assert.deepEqual(networks,[]);
+  assert.deepEqual(JSON.parse(await bytes('#save-project')),before);
+  assert(await page.locator('#export-png').isDisabled());
+  await click('#open-sticker');assert(await page.locator('#sticker-svg').isDisabled());
+  assert(await page.locator('#sticker-zip').isDisabled());await click('#close-sticker');
+  await page.check('#fit-confirmed');await ready();
+  const png=await bytes('#export-png');await click('#open-sticker');
+  const svg=(await bytes('#sticker-svg')).toString();assert.match(svg,/width="32mm" height="17mm"/);
+  assert.equal((svg.match(/<path/g)||[]).length,2);
+  assert.deepEqual(Buffer.from(svg.match(/data:image\/png;base64,([^"]+)/)[1],'base64'),png);
+  await shot('#sticker-dialog','Sticker.png');await keep('test-cut.svg',svg);
+  await click('#close-sticker');
+  await layer('mark');
+  await page.setInputFiles('#mark-file',{buffer:fixture,mimeType:'image/png',name:'private-symbol.png'});
+  await page.waitForFunction(()=>document.getElementById('mark-library').value==='private');
+  const project=await bytes('#save-project');
+  assert(JSON.parse(project).config.mark.dataUrl.startsWith('data:image/png;base64,'));
+  await page.reload();await ready();await page.setInputFiles('#project-file',{buffer:project,mimeType:'application/json',name:'test.json'});
+  await page.waitForFunction(()=>document.getElementById('mark-library').value==='private');
+  assert.deepEqual(JSON.parse(await bytes('#save-project')),JSON.parse(project));
+  assert(await page.locator('#export-zip').isDisabled());
+  await laser();assert.equal(await active(),'druck-fang');
+  await ready();assert(await page.locator('#laser-threshold').isVisible());
+  await uv();
+  await page.selectOption('#model-select','bio');await click('[data-side=front]');
+  await click('#open-arrange');await layer('mark');await set('#place-x','25');await set('#place-y','-5.5');
+  await layer('text');await set('#place-rotation','28');
+  await page.check('#fit-confirmed');await ready();
+  const mask=coverageMask({side:'front',model:'bio',geometryProfile:'scan-v2'});
+  async function protectedPixels(input,laser){
+    const pixels=await sharp(input).ensureAlpha().raw().toBuffer();
+    for(let i=0;i<mask.length;i++)if(!mask[i]){
+      if(laser)assert.equal(pixels.readUInt32BE(4*i),0xffffffff);
+      else assert.equal(pixels[4*i+3],0);
+    }
+  }
+  await protectedPixels(await bytes('#export-png'),false);
+  await laser();await click('label[for=laser-invert]');await ready();
+  await protectedPixels(await bytes('#export-png'),true);
+  await uv();await click('#open-sticker');
+  assert.equal(await page.locator('#cut-count').textContent(),'4 Pfade');await click('#close-sticker');
+  await page.locator('#number-enabled').evaluate(e=>e.click());await set('#number-count','2');await ready();
+  await click('#open-sticker');assert(await page.locator('#sticker-svg').isDisabled());
+  const zip=await file('#sticker-zip');
+  const unzip=name=>execFileSync('unzip',['-p',zip,name],{maxBuffer:20_000_000});
+  const manifest=JSON.parse(unzip('manifest.json'));
+  assert.equal(manifest.entries.length,2);assert.equal(manifest.svgType,'raster-print-vector-cut');
+  assert.equal(manifest.mark,'user-provided-raster');
+  assert.equal(execFileSync('unzip',['-Z1',zip]).toString().trim().split('\n').length,6);
+  const contour=unzip('cut.svg').toString();
+  assert(!contour.includes('image'));assert.equal((contour.match(/<path/g)||[]).length,4);await keep('bio-cut.svg',contour);
+  for(const e of manifest.entries){
+    assert(e.clearanceWarnings.includes('mark'));
+    const f=e.files[0],png=unzip(f.png),v=unzip(f.svg).toString();
+    assert.equal((await sharp(png).metadata()).density,1200);
+    assert.deepEqual(Buffer.from(v.match(/data:image\/png;base64,([^"]+)/)[1],'base64'),png);
+    assert.equal(v.slice(v.indexOf('<g id="Cut"')),contour.slice(contour.indexOf('<g id="Cut"')));
+  }
+  await click('#close-sticker');
+  await page.setViewportSize({width:360,height:800});
+  for(const [i,tag] of Object.keys(LANGUAGES).entries()){
+    await page.selectOption('#language-select',tag);
+    assert.equal(await page.locator('#open-arrange').innerText(),messages.Anordnen[i]);
+    assert.equal(await page.locator('#open-photo').innerText(),messages.Fotovergleich[i]);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+    await click('#open-sticker');assert.equal(await page.locator('#sticker-title').innerText(),messages.Stickerwerkstatt[i]);
+    assert(await page.locator('#sticker-dialog').evaluate(n=>n.scrollWidth<=n.clientWidth));
+    await click('#close-sticker');
+  }
+  await page.goto(url+'?lang=de');await ready();await click('#open-arrange');
+  const dev=await page.context().newCDPSession(page);
+  await dev.send('Emulation.setTouchEmulationEnabled',{enabled:true});
+  await surface.scrollIntoViewIfNeeded();const rect=await surface.boundingBox();
+  const pt={x:rect.x+rect.width*.5,y:rect.y+rect.height*.5};
+  await dev.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pt]});
+  await dev.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...pt,x:pt.x+rect.width/8}]});
+  await dev.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  assert(Math.abs(Number(await field('#place-x'))-4)<.2);
+  await dev.send('Emulation.setTouchEmulationEnabled',{enabled:false});await dev.detach();
+  await click('#arr-undo');await shot('.preview-panel','Mobil.png');
+  await page.evaluate(()=>localStorage.removeItem('keytatou-studio-language'));
+  await page.setViewportSize({width:1440,height:960});
+  console.log('PASS: paired designs and retained edits, mouse/keyboard/touch placement, custom marks, five languages, isolated photo comparison, fixed masks, sticker layers, batch and fit gate.');
+}
+
+async function verifyProof(project){
+  const tmp=await mkdtemp(path.join(os.tmpdir(),'keytatou-preview-check-'));
+  try{
+    const out=path.join(tmp,'preview.png');
+    const result=await preview({project,out,lang:'fr'});
+    assert.equal(result.productionAllowed,false);assert.equal(result.count,1);assert(result.warnings.join('').includes('scan-v2'));
+    const metadata=await sharp(out).metadata();
+    assert.equal(metadata.width,1120);assert.equal(metadata.height,720);
+    const imported=JSON.parse(await makeProject({name:'Vega'},{mark:out}));
+    const icon=await sharp(Buffer.from(imported.config.mark.dataUrl.split(',')[1],'base64')).metadata();
+    assert.equal(icon.width,800);
+  }finally{await rm(tmp,{recursive:true,force:true})}
+}
