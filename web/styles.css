@@ -118,3 +118,17 @@ body[data-process=laser] .style-thumb,body[data-process=laser] .related-card img
 .ai-launch small,.upload-launch small{display:block;font-size:11px!important;margin:2px 0 0!important}
 .number-heading{background:none}
 @media(max-width:680px){.ai-launch>span:first-of-type,.upload-launch>span{font-size:12px}.ai-launch small,.upload-launch small{font-size:10px!important}}
+.language-pick{display:inline-flex;position:relative;align-items:center;gap:6px;color:#f6e9f2;background:#ffffff0a;border:1px solid #635560;border-radius:99px;padding:0 9px;height:32px}
+.language-pick svg{width:15px;height:15px}.language-pick select{background:transparent;color:inherit;border:none;cursor:pointer;font:500 12px var(--font);width:73px}.language-pick option{color:#211c26;background:white}.language-pick:focus-within{outline:3px solid #ffc7ae}.language-pick select:focus{outline:none}
+#language-abbr{display:none}.stage-caption{max-width:47%;line-height:1.25}.sheet-group{white-space:normal;min-width:0}.view-switch button{white-space:nowrap}.more-categories.active{width:auto}
+@media(max-width:1200px){.stage-caption{max-width:100%}}
+@media(max-width:880px){.language-pick select{opacity:0;position:absolute;inset:0;width:100%;height:100%}#language-abbr{display:inline!important;font:11px var(--code)}}
+@media(max-width:410px){.top-actions{gap:4px}.topbar{gap:8px}.language-pick{padding-inline:8px}.top-actions .github-link{padding-left:6px}.canvas-tools{gap:5px}.sheet-group{font-size:14px}.view-switch{margin-right:0}}
+@media(max-width:350px){.topbar{padding:12px}.brand{font-size:20px}.top-actions{gap:1px}.top-actions .github-link{display:none}.dimension-lock svg{display:none}}
+@media(max-width:680px){
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px 7px}
+  .topbar .brand{grid-column:1;grid-row:1;gap:7px;font-size:21px}
+  .brand-mark svg{width:31px;height:31px}
+  .brand small{font-size:7px;letter-spacing:1.05px;white-space:nowrap}
+  .topbar .top-actions{grid-column:2;grid-row:1}.topbar .mode-switch{grid-column:1/-1;grid-row:2}
+}

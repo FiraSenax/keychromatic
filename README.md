@@ -8,6 +8,12 @@ KeyChromatic pairs a [Codex and ChatGPT skill](SKILL.md) with a browser editor f
 
 [Quick guide (DE)](docs/guide.html) · [Catalog with rear ring clearance](docs/style-gallery.svg) · [Fit and calibration](references/scan-v2.md) · [Artwork provenance](references/rights-and-provenance.md)
 
+## Choose your language
+
+[Deutsch](https://firasenax.github.io/keychromatic/?lang=de) · [English](https://firasenax.github.io/keychromatic/?lang=en) · [Français](https://firasenax.github.io/keychromatic/?lang=fr) · [Svenska](https://firasenax.github.io/keychromatic/?lang=sv) · [Español](https://firasenax.github.io/keychromatic/?lang=es)
+
+The globe in the header switches the editor, catalog, quick guides and copied Codex brief. A language link takes precedence over a saved preference, followed by the first supported browser language and then German. An explicit selection is stored on your device when storage is available. Your names, project IDs and artwork remain unchanged. The selector also works in the offline studio. Developer documentation and technical file metadata use their source languages.
+
 ## The collection
 
 - **122 UV styles** combine 44 AI illustrations, 28 hand-drawn graphic designs and 50 procedural classics. Browse florals, nocturnal wildlife, vampire imagery, metal, club culture, landscapes and materials.
@@ -27,7 +33,7 @@ Beispielauftrag
 
 Der statische Editor überträgt keine Aufträge an einen KI-Dienst. Der Katalog, die Pinselschrift und die Exporte funktionieren ohne Modellinstallation. **ComfyUI** ist unter „Optional auf dem eigenen Rechner“ verfügbar. [Einrichtung für lokale KI](docs/local-ai.md).
 
-[Download des Skill-Pakets](https://github.com/FiraSenax/keychromatic/releases/download/v0.4.0/yubikey-5c-nfc-designer.zip) · [Quellstand](SKILL.md)
+[Download des Skill-Pakets](https://github.com/FiraSenax/keychromatic/releases/download/v0.4.1/yubikey-5c-nfc-designer.zip) · [Quellstand](SKILL.md)
 
 Für eine lokale Installation entpacke den Skill-Ordner unter `~/.codex/skills/` und führe im Ordner `npm ci --omit=dev --ignore-scripts` aus. Für das reine Projektformat mit Katalogmotiven genügt Node ab Version 22. Bei einem Chat ohne Dateiausführung sind die getrennten Bilder der direkte Weg ins Studio. Eine Vorlage für eine lokale Übergabe mit einem eigenen Wortbild steht im [Skill](SKILL.md#editierbares-projekt-zurückgeben).
 

@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 // Original cubic pen strokes for the KeyChromatic brush alphabet.
 // A pair starts each stroke. The following triples of pairs are cubic segments.
 // No operating-system font or network resource is involved.
@@ -69,6 +70,12 @@ Z:[12,'0 3 1 -1 5 1 10 0 9 3 3 8 0 13 4 10 8 15 12 10'],
 '-':[6,'1 8 2 8 3 8 4 8'],'.':[4,'1 11 1 11 1 11.4 1 11.5'],
 "'":[3,'1 1 2 2 1 3 0 4'], ' ':[4],
 };
+// Joined Latin digraphs. Preserve the original label in the outline metadata.
+for(const [letter,a,b] of [['œ','o','e'],['Œ','O','E'],['æ','a','e'],['Æ','A','E']]){
+  const offset=glyphs[a][0]-1.4;
+  const shifted=glyphs[b].slice(1).map(stroke=>stroke.split(' ').map((v,i)=>i%2?Number(v):Number(v)+offset).join(' '));
+  glyphs[letter]=[offset+glyphs[b][0],...glyphs[a].slice(1),...shifted];
+}
 glyphs['’'] = glyphs["'"];
 const accents = {
  '\u0308':['-2 0 -2 0 -2 .3 -2 .5','1.4 0 1.4 0 1.4 .3 1.4 .5'],
@@ -141,7 +148,7 @@ export function brushOutline(text) {
 // Find opaque lettering and crop transparent margins before fitting the label.
 // Called with unpacked RGBA on both platforms. Color is supplied by the renderer.
 export function alphaBounds(data,width,height) {
-  if(width*height>6000000 || data.length!==width*height*4) throw new Error('Ungültige Größe des Schriftzugs.');
+  if(width*height>6000000 || data.length!==width*height*4) throw new Error(t('Ungültige Größe des Schriftzugs.'));
   let x0=width,y0=height,x1=-1,y1=-1,clear=0;
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
     const a=data[4*(y*width+x)+3];
@@ -149,7 +156,7 @@ export function alphaBounds(data,width,height) {
     if(a<128)continue;
     x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
   }
-  if(clear<width*height*.03 || x1<=x0 || y1<=y0)throw new Error('Der Schriftzug braucht sichtbare Buchstaben auf transparentem Grund.');
+  if(clear<width*height*.03 || x1<=x0 || y1<=y0)throw new Error(t('Der Schriftzug braucht sichtbare Buchstaben auf transparentem Grund.'));
   return {left:x0,top:y0,width:x1-x0+1,height:y1-y0+1};
 }
 
