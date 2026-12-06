@@ -1,20 +1,20 @@
-import { loadAssets, normalizeConfig, renderPreview, exportJob, exportCalibration, serializeProject, parseProject } from './render-core.js';
+import { profileFor, expandLabels, checkLettering, loadAssets, normalizeConfig, renderPreview, exportJob, exportCalibration, serializeProject, parseProject } from './render-core.js';
 
 const $ = id => document.getElementById(id);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const state = {
-  styleId: 'neon-bloom', name: 'Mira', names: ['Mira'],
+  styleId: 'atelier-hibiskus', name: 'Valerie', names: ['Valerie'], lettering:null,
   numbering: { enabled: false, start: 1, count: 1 },
   model: 'standard', side: 'back', mode: 'uv', geometryProfile: 'scan-v2',
   frontConfirmed: false, geometryConfirmed: false,
-  fontFamily: 'sans-serif', textColor: null, artDataUrl: null,
+  fontFamily: 'brush', textColor: null, artDataUrl: null,
   artFit: { zoom: 1, offsetX: 0, offsetY: 0 },
   layers: { white: true, varnish: 'none' },
   laser: { invert: false, threshold: 128, dither: 'threshold' },
 };
 const ui = { catalog: [], category: 'all', search: '', view: 'print', preview: null, previewRevision: 0, previewTimer: null, exportBusy: false, ready: false, artworkName: '', toastTimer: null };
 const ai = { connected: false, connecting: false, generating: false, controller: null, model: '', models: [] };
-const CATEGORY_LABELS = { seasonal: 'Halloween', metal: 'Metal', electronic: 'Rave', digital: 'Digital', fantasy: 'Fantasy', chase: 'Verfolgung', nature: 'Natur', floral: 'Blumen', botanical: 'Botanisch', technical: 'Technisch', landscape: 'Landschaften', material: 'Materialien', playful: 'Verspielt', geometric: 'Geometrisch', atmospheric: 'Atmosphäre', abstract: 'Abstrakt', minimal: 'Minimal', space: 'Kosmos', retro: 'Retro' };
+const CATEGORY_LABELS = { seasonal: 'Halloween', metal: 'Metal', electronic: 'Rave', digital: 'Digital', fantasy: 'Fantasy', chase: 'Verfolgung', nature: 'Natur', floral: 'Florales', botanical: 'Florales', technical: 'Technisch', landscape: 'Landschaften', material: 'Materialien', playful: 'Verspielt', geometric: 'Geometrisch', atmospheric: 'Atmosphäre', abstract: 'Abstrakt', minimal: 'Minimal', space: 'Kosmos', retro: 'Retro' };
 const SEARCH_ALIASES = {
   matrix: ['digital-rain', 'terminal-green', 'glitch-signal', 'cyber-circuit'],
   manhunt: ['urban-hunt', 'night-escape', 'pursuit-alert', 'jungle-survival', 'stealth-topography'],
@@ -25,7 +25,7 @@ const SEARCH_ALIASES = {
   'heavy mattel': ['heavy-metal', 'molten-forge', 'industrial-steel', 'electric-storm'],
 };
 
-function categoryOf(style) { return style.category || style.group || 'Weitere'; }
+function categoryOf(style) { return categoryLabel(style.category || style.group || 'Weitere'); }
 function categoryLabel(category) { return CATEGORY_LABELS[category] || category; }
 function currentStyle() { return ui.catalog.find(style => style.id === state.styleId) || ui.catalog[0]; }
 export function nameFieldsFor(config) {
@@ -52,30 +52,126 @@ function download(blob, filename) {
   anchor.href = url; anchor.download = filename; document.body.append(anchor); anchor.click(); anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-function escaped(value) { return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[char]); }
-function thumbnail(style) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="170" viewBox="0 0 32 17"><defs>${style.defs}</defs>${style.body}<text x="19.4" y="9.8" text-anchor="middle" font-family="sans-serif" font-size="3.5" font-weight="700" fill="${escaped(style.textColor || '#ffffff')}">Aa</text></svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+// Each process remembers its palette and artwork. Labels and physical fit
+// belong to the key and are shared across processes. Reopening a project
+// discards the previous session's process history.
+const workspaces=new Map();
+const freshArt=mode=>({styleId:mode==='uv'?'atelier-hibiskus':'druck-flug',artDataUrl:null,artFit:{zoom:1,offsetX:0,offsetY:0},textColor:null});
+function switchMode(mode){
+  if(mode===state.mode)return;
+  const keys=Object.keys(freshArt(mode)), values=Object.fromEntries(keys.map(k=>[k,state[k]]));
+  workspaces.set(state.mode,{values,category:ui.category,search:ui.search,artworkName:ui.artworkName,view:ui.view});
+  const target=workspaces.get(mode);
+  const next=target?.values||freshArt(mode);
+  if(!target && currentStyle()?.ink && !state.artDataUrl)next.styleId=state.styleId;
+  Object.assign(state,next,{mode});
+  ui.category=target?.category||'all';ui.search=target?.search||'';ui.artworkName=target?.artworkName||'';
+  $('style-search').value=ui.search;
+  ui.preview=null; setView(target?.view||'print');
+  resetGrid();syncForm();schedulePreview();
 }
+function activeCatalog(){return state.mode==='laser'?ui.catalog.filter(s=>!!s.laserBody):ui.catalog;}
+function thumbBody(style) {
+  if(state.mode==='laser')return style.laserBody;
+  return style.thumbnail?'<image width="32" height="17" preserveAspectRatio="none" href="'+style.thumbnail+'"/>':style.body;
+}
+function thumbnail(style) {
+  const profile=profileFor(state),front=state.side==='front';
+  const circles=[profile.hole,...(front?[profile.contact]:[])].map(s=>'<circle cx="'+s.x+'" cy="'+s.y+'" r="'+s.radius+'"/>').join('');
+  const leds=(front?profile.extraExclusions:[]).map(s=>'<rect x="'+s.x+'" y="'+s.y+'" width="'+s.width+'" height="'+s.height+'" rx="'+s.cornerRadius+'"/>').join('');
+  const frame='<mask id="panel" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="17"><rect width="32" height="17" rx="1" fill="white"/>'+circles+leds+'</mask>';
+  const art='<svg xmlns="http://www.w3.org/2000/svg" width="240" height="128" viewBox="0 0 32 17"><defs>'+style.defs+frame+'</defs><g mask="url(#panel)">'+thumbBody(style)+'</g></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art);
+}
+function chooseStyle(style){
+  Object.assign(state,freshArt(state.mode),{styleId:style.id});
+  ui.artworkName='';
+  syncForm();renderStyleGrid();schedulePreview();
+}
+function sequence(){
+  return ui.filtered?.length ? ui.filtered : activeCatalog();
+}
+function navigate(by){
+  const all=sequence();if(!all.length)return;
+  const index=all.findIndex(s=>s.id===state.styleId);
+  chooseStyle(all[index<0?0:(index+by+all.length)%all.length]);
+}
+function resetGrid(){renderCategories();renderStyleGrid();$('style-grid').scrollTop=0}
 function renderCategories() {
-  const fragment = document.createDocumentFragment();
-  for (const category of ['all', ...new Set(ui.catalog.map(categoryOf))]) {
-    const button = document.createElement('button'); button.type = 'button'; button.className = `category-button${category === ui.category ? ' active' : ''}`;
-    button.dataset.category = category; button.textContent = category === 'all' ? 'Alle' : categoryLabel(category);
-    button.setAttribute('aria-pressed', String(category === ui.category));
-    button.addEventListener('click', () => { ui.category = category; renderCategories(); renderStyleGrid(); });
+  const fragment=document.createDocumentFragment();
+  const all=Array.from(new Set(activeCatalog().map(categoryOf)));
+  const featured=['all','Vampir & Goth','Metal','Florales'];
+  for(const category of featured){
+    const button=document.createElement('button');button.type='button';
+    button.className='category-button'+(category===ui.category?' active':'');
+    button.dataset.category=category;button.textContent=category==='all'?'Alle':category==='Vampir & Goth'?'Goth':category;
+    button.setAttribute('aria-label',category==='all'?'Alle Motive':category);
+    button.setAttribute('aria-pressed',String(category===ui.category));
+    button.addEventListener('click',()=>{ui.category=category;resetGrid();document.querySelector('[data-category="'+category+'"]')?.focus({preventScroll:true})});
     fragment.append(button);
   }
-  $('style-categories').replaceChildren(fragment);
+  const sel=document.createElement('select');sel.id='category-more';sel.setAttribute('aria-label','Weitere Motivgruppen');
+  sel.className='more-categories'+(!featured.includes(ui.category)?' active':'');
+  for(const cat of ['all',...all.filter(c=>!featured.includes(c)).sort((a,b)=>a.localeCompare(b,'de'))])sel.add(new Option(cat==='all'?'Mehr':cat,cat));
+  sel.value=featured.includes(ui.category)?'all':ui.category;
+  sel.addEventListener('change',()=>{ui.category=sel.value;resetGrid();$('category-more').focus({preventScroll:true})});
+  fragment.append(sel);$('style-categories').replaceChildren(fragment);
+}
+function paintPreview(){
+  if(ui.preview)$('key-preview').src=state.mode==='laser'&&ui.view==='print'?ui.preview.placementUrl:ui.preview.dataUrl;
+}
+function syncAtelier(){
+  const laser=state.mode==='laser', style=currentStyle();
+  document.body.dataset.process=state.mode;
+  $('font-select').disabled=Boolean(state.lettering);
+  $('remove-lettering').hidden=!state.lettering;
+  $('add-lettering').textContent=state.lettering?'Schriftzug ersetzen':'Eigenen Schriftzug laden';
+  $('lettering-state').hidden=!state.lettering;
+  $('lettering-state').textContent=state.lettering?'Schriftbild für „'+state.lettering.text+'“ aktiv. Bitte Schreibweise prüfen.':'';
+  $('text-color').closest('label').hidden=laser;
+  $('lettering-title').textContent=laser?'Schrift & Gravur':'Schrift & Finish';
+  $('export-zip').querySelector('span').textContent=laser?'Laserpaket laden':'Druckpaket laden';
+  $('view-print').textContent=laser?'Platzierung':'Motiv';
+  $('view-hardware').textContent=laser?'Laserdatei':'Am Key';
+  $('preview-stage').dataset.view=laser?'print':ui.view;
+  $('key-wrap').dataset.profile=state.geometryProfile;
+  const native=!state.artDataUrl&&!!style?.laserBody;
+  for(const id of ['laser-threshold','laser-dither'])$(id).closest('label').hidden=!!native;
+  $('codex-subtitle').textContent=laser?'Silhouetten & Schriftzüge':'Neue Bilder & Schriftzüge';
+  $('local-option').hidden=laser;
+  $('archive-label').textContent=laser?'SCHWARZ AUF WEISS':'KOLLEKTION  /  01';
+  $('archive-heading').textContent=laser?'Gravurarchiv':'Motivarchiv';
+  $('archive-note').textContent=laser?'Zeichnungen für die Gravur':'Illustrationen & Grafik';
+  $('sheet-kind').textContent=laser?'GRAVUR':state.artDataUrl?'EIGENES BILD':style?.plate?'ILLUSTRATION':'GRAFIK';
+  const catalog=activeCatalog(), i=catalog.findIndex(s=>s.id===state.styleId);
+  $('sheet-id').textContent=state.artDataUrl||i<0?'EIGENES BLATT':'BLATT '+String(i+1).padStart(3,'0');
+  $('artwork-title').textContent=state.artDataUrl?'Eigenes Motiv':style?.label||'Hibiskusnacht';
+  $('artwork-group').textContent=state.artDataUrl?'Import':style?categoryOf(style):'Florales';
+  $('brief-sample').textContent=laser?'z. B. zwei ausgebreitete Fledermausflügel':'z. B. schwarzer Samt, silberne Falter, weiche Pinselschrift';
+}
+function renderRelated(){
+  const all=sequence().filter(s=>s.id!==state.styleId);
+  const mainIndex=sequence().findIndex(s=>s.id===state.styleId);
+  const start=mainIndex===-1?0:mainIndex;
+  const fragment=document.createDocumentFragment();
+  for(let n=0;n<Math.min(all.length,3);n++){
+    const s=all[(start+n)%all.length];
+    const b=document.createElement('button');b.type='button';b.className='related-card';
+    const image=document.createElement('img');image.src=thumbnail(s);image.alt='';
+    const label=document.createElement('span');label.textContent=s.label;
+    b.append(image,label);b.addEventListener('click',()=>chooseStyle(s));fragment.append(b);
+  }
+  $('related-row').replaceChildren(fragment);$('related').hidden=!all.length;
 }
 function renderStyleGrid() {
   const query = normalizedSearch(ui.search), aliases = Object.entries(SEARCH_ALIASES).filter(([alias]) => query.length >= 3 && (query.includes(alias) || alias.includes(query))).flatMap(([, ids]) => ids);
-  const styles = ui.catalog.filter(style => {
+  const styles = activeCatalog().filter(style => {
     if (ui.category !== 'all' && categoryOf(style) !== ui.category) return false;
     const haystack = normalizedSearch([style.id, style.label, style.mood, categoryLabel(categoryOf(style)), ...(style.tags || [])].join(' '));
     return !query || haystack.includes(query) || aliases.includes(style.id);
   });
   const fragment = document.createDocumentFragment();
+  ui.filtered=styles;renderRelated();
   for (const style of styles) {
     const button = document.createElement('button'); button.type = 'button'; button.className = `style-card${style.id === state.styleId ? ' selected' : ''}`;
     button.dataset.style = style.id; button.title = `${style.label}${style.mood ? ' — ' + style.mood : ''}`; button.setAttribute('aria-pressed', String(style.id === state.styleId));
@@ -86,13 +182,14 @@ function renderStyleGrid() {
     const mood = document.createElement('span'); mood.className = 'style-card-mood'; mood.textContent = categoryLabel(categoryOf(style));
     button.append(thumb, label, mood);
     button.addEventListener('click', () => {
-      state.styleId = style.id; state.textColor = null; state.artDataUrl = null; state.artFit = { zoom: 1, offsetX: 0, offsetY: 0 }; ui.artworkName = '';
-      syncForm(); renderStyleGrid(); schedulePreview();
+      chooseStyle(style);
+      document.querySelector('[data-style="'+style.id+'"]')?.focus({preventScroll:true});
+      if(matchMedia('(max-width:680px)').matches)$('artwork-title').scrollIntoView({block:'start'});
     });
     fragment.append(button);
   }
   $('style-grid').replaceChildren(fragment); $('no-styles').hidden = styles.length !== 0;
-  $('style-count').textContent = String(ui.catalog.length);
+  $('style-count').textContent = String(activeCatalog().length);
 }
 
 function readForm() {
@@ -106,6 +203,7 @@ function readForm() {
   syncConditionalControls();
 }
 function syncConditionalControls() {
+  syncAtelier();
   $('number-fields').hidden = !state.numbering.enabled;
   $('uv-controls').hidden = state.mode !== 'uv'; $('laser-controls').hidden = state.mode !== 'laser';
   $('artwork-fit').hidden = !state.artDataUrl; $('artwork-banner').hidden = !state.artDataUrl;
@@ -122,7 +220,7 @@ function syncConditionalControls() {
   $$('[data-mode]').forEach(button => { const active = button.dataset.mode === state.mode; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
   $$('[data-side]').forEach(button => { const active = button.dataset.side === state.side; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
   $('export-note').textContent = state.mode === 'uv' ? 'Farbe, Weiß und gewählte Lackmaske als Paket.' : 'Schwarz-Weiß-Daten. Schwarz = bearbeiten.';
-  if (state.mode === 'laser') $('stage-caption').textContent = 'Schwarz = bearbeiten. Geschützte Flächen bleiben weiß.';
+  if (state.mode === 'laser') $('stage-caption').textContent = ui.view==='print'?'Aussparungen zur Ansicht freigestellt.':'Schwarz gravieren. Weiß aussparen.';
   else $('stage-caption').textContent = ui.view === 'hardware' ? 'Schematische Key-Vorschau · kein Druckmotiv.' : 'Transparente Flächen bleiben unbedruckt.';
 }
 function syncForm() {
@@ -147,8 +245,8 @@ function setExportAvailability(ready) {
   $('export-zip').disabled = !enabled;
   const one = (ui.preview?.labels?.length || 1) === 1;
   $('export-png').disabled = !enabled || !one; $('export-svg').disabled = !enabled || !one;
-  $('export-png').title = one ? 'PNG mit 1200 dpi und fester Druckgröße' : 'Für mehrere Designs das Druckpaket verwenden';
-  $('export-svg').title = one ? 'SVG mit identischer eingebetteter Rastergrafik, 32 × 17 mm' : 'Für mehrere Designs das Druckpaket verwenden';
+  $('export-png').title = one ? 'PNG mit 1200 dpi und festem Format' : 'Für mehrere Designs das Paket verwenden';
+  $('export-svg').title = one ? 'SVG mit identischer eingebetteter Rastergrafik, 32 × 17 mm' : 'Für mehrere Designs das Paket verwenden';
 }
 function schedulePreview() {
   if (!ui.ready) return;
@@ -162,7 +260,7 @@ async function updatePreview() {
     const config = normalizeConfig(state), result = await renderPreview(config);
     if (revision !== ui.previewRevision) return;
     ui.preview = result;
-    $('key-preview').src = result.dataUrl; $('key-preview').hidden = false; $('key-preview').classList.remove('updating'); $('preview-loading').hidden = true;
+    paintPreview(); $('key-preview').hidden = false; $('key-preview').classList.remove('updating'); $('preview-loading').hidden = true;
     $('preview-title').textContent = result.label || 'Dein Design';
     const count = result.labels?.length || 1;
     $('preview-subtitle').textContent = `${currentStyle()?.label || state.styleId} · ${state.side === 'front' ? 'Vorderseite' : 'Rückseite'}${count > 1 ? ` · Vorschau 1 von ${count}` : ''}`;
@@ -187,25 +285,25 @@ async function updatePreview() {
   }
 }
 function setView(view) {
-  ui.view = view; $('preview-stage').dataset.view = view;
+  ui.view = view; paintPreview();
   for (const kind of ['print', 'hardware']) { const active = kind === view; $(`view-${kind}`).classList.toggle('active', active); $(`view-${kind}`).setAttribute('aria-pressed', String(active)); }
   syncConditionalControls();
 }
 async function doExport(format) {
   if (ui.exportBusy) return;
   readForm(); ui.exportBusy = true; setExportAvailability(false); $('export-zip').classList.add('loading-button');
-  $('export-message').className = 'export-message'; $('export-message').textContent = 'Druckdateien werden erstellt …';
+  $('export-message').className = 'export-message'; $('export-message').textContent = 'Dateien werden erstellt …';
   try {
     const result = await exportJob(normalizeConfig(state), format); download(result.blob, result.filename);
-    $('export-message').textContent = format === 'svg' ? 'SVG geladen: 32 × 17 mm, mit identischer eingebetteter Rastergrafik. Vektor-Schrift gibt es über den CLI-Renderer.' : 'Fertig. Beim Import 32 × 17 mm beibehalten.';
-    toast(format === 'zip' ? 'Dein Druckpaket ist bereit.' : `${format.toUpperCase()} heruntergeladen.`);
+    $('export-message').textContent = format === 'svg' ? 'SVG mit eingebetteter Rastergrafik in 32 × 17 mm geladen.' : 'Fertig. Beim Import 32 × 17 mm beibehalten.';
+    toast(format === 'zip' ? 'Dein Paket ist bereit.' : `${format.toUpperCase()} heruntergeladen.`);
   } catch (error) { $('export-message').textContent = message(error); $('export-message').className = 'export-message error'; toast(message(error), true); }
   finally { ui.exportBusy = false; $('export-zip').classList.remove('loading-button'); setExportAvailability(ui.preview?.productionAllowed === true); }
 }
 async function doCalibration() {
   try {
     const result = await exportCalibration({ model: state.model, side: state.side, geometryProfile: state.geometryProfile }, 'svg');
-    download(result.blob, result.filename); toast('Passschablone: 32 × 17 mm. Prüflinien nicht mitdrucken.');
+    download(result.blob, result.filename); toast('Passschablone geladen. Prüflinien dienen nur der Ausrichtung.');
   } catch (error) { toast(message(error), true); }
 }
 
@@ -313,16 +411,78 @@ async function generateAi() {
   } finally { ai.generating = false; ai.controller = null; syncAiState(); }
 }
 
+export function makeBrief(config, style, direction=''){
+  const laser=config.mode==='laser',profile=profileFor(config),labels=expandLabels(config);
+  // Omit images and confirmations. Only text visible in the dialog is copied.
+  const {model,geometryProfile,side,mode,styleId,names,numbering,fontFamily}=config;
+  const params={model,geometryProfile,side,mode,styleId:laser&&!style.ink?'druck-pur':styleId,names,numbering,fontFamily,...(laser?{laser:config.laser}:{textColor:config.textColor,layers:config.layers})};
+  return [
+    'Nutze $yubikey-5c-nfc-designer (KeyChromatic Studio) für einen neuen Entwurf. Arbeite mit der integrierten Bilderzeugung, wenn sie verfügbar ist.',
+    direction.trim()||'Entwirf eine eigenständige Variante von „'+style.label+'“. '+(style.motifRule||''),
+    laser?'Zeichne eine klare schwarze Silhouette auf Weiß. Große offene Formen. Die fertige Laserdatei belegt nur Schwarz und Weiß.':'Male eine randfüllende Illustration mit ruhiger Schriftzone. Ohne Text im Hintergrund.',
+    'Format 32 × 17 mm. Lochmitte links bei ('+profile.hole.x+' / 8.5) mm, Radius 3 mm. Platziere Gesichter, Augen und andere Schwerpunkte außerhalb des Lochs und der Schriftzone. Male kein Loch ins Bild.',
+    side==='front'?'Auf der Vorderseite bleibt der Kontakt bei (17.8 / 8.5) mm mit Radius '+profile.contact.radius+' mm frei.'+(model==='bio'?' Halte auch das LED-Fenster frei.':'')+' Setze die Schrift in die vertikale Zone des Profils.':'Setze die Schrift rechts vom Ringloch.',
+    'Keine religiösen Motive, Marken oder Geräteabbildung.',
+    'Beschriftungen exakt übernehmen. '+(numbering.enabled?'Nur die angegebene Nummernfolge.':'Keine Nummer hinzufügen.'),
+    labels.length===1&&labels[0].displayText?'Wenn die Schriftidee über Atelier Pinsel hinausgeht, gestalte den exakten Schriftzug separat als transparentes PNG. Prüfe jeden Buchstaben visuell und binde die Alphamaske an genau dieses Label.':'Verwende für Serien editierbare Schriftkonturen. Leere Namen bleiben leer.',
+    'Liefere ein im Studio öffnendes JSON-Projekt mit scripts/studio-project.mjs und eine maskierte Vorschau. Die Passprüfung bleibt offen. Ohne Dateiausführung liefere die separaten Bilder zum Import und kennzeichne die ungeprüfte Passung.',
+    JSON.stringify(params)
+  ].join('\n\n');
+}
+function refreshBrief(){
+  try{
+    $('brief-text').value=makeBrief(normalizeConfig(state),currentStyle(),$('brief-idea').value);
+    $('brief-copy').disabled=false;$('brief-status').textContent='';
+  }catch(error){$('brief-text').value='';$('brief-status').textContent=message(error);$('brief-copy').disabled=true;}
+}
+function removeLettering(){state.lettering=null;syncConditionalControls();schedulePreview()}
+function bindAtelier(){
+  $('previous-sheet').addEventListener('click',()=>navigate(-1));$('next-sheet').addEventListener('click',()=>navigate(1));
+  $('open-codex').addEventListener('click',()=>{refreshBrief();$('codex-dialog').showModal()});
+  $('close-codex').addEventListener('click',()=>$('codex-dialog').close());
+  $('brief-idea').addEventListener('input',refreshBrief);
+  $('brief-copy').addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText($('brief-text').value);
+      $('brief-status').textContent='Kopiert. Füge den Auftrag in deinen Chat mit dem Skill ein.';
+    }catch{
+      $('brief-full').open=true;$('brief-text').focus();$('brief-text').select();
+      $('brief-status').textContent='Der Auftrag ist markiert. Du kannst ihn jetzt manuell kopieren.';
+    }
+  });
+  $('add-lettering').addEventListener('click',()=>$('lettering-file').click());
+  $('remove-lettering').addEventListener('click',removeLettering);
+  $('lettering-file').addEventListener('change',async e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    try{
+      const before=ui.previewRevision,labels=expandLabels(normalizeConfig(state));
+      if(labels.length!==1||!labels[0].displayText)throw Error('Bitte zuerst eine einzelne Beschriftung eintragen.');
+      if(file.size>3_000_000)throw Error('Bitte ein transparentes PNG bis 3 MB auswählen.');
+      const dataUrl=await readFile(file);await checkLettering(dataUrl);
+      if(before!==ui.previewRevision)throw Error('Der Entwurf wurde geändert. Bitte den Schriftzug erneut auswählen.');
+      state.lettering={text:labels[0].displayText,dataUrl};syncConditionalControls();schedulePreview();
+    }catch(error){toast(message(error),true)}finally{e.target.value=''}
+  });
+}
+
 function bindEvents() {
+  bindAtelier();
   $('design-form').addEventListener('submit', event => event.preventDefault());
-  for (const id of ['name-input', 'batch-names', 'number-enabled', 'number-start', 'number-count', 'font-select', 'white-layer', 'varnish-select', 'laser-invert', 'laser-threshold', 'laser-dither', 'art-zoom', 'art-x', 'art-y']) $(id).addEventListener('input', () => { readForm(); schedulePreview(); });
+  for (const id of ['name-input', 'batch-names', 'number-enabled', 'number-start', 'number-count', 'font-select', 'white-layer', 'varnish-select', 'laser-invert', 'laser-threshold', 'laser-dither', 'art-zoom', 'art-x', 'art-y']) $(id).addEventListener('input', () => {
+    readForm();
+    if(state.lettering){
+      let ok=false;try{const labels=expandLabels(normalizeConfig({...state,lettering:null}));ok=labels.length===1 && labels[0].displayText===state.lettering.text;}catch{}
+      if(!ok){removeLettering();toast('Beschriftung geändert. Der bisherige Schriftzug wurde gelöst.');}
+    }
+    schedulePreview();
+  });
   $('text-color').addEventListener('input', () => { state.textColor = $('text-color').value; readForm(); schedulePreview(); });
   $('style-search').addEventListener('input', event => { ui.search = event.target.value; renderStyleGrid(); });
-  $('model-select').addEventListener('change', () => { state.model = $('model-select').value; if (state.model === 'bio') state.geometryProfile = 'scan-v2'; state.frontConfirmed = false; state.geometryConfirmed = false; syncForm(); schedulePreview(); });
-  $('geometry-select').addEventListener('change', () => { state.geometryProfile = $('geometry-select').value; state.frontConfirmed = false; state.geometryConfirmed = false; syncForm(); schedulePreview(); });
+  $('model-select').addEventListener('change', () => { state.model = $('model-select').value; if (state.model === 'bio') state.geometryProfile = 'scan-v2'; state.frontConfirmed = false; state.geometryConfirmed = false; syncForm(); renderStyleGrid(); schedulePreview(); });
+  $('geometry-select').addEventListener('change', () => { state.geometryProfile = $('geometry-select').value; state.frontConfirmed = false; state.geometryConfirmed = false; syncForm(); renderStyleGrid(); schedulePreview(); });
   $('fit-confirmed').addEventListener('change', () => { if (state.side === 'front') state.frontConfirmed = $('fit-confirmed').checked; else state.geometryConfirmed = $('fit-confirmed').checked; schedulePreview(); });
-  $$('[data-mode]').forEach(button => button.addEventListener('click', () => { state.mode = button.dataset.mode; syncConditionalControls(); schedulePreview(); }));
-  $$('[data-side]').forEach(button => button.addEventListener('click', () => { state.side = button.dataset.side; syncConditionalControls(); schedulePreview(); }));
+  $$('[data-mode]').forEach(button => button.addEventListener('click', () => { switchMode(button.dataset.mode); }));
+  $$('[data-side]').forEach(button => button.addEventListener('click', () => { state.side = button.dataset.side; syncConditionalControls(); renderStyleGrid();schedulePreview(); }));
   $('view-print').addEventListener('click', () => setView('print')); $('view-hardware').addEventListener('click', () => setView('hardware'));
   for (const format of ['zip', 'png', 'svg']) $(`export-${format}`).addEventListener('click', () => doExport(format));
   $('export-calibration').addEventListener('click', doCalibration); $('export-template').addEventListener('click', doCalibration);
@@ -338,14 +498,16 @@ function bindEvents() {
   $('project-file').addEventListener('change', async event => {
     const file = event.target.files?.[0]; if (!file) return;
     try {
-      if (file.size > 28_100_000) throw new Error('Die Projektdatei ist zu groß.');
+      if (file.size > 32_200_000) throw new Error('Die Projektdatei ist zu groß.');
       const loaded = parseProject(await file.text());
       if (!ui.catalog.some(style => style.id === loaded.styleId)) throw new Error('Dieses Projekt verwendet einen nicht verfügbaren Designstil.');
-      Object.assign(state, loaded); ui.artworkName = loaded.artDataUrl ? 'Motiv aus deinem Projekt' : ''; syncForm(); renderStyleGrid(); schedulePreview();
+      if(loaded.lettering)await checkLettering(loaded.lettering.dataUrl);
+      workspaces.clear();ui.category='all';ui.search='';$('style-search').value='';ui.preview=null;
+      Object.assign(state, loaded);setView('print');resetGrid(); ui.artworkName = loaded.artDataUrl ? 'Motiv aus deinem Projekt' : ''; syncForm(); renderStyleGrid(); schedulePreview();
       toast('Projekt geöffnet. Die Passung für den aktuellen Key bitte erneut prüfen.');
     } catch (error) { toast(message(error), true); } finally { event.target.value = ''; }
   });
-  $('open-ai').addEventListener('click', () => { if (!$('ai-prompt').value.trim()) useStylePrompt(); $('ai-dialog').showModal(); });
+  $('open-ai').addEventListener('click', () => { $('codex-dialog').close(); if (!$('ai-prompt').value.trim()) useStylePrompt(); $('ai-dialog').showModal(); });
   $('close-ai').addEventListener('click', () => $('ai-dialog').close());
   $('ai-dialog').addEventListener('click', event => { if (event.target === $('ai-dialog')) { const rect = $('ai-dialog').getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) $('ai-dialog').close(); } });
   $('ai-connect').addEventListener('click', connectAi); $('ai-generate').addEventListener('click', generateAi); $('ai-cancel').addEventListener('click', () => ai.controller?.abort());

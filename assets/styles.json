@@ -438,7 +438,7 @@
   },
   {
     "id": "gothic-night",
-    "label": "Gothic Night",
+    "label": "Seidenfäden",
     "category": "seasonal",
     "background": "#140D1A",
     "textColor": "#E9DCE5",
@@ -448,15 +448,14 @@
       "#6E476C",
       "#E1C6BF"
     ],
-    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
-    "motifRule": "Pointed architectural arches, circular window motifs, thorn branches and one crimson moon; use broad legible ornament.",
-    "imagegenPrompt": "Create original miniature printable background art with a dark, romantic, architectural mood. Pointed architectural arches, circular window motifs, thorn branches and one crimson moon; use broad legible ornament. Use the palette #BDA8BE, #B62E4F, #6E476C, #E1C6BF over #140D1A. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
-    "mood": "dark, romantic, architectural",
+    "typography": "Atelier Pinsel",
+    "motifRule": "Silvery spider silk at opposite corners under a dark red moon.",
+    "imagegenPrompt": "Silvery spider silk at opposite corners under a dark red moon. Quiet center for lettering. Secular art without text.",
+    "mood": "Seidenfäden",
     "tags": [
-      "gothic",
-      "night",
-      "arches",
-      "thorns"
+      "spider",
+      "goth",
+      "seide"
     ]
   },
   {
@@ -806,7 +805,7 @@
   },
   {
     "id": "ancient-runes",
-    "label": "Ancient Runes",
+    "label": "Papierfalten",
     "category": "fantasy",
     "background": "#211C25",
     "textColor": "#E8D8B8",
@@ -816,15 +815,14 @@
       "#B4A78C",
       "#56465E"
     ],
-    "typography": "Clear substantial lettering, matched to the chosen mood; keep counters open at miniature print size.",
-    "motifRule": "Original angular geometric marks along top and bottom with small edge medallions; not a transcription of a fictional writing system.",
-    "imagegenPrompt": "Create original miniature printable background art with a arcane, ancient, ceremonial mood. Original angular geometric marks along top and bottom with small edge medallions; not a transcription of a fictional writing system. Use the palette #9B8EB6, #D7BA7D, #B4A78C, #56465E over #211C25. Keep a calm central-right field for a name and a clean, deliberate composition. Flat artwork only; no lettering, hardware, holes, dimensions, existing characters, logos or copied artwork.",
-    "mood": "arcane, ancient, ceremonial",
+    "typography": "Atelier Pinsel",
+    "motifRule": "Small repeating triangular paper folds along opposite edges.",
+    "imagegenPrompt": "Small repeating triangular paper folds along opposite edges. Quiet center for lettering. Secular art without text.",
+    "mood": "Papierfalten",
     "tags": [
-      "runes",
-      "original symbols",
-      "arcane",
-      "fantasy"
+      "paper",
+      "fold",
+      "grafik"
     ]
   },
   {

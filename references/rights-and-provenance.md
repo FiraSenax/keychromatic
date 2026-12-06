@@ -2,7 +2,7 @@
 
 ## Package scope
 
-The `LICENSE` file applies the MIT License to KeyChromatic Studio's original code, documentation, 50 style recipes and independently written schematic production masks. The compatible technical package/skill name remains `yubikey-5c-nfc-designer`. The procedural style library contains original SVG constructions. No vendor photos, logos, font binaries, copied artwork, game sprites, model weights or private job examples are bundled.
+The `LICENSE` file applies the MIT License to KeyChromatic Studio's original code, documentation, 50 classic recipes, 28 silhouette designs, the custom brush alphabet and independently written schematic production masks. The compatible technical package/skill name remains `yubikey-5c-nfc-designer`. The procedural style library contains original SVG constructions. No vendor photos, logos, font binaries, copied artwork, game sprites, model weights or private job examples are bundled.
 
 `assets/designer-icon.svg` is an original geometric interface symbol authored for this project and covered by the same license. If the hosting platform also materializes its own reserved `assets/icon.svg`, omit that host-managed copy from a public source release and point interface metadata to `assets/designer-icon.svg`; do not infer a third-party icon license from this project’s MIT License.
 
@@ -35,11 +35,15 @@ Load fonts from the user's or runtime's installation; do not copy font files int
 
 Use neutral names such as Mira, Jonas, Luca or Robin for source examples. Keep real job names, input lists, rendered labels and their manifests outside the reusable package. Do not turn normal name entry into a rights questionnaire.
 
+## Included illustrations
+
+The 44 plates in `assets/plates` were generated with the built-in image tool for this collection. [The inventory](../assets/illustrations.json) records each art brief, the composition guidance and SHA-256 digests of the source and published JPEG. The catalog uses smaller thumbnails. The panel mask and all lettering are applied later. No personalized sample is shipped. The project offers its rights in this collection under MIT to the extent applicable. Generation does not establish exclusive rights.
+
 ## Supplied and generated artwork
 
 For ordinary original patterns and names, proceed with the design. When a user supplies a logo or image, preserve its origin and keep the input in the private job folder. Ask a concise provenance or redistribution question only when the intended use makes it necessary, especially before embedding that asset into a public reusable package. Do not reproduce an exact supplied logo by approximate image generation.
 
-For generated illustrations, request original content without copied brand marks, recognizable characters or named-artist imitation. Use the user's local ComfyUI backend for this project's AI workflow, with no owner-funded hosted image service. Treat the result as job artwork, not as an automatically MIT-licensed contribution. Its use depends on the installed checkpoint's terms, applicable generation-tool terms and input rights. Local execution does not change those rights. Neither an originality prompt nor this package's license certifies every generated result or promises exclusive rights in it.
+For generated illustrations, request original content without copied brand marks, recognizable characters or named-artist imitation. Use the image tool in the active chat, or the local bridge when requested. Treat the result as job artwork, not as an automatically MIT-licensed contribution. Its use depends on the installed checkpoint's terms, applicable generation-tool terms and input rights. Local execution does not change those rights. Neither an originality prompt nor this package's license certifies every generated result or promises exclusive rights in it.
 
 Keep a short private provenance note when it is useful: procedural style ID or supplied/generated source, relevant source reference, the chosen font, and any known conditions for redistribution. The renderer's manifest already records the exact name, geometry hash, font identity and artwork-input filename; it does not perform a rights audit. Do not place that job metadata in the skill's source tree.
 

@@ -33,12 +33,12 @@ function renderExtraStyle(id,c){
    circle(14,1.2,.25,p[3]);circle(23.4,2,.22,p[3]);circle(21.3,15.8,.22,p[3]);break;
   }
   case 'gothic-night':{
-   for(const [x,flip] of [[.5,1],[31.5,-1]]){
-    add(`<g transform="translate(${x} 0) scale(${flip} 1)"><path d="M0 17V4Q0 1 3-.8Q6 1 6 4V17 M1.2 17V4Q1.2 2.3 3 .6Q4.8 2.3 4.8 4V17" fill="none" stroke="${p[0]}" stroke-width=".22"/><circle cx="3" cy="4" r="1.2" fill="none" stroke="${p[0]}" stroke-width=".17"/><path d="M1.8 4H4.2 M3 2.8V5.2 M3 5.2V17" stroke="${p[0]}" stroke-width=".15"/></g>`);
+   for (const [x,y,a] of [[0,0,0],[32,17,180]]) {
+    let silk='M0 0L9 2 M0 0L6 4 M0 0L2 6';
+    for(let i=1;i<=4;i++)silk+=' M'+2.25*i+' '+.5*i+' Q'+1.5*i+' '+.42*i+' '+1.5*i+' '+i+' Q'+.64*i+' '+.8*i+' '+.5*i+' '+1.5*i;
+    add('<path d="'+silk+'" transform="translate('+x+' '+y+') rotate('+a+')" stroke="'+p[0]+'" fill="none" stroke-width=".15"/>');
    }
-   circle(25.5,1.3,1.6,p[1]);
-   path('M8 17Q11 12 15 16T25 15 M12 14.5L11.5 12.4 M17 16.4L18.6 14 M21 16L22 17.5',p[2],.26);
-   for(const [x,y]of[[9,1.3],[15,1],[21,1.4]])star(x,y,.35,p[0]);break;
+   circle(27.4,1.6,1.28,p[1]);break;
   }
   case 'heavy-metal':{
    const chrome=gradient('chrome',[p[0],p[3],p[0],p[2]],{x1:0,y1:0,x2:0,y2:17});
@@ -153,14 +153,10 @@ function renderExtraStyle(id,c){
    path('M1 1L5 4 M3.1 .7L7.1 3.7 M28 13.4L31 16.4',p[3],.35);break;
   }
   case 'ancient-runes':{
-   // These abstract angular marks are drawn here, not taken from a fictional script.
-   const marks=['M-.5-.8L.5 0-.5.8V-.8','M0-.9V.9 M-.5-.4L0-.8.5-.4 M0 0L.5.4','M-.5-.8V.8L.5 0-.5-.8 M-.5 0H.5','M-.5-.8L.5.8 M.5-.8L-.5.8 M0-.8V.8'];
    for(let i=0;i<12;i++){
-    const x=1.2+i*2.65;
-    add(`<path d="${marks[i%4]}" transform="translate(${n(x)} 1.5)" fill="none" stroke="${p[i%3]}" stroke-width=".17" stroke-linecap="round"/><path d="${marks[(i+2)%4]}" transform="translate(${n(x)} 15.5) rotate(180)" fill="none" stroke="${p[(i+1)%3]}" stroke-width=".17" stroke-linecap="round"/>`);
-   }
-   path('M0 3.2H32 M0 13.8H32',p[0],.1,'opacity=".5"');
-   for(const[x,y]of[[1,8.5],[31,8.5]]){circle(x,y,2,'none',`stroke="${p[1]}" stroke-width=".2"`);path(`M${x} ${y-1.5}L${x+1} ${y} ${x} ${y+1.5} ${x-1} ${y}Z`,p[1],.15);}break;
+    const x=i*2.85;
+    add('<path d="M'+x+' 0l1.8 1.5 -1.6 1.7Z M'+x+' 17l-1.8 -1.5 1.6 -1.7Z" fill="'+p[i%3]+'"/>');
+   }break;
   }
   case 'celestial-quest':{
    const gold=gradient('gold',[p[2],p[0],p[2]],{x1:0,y1:0,x2:32,y2:0});

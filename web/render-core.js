@@ -1,10 +1,11 @@
+import { brushOutline, alphaBounds, brushSupports } from './brush.js';
 // Original browser renderer. The same masked pixels drive preview and export.
 // SVG downloads intentionally embed those pixels; CLI exports provide vectors.
 import { withPngDpi, makeZip, safeFilename, dataUrlBytes, bytesBase64 } from './export-utils.js';
 
 export const PHYSICAL = Object.freeze({ widthMm: 32, heightMm: 17, radiusMm: 1, widthPx: 1512, heightPx: 803, dpi: 1200 });
 const MAX_IMAGE_CHARS = 28_000_000;
-const FONT_FAMILIES = new Set(['sans-serif', 'serif', 'monospace', 'cursive']);
+const FONT_FAMILIES = new Set(['brush','sans-serif', 'serif', 'monospace', 'cursive']);
 const xml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[character]));
 const plainObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
   && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
@@ -70,7 +71,14 @@ export function normalizeConfig(input = {}) {
       dither: choice(laser.dither, 'threshold', ['threshold', 'floyd-steinberg'], 'Rasterung') },
   };
   if (typeof config.styleId !== 'string' || !/^[a-z0-9-]{1,80}$/u.test(config.styleId)) throw new Error('Ungültiger Designstil.');
-  expandLabels(config);
+  const labels=expandLabels(config);
+  config.lettering=null;
+  if(input.lettering!=null){
+    const item=input.lettering;
+    if(!plainObject(item)||labels.length!==1||!item.text||item.text!==labels[0].displayText)throw new Error('Der Schriftzug braucht eine einzige, exakt passende Beschriftung.');
+    if(typeof item.dataUrl!=='string'||item.dataUrl.length>4_100_000||!/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/u.test(item.dataUrl))throw new Error('Der Schriftzug muss ein transparentes PNG bis 3 MB sein.');
+    config.lettering={text:item.text,dataUrl:item.dataUrl};
+  }
   return config;
 }
 
@@ -133,9 +141,15 @@ export async function loadAssets() {
     const catalog = Array.isArray(catalogFile) ? catalogFile : catalogFile.styles;
     if (!Array.isArray(catalog) || !catalog.length || new Set(catalog.map(style => style.id)).size !== catalog.length) throw new Error('Ungültiger Designkatalog.');
     for (const style of catalog) {
+      if(style.plate){
+        if(typeof style.plate!=='string'||!/^[a-z][a-z0-9-]{0,40}$/.test(style.plate))throw new Error('Ungültige Illustration.');
+        for(const data of [style.thumbnail, ...(embedded || style.plateData !== undefined ? [style.plateData] : [])]){
+          if(typeof data!=='string'||data.length>2_000_000||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(data))throw new Error('Ungültiges Katalogbild.');
+        }
+      }
       if (typeof style.body !== 'string' || typeof style.defs !== 'string'
-        || /<(?:script|foreignObject|iframe|image)\b|\bon\w+\s*=|(?:href|src)\s*=/iu.test(style.defs + style.body)
-        || /url\(\s*[^#]/iu.test(style.defs + style.body)) throw new Error('Der Katalog enthält eine nicht erlaubte externe Grafik.');
+        || /<(?:script|foreignObject|iframe|image)\b|\bon\w+\s*=|(?:href|src)\s*=/iu.test(style.defs + style.body + (style.laserBody||''))
+        || /url\(\s*[^#]/iu.test(style.defs + style.body + (style.laserBody||''))) throw new Error('Der Katalog enthält eine nicht erlaubte externe Grafik.');
     }
     return { catalog, geometry };
   })().catch(error => { assetsPromise = undefined; throw error; });
@@ -254,47 +268,95 @@ function finishMask(target, mask) {
   return target;
 }
 
-function drawName(context, text, config, color, mono = false) {
-  if (!text) return { textHeightMm: null, textBoundsMm: null };
-  context.save(); context.font = `700 10px ${config.fontFamily}`;
-  const metrics = context.measureText(text);
+// Lettering PNGs supply alpha only. Their interior is repainted with the
+// selected ink and the same trimmed silhouette is used for varnish.
+async function customOutline(lettering) {
+  if(!lettering) return null;
+  const image=await imageFromUrl(lettering.dataUrl);
+  const width=image.naturalWidth, height=image.naturalHeight;
+  if (width*height>6_000_000)throw new Error('Der Schriftzug darf höchstens 6 Megapixel haben.');
+  const layer=document.createElement('canvas');layer.width=width;layer.height=height;
+  const ctx=layer.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
+  const pixels=ctx.getImageData(0,0,width,height);
+  const rect=alphaBounds(pixels.data,width,height);
+  for(let i=3;i<pixels.data.length;i+=4)pixels.data[i]=pixels.data[i]>=128?255:0;
+  layer.width=rect.width;layer.height=rect.height;
+  ctx.putImageData(pixels,-rect.left,-rect.top);
+  return {width:layer.width,height:layer.height,alpha:layer};
+}
+export async function checkLettering(dataUrl) {
+  const value=normalizeConfig({name:'A',lettering:{text:'A',dataUrl}});
+  await customOutline(value.lettering);
+}
+function drawName(context, text, config, color, mono = false, outline=null) {
+  if (!text) return { textHeightMm: null, textBoundsMm: null, textSource:'empty' };
+  const fallback=config.fontFamily==='brush' && !outline;
+  context.save(); context.font='700 10px '+(fallback?'sans-serif':config.fontFamily);
+  const metrics=context.measureText(text);
   const ascent = metrics.actualBoundingBoxAscent || 7.5, descent = metrics.actualBoundingBoxDescent || 0;
   const left = metrics.actualBoundingBoxLeft || 0, right = metrics.actualBoundingBoxRight || metrics.width;
-  const inkWidth = left + right, inkHeight = ascent + descent;
+  const inkWidth = outline?.width ?? left+right, inkHeight = outline?.height ?? ascent+descent;
   const zone = profileFor(config).textZone;
   const maxWidth = config.side === 'back' ? 22 : zone.maxWidth;
   const maxHeight = config.side === 'back' ? 6.2 : zone.maxHeight;
   const scale = Math.min(maxWidth / inkWidth, maxHeight / inkHeight), width = inkWidth * scale, height = inkHeight * scale;
-  if (!Number.isFinite(scale) || height < 1.15) { context.restore(); throw new Error(`„${text}“ wird kleiner als 1,15 mm. Bitte Beschriftung kürzen oder eine schmalere Schrift wählen.`); }
+  if (!Number.isFinite(scale) || height < 1.15) { context.restore(); throw new Error('„'+text+'“ wird kleiner als 1,15 mm. Bitte Beschriftung kürzen oder eine schmalere Schrift wählen.'); }
   if (config.side === 'front') { context.translate(zone.centerX, 8.5); context.rotate(-Math.PI / 2); }
   else context.translate(19.75, 8.5);
-  context.scale(scale, scale); context.textAlign = 'left'; context.textBaseline = 'alphabetic';
-  const x = (left - right) / 2, y = (ascent - descent) / 2;
-  context.lineJoin = 'round'; context.lineWidth = 0.13 / scale;
-  if (!mono) { context.strokeStyle = '#120d23'; context.strokeText(text, x, y); }
-  context.fillStyle = mono ? '#ffffff' : color; context.fillText(text, x, y); context.restore();
-  return { textHeightMm: height, textBoundsMm: config.side === 'back'
+  context.scale(scale, scale);
+  context.fillStyle=mono?'#ffffff':color;
+  if (outline) {
+    context.translate(-inkWidth/2,-inkHeight/2);
+    if(outline.alpha){
+      const ctx=outline.alpha.getContext('2d');
+      ctx.globalCompositeOperation='source-in';ctx.fillStyle=context.fillStyle;ctx.fillRect(0,0,inkWidth,inkHeight);
+      context.drawImage(outline.alpha,0,0);
+    }else context.fill(new Path2D(outline.path));
+  }else {
+    context.textAlign = 'left'; context.textBaseline = 'alphabetic';
+    const x = (left - right) / 2, y = (ascent - descent) / 2;
+    context.lineJoin = 'round'; context.lineWidth = 0.13 / scale;
+    if (!mono && config.mode !== 'laser') { context.strokeStyle = '#120d23'; context.strokeText(text, x, y); }
+    context.fillText(text, x, y);
+  }
+  context.restore();
+  return { fallback, textSource:outline?.alpha?'single-label-alpha':outline?'original-brush':fallback?'fallback-sans-serif':'browser-system-font',
+    textHeightMm: height, textBoundsMm: config.side === 'back'
     ? { x: 19.75 - width / 2, y: 8.5 - height / 2, width, height }
     : { x: zone.centerX - height / 2, y: 8.5 - width / 2, width: height, height: width } };
 }
-
 async function renderLayers(config, label, style) {
   if (document.fonts?.ready) await document.fonts.ready;
   const color = canvas(), context = mmContext(color), mask = coverageMask(config);
-  if (config.artDataUrl) {
+  const native=config.mode==='laser' && style.laserBody && !config.artDataUrl;
+  if (style.plate && !config.artDataUrl) {
+    const image=await imageFromUrl(style.plateData||new URL('../assets/plates/'+style.plate+'.jpg',import.meta.url).href);
+    context.drawImage(image,0,0,32,17);
+  } else if (config.artDataUrl) {
     const image = await imageFromUrl(config.artDataUrl);
     if (!image.naturalWidth || image.naturalWidth * image.naturalHeight > 40_000_000) throw new Error('Das Bild ist leer oder größer als 40 Megapixel.');
-    context.fillStyle = '#151020'; context.fillRect(0, 0, 32, 17);
+    context.fillStyle = config.mode==='laser' && style.ink ? '#ffffff' : '#151020'; context.fillRect(0, 0, 32, 17);
     const scale = Math.max(32 / image.naturalWidth, 17 / image.naturalHeight) * config.artFit.zoom;
     const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
     const x = (32 - width) / 2 + config.artFit.offsetX * (width - 32) / 2;
     const y = (17 - height) / 2 + config.artFit.offsetY * (height - 17) / 2;
     context.drawImage(image, x, y, width, height);
   } else {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1512" height="803" viewBox="0 0 32 17"><defs>${style.defs}</defs>${style.body}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1512" height="803" viewBox="0 0 32 17"><defs>${style.defs}</defs>${native?style.laserBody:style.body}</svg>`;
     context.drawImage(await svgImage(svg), 0, 0, 32, 17);
   }
-  const textInfo = drawName(context, label.displayText, config, config.textColor || style.textColor || '#ffffff');
+  const outline=await customOutline(config.lettering) || (config.fontFamily==='brush'?brushOutline(label.displayText):null);
+  // Native engraving plates always place dark lettering on a clear ground.
+  let ink=native?'#000000':config.textColor || style.textColor || '#ffffff';
+  if(config.mode==='laser' && config.artDataUrl && style.ink){
+    const front=config.side==='front', cx=front?profileFor(config).textZone.centerX:19.75;
+    const region=context.getImageData(Math.floor((cx-(front ? .6 : 8))*color.width/32),Math.floor((front?3:7)*color.height/17),
+      Math.floor((front?1.2:16)*color.width/32),Math.floor((front?11:3)*color.height/17)).data;
+    let total=0,n=0;
+    for(let i=0;i<region.length;i+=52){total+=.2126*region[i]+.7152*region[i+1]+.0722*region[i+2];n++;}
+    ink=total/n>=config.laser.threshold?'#000000':'#ffffff';
+  }
+  const textInfo=drawName(context,label.displayText,config,ink,false,outline);
   finishMask(color, mask);
   const layers = { color };
   if (config.mode === 'laser') {
@@ -309,7 +371,7 @@ async function renderLayers(config, label, style) {
     if (config.layers.varnish === 'full') layers.varnish = white;
   }
   if (config.layers.varnish === 'name') {
-    const varnish = canvas(); drawName(mmContext(varnish), label.displayText, config, '#ffffff', true); finishMask(varnish, mask); layers.varnish = varnish;
+    const varnish = canvas(); drawName(mmContext(varnish), label.displayText, config, '#ffffff', true, outline); finishMask(varnish, mask); layers.varnish = varnish;
   }
   return { layers, mask, ...textInfo };
 }
@@ -321,6 +383,7 @@ async function prepared(input) {
   const config = normalizeConfig(input), { catalog, geometry } = await loadAssets();
   const style = catalog.find(item => item.id === config.styleId);
   if (!style) throw new Error('Der ausgewählte Designstil ist nicht im Katalog.');
+  if(config.mode==='laser' && style.ink && !config.artDataUrl)config.laser={invert:config.laser.invert,dither:'threshold',threshold:128};
   return { config, style, geometry, labels: expandLabels(config), ...fitStatus(config) };
 }
 
@@ -328,11 +391,17 @@ export async function renderPreview(input) {
   const preparedJob = await prepared(input), { config, style, labels } = preparedJob;
   const rendered = await renderLayers(config, labels[0], style), layer = config.mode === 'laser' ? 'laser' : 'color';
   const dataUrl = rendered.layers[layer].toDataURL('image/png');
+  // A separate placement proof makes the empty ring and sensor visible on
+  // screen. The production raster above retains solid white for these areas.
+  const placementUrl=config.mode==='laser'?finishMask(rendered.layers[layer],rendered.mask).toDataURL('image/png'):dataUrl;
+  const warnings=[];
+  if(config.fontFamily==='brush' && !config.lettering && labels.some(l=>l.displayText && !brushSupports(l.displayText)))warnings.push('Atelier Pinsel deckt einzelne Zeichen dieser Serie nicht ab. Die betreffenden Namen erscheinen vollständig in der lokalen Standardschrift.');
+  if(config.mode==='laser'&&!style.ink&&!config.artDataUrl)warnings.push('Übernommenes Motiv aus einem älteren Projekt. Wähle im Archiv eine Zeichnung für die Gravur.');
   return {
-    dataUrl, svg: svgFromPng(dataUrl, labels[0].displayText, config.mode, layer), label: labels[0].displayText,
+    placementUrl,dataUrl, svg: svgFromPng(dataUrl, labels[0].displayText, config.mode, layer), label: labels[0].displayText,
     labels, productionAllowed: preparedJob.productionAllowed, requirements: preparedJob.requirements,
     physical: { widthMm: 32, heightMm: 17 }, textHeightMm: rendered.textHeightMm, textBoundsMm: rendered.textBoundsMm,
-    warnings: [],
+    warnings,
   };
 }
 
@@ -361,7 +430,7 @@ export async function exportJob(input, format = 'zip', selectedLayer = null) {
       outputLayers.push({ layer, png: pngName, svg: svgName });
       if (format !== 'zip') single = { blob: new Blob([format === 'png' ? png : svg], { type: format === 'png' ? 'image/png' : 'image/svg+xml' }), filename: format === 'png' ? pngName : svgName };
     }
-    entries.push({ ...label, textHeightMm: rendered.textHeightMm, textBoundsMm: rendered.textBoundsMm, files: outputLayers });
+    entries.push({ ...label, textSource:rendered.textSource, textHeightMm: rendered.textHeightMm, textBoundsMm: rendered.textBoundsMm, files: outputLayers });
   }
   const manifest = {
     schemaVersion: 1, generator: 'yubikey-designer-browser', mode: config.mode,
@@ -369,11 +438,11 @@ export async function exportJob(input, format = 'zip', selectedLayer = null) {
     dimensionsMm: [32, 17], dimensionsPx: [1512, 803], densityDpi: 1200,
     geometry: profileFor(config), confirmation: { front: config.side === 'front' && config.frontConfirmed,
       body: config.side === 'back' ? (config.geometryProfile === 'original-v1' ? 'legacy-layout' : config.geometryConfirmed) : config.frontConfirmed },
-    svgType: 'raster-backed', text: { source: 'browser-canvas-local-font', fontFamily: config.fontFamily },
+    svgType: 'raster-backed', text: { source: config.lettering?'single-label-alpha':config.fontFamily==='brush'?'original-brush-with-system-fallback':'browser-canvas-local-font', fontFamily: config.fontFamily },
     layers: config.mode === 'laser' ? { laser: 'Black engraves; white does not engrave. All protected regions are white, including when inverted.' }
       : { color: 'Visible UV artwork with transparent exclusions.', white: 'Optional white-underbase coverage mask.', varnish: 'Optional name/full varnish coverage mask.' },
     laser: config.mode === 'laser' ? config.laser : null, numbering: config.numbering,
-    artSource: config.artDataUrl ? 'user-provided-raster' : 'original-procedural-style',
+    artSource: config.artDataUrl ? 'user-provided-raster' : style.plate?'generated-illustration':style.ink?'hand-drawn-silhouette':'original-procedural-style',
     notes: ['Print/import at 32 x 17 mm; do not resize to the complete key dimensions.', 'Profiles are project clearances, not manufacturer-certified dielines.',
       'Confirm actual fit and align each placed key. Browser exports use the locally rendered font visible in the preview.',
       'SVG contains the same raster image as PNG. Use the CLI for vector outlined lettering.'], entries,
@@ -404,7 +473,7 @@ export function serializeProject(input) {
   return JSON.stringify({ projectType: 'yubikey-designer', schemaVersion: 1, config }, null, 2) + '\n';
 }
 export function parseProject(text) {
-  if (typeof text !== 'string' || text.length > MAX_IMAGE_CHARS + 100_000) throw new Error('Die Projektdatei ist zu groß.');
+  if (typeof text !== 'string' || text.length > MAX_IMAGE_CHARS + 4_200_000) throw new Error('Die Projektdatei ist zu groß.');
   let project;
   try { project = JSON.parse(text); } catch { throw new Error('Die Datei enthält kein gültiges JSON-Projekt.'); }
   if (!plainObject(project) || project.projectType !== 'yubikey-designer' || project.schemaVersion !== 1 || !plainObject(project.config)) throw new Error('Unbekanntes Projektformat.');

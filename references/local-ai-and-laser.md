@@ -11,7 +11,7 @@
 
 ## Local execution boundary
 
-KeyChromatic Studio uses the **user's own local ComfyUI installation** for optional AI backgrounds. The included bridge and client do not call a hosted image API, contain an owner API key, bundle model weights or provision a paid backend. The 50 procedural styles and supplied-image workflow remain available without ComfyUI.
+The primary skill uses the active chat’s image tool for new images when available. This optional bridge uses a local ComfyUI installation for explicitly local generation. The included bridge and client do not call a hosted image API, contain an owner API key, bundle model weights or provision a paid backend. The 122 catalog styles and supplied-image workflow remain available without ComfyUI.
 
 The agent running `scripts/local_ai.cjs` must execute on the computer running the local bridge. This works from a local Codex desktop/CLI execution environment with access to that host's loopback interface. A hosted chat or remote workspace has a different `127.0.0.1`; do not claim it can reach the user's desktop or try to turn the service into a public tunnel. If the current execution environment is remote, prepare the local command or use an uploaded background/procedural style as appropriate. Do not silently substitute hosted AI.
 

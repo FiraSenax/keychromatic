@@ -26,11 +26,13 @@ function bundleModule(relative, name, dependencies = {}) {
 }
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'web/catalog.json')));
 const geometry = JSON.parse(fs.readFileSync(path.join(root, 'web/geometry.json')));
+for(const style of catalog.styles)if(style.plate)style.plateData=require('./atelier.cjs').plateData(style.plate);
 const embedded = JSON.stringify({ catalog, geometry }).replace(/</g, '\\u003c');
 const css = fs.readFileSync(path.join(root, 'web/styles.css'), 'utf8');
 const icon = fs.readFileSync(path.join(root, 'assets/designer-icon.svg')).toString('base64');
 let code = bundleModule('web/export-utils.js', '__binary')
-  + bundleModule('web/render-core.js', '__core', { './export-utils.js': '__binary' })
+  + bundleModule('web/brush.js', '__brush')
+  + bundleModule('web/render-core.js', '__core', { './export-utils.js': '__binary', './brush.js':'__brush' })
   + bundleModule('web/app.js', '__app', { './render-core.js': '__core' });
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
   .replace('<link rel="stylesheet" href="web/styles.css">', () => `<style>${css}</style>`)

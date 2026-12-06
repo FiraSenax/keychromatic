@@ -1,9 +1,10 @@
-/* Original procedural artwork and catalog. MIT; no external image/font assets. */
+/* KeyChromatic vector recipes and illustration catalog. */
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
 const {renderExtraStyle}=require('./style_recipes.cjs');
-const CATALOG=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/styles.json'),'utf8'));
+const {editions,artwork}=require('./atelier.cjs');
+const CATALOG=[...editions,...require('../assets/styles.json')];
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const n=value=>Number(value.toFixed(4)).toString();
 function listStyles(){return JSON.parse(JSON.stringify(CATALOG));}
@@ -14,6 +15,8 @@ function renderStyle(id,options={}){
  if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0||width>1000||height>1000)throw new Error('Artwork width/height must be finite positive numbers up to 1000.');
  const seed=options.seed===undefined?1:Number(options.seed);
  if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Artwork seed must be an integer from 0 to 4294967295.');
+ if(style.edition)return artwork(style,width,height,options);
+ if(options.ink)throw Error("Choose a druck-* silhouette for --ink.");
  let state=seed>>>0;
  for(const ch of id)state=(Math.imul(state,33)+ch.charCodeAt(0))>>>0;
  const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
@@ -128,11 +131,11 @@ function gallerySvg(seed=1){
  const height=145+Math.ceil(CATALOG.length/4)*rowH+45;
  const defs=[],cards=[],examples=['Mira','Jonas','Luca','Robin'];
  CATALOG.forEach((style,index)=>{
-  const art=renderStyle(style.id,{seed}),x=margin+(index%4)*(cardW+gap),y=145+Math.floor(index/4)*rowH;
-  defs.push(art.defs);const clip=`gallery-card-${index}`;defs.push(`<clipPath id="${clip}"><rect width="32" height="17"/></clipPath>`);
+  const art=renderStyle(style.id,{seed,thumbnail:true}),x=margin+(index%4)*(cardW+gap),y=145+Math.floor(index/4)*rowH;
+  defs.push(art.defs);const clip=`gallery-card-${index}`;defs.push(`<clipPath id="${clip}"><path clip-rule="evenodd" d="M1 0H31Q32 0 32 1V16Q32 17 31 17H1Q0 17 0 16V1Q0 0 1 0Z M1 8.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"/></clipPath>`);
   cards.push(`<g transform="translate(${x} ${y})"><g transform="scale(${n(cardW/32)})" clip-path="url(#${clip})">${art.body}<text x="19.4" y="9.8" text-anchor="middle" font-family="sans-serif" font-size="3.3" font-weight="700" fill="${art.textColor}">${examples[index%examples.length]}</text></g><text x="0" y="${n(artH+27)}" font-family="sans-serif" font-size="17" font-weight="700" fill="#18222E">${String(index+1).padStart(2,'0')} · ${esc(style.label)}</text><text x="0" y="${n(artH+48)}" font-family="sans-serif" font-size="12" fill="#65717E">${esc(style.id)}</text></g>`);
  });
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><title>Original YubiKey design style studies</title><desc>${CATALOG.length} original procedural style studies. Not print templates. No holes or hardware geometry are shown.</desc><defs>${defs.join('')}</defs><rect width="${width}" height="${height}" fill="#F3F4F6"/><text x="48" y="55" font-family="sans-serif" font-size="32" font-weight="700" fill="#18222E">${CATALOG.length} Original Design Styles</text><text x="48" y="91" font-family="sans-serif" font-size="17" font-weight="700" fill="#8A4054">STYLE STUDIES, NOT PRINT TEMPLATES</text><text x="48" y="117" font-family="sans-serif" font-size="14" fill="#65717E">Artwork only · fixed hardware masks are applied separately · example names use a generic local font</text>${cards.join('')}<text x="48" y="${height-20}" font-family="sans-serif" font-size="13" fill="#65717E">Original procedural shapes; no bundled images, logos or font files. Displayed color effects are printed illustrations.</text></svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><title>Original YubiKey design style studies</title><desc>${CATALOG.length} studies showing the rear scan-v2 ring exclusion.</desc><defs>${defs.join('')}</defs><rect width="${width}" height="${height}" fill="#F3F4F6"/><text x="48" y="55" font-family="sans-serif" font-size="32" font-weight="700" fill="#18222E">${CATALOG.length} Original Design Styles</text><text x="48" y="91" font-family="sans-serif" font-size="17" font-weight="700" fill="#8A4054">SCAN-V2 · REAR STUDIES</text><text x="48" y="117" font-family="sans-serif" font-size="14" fill="#65717E">Select the model, side and lettering in the studio. Verify the profile against your key before production.</text>${cards.join('')}<text x="48" y="${height-20}" font-family="sans-serif" font-size="13" fill="#65717E">Generated paintings and original vector art. Color effects are printed illustrations.</text></svg>`;
 }
 module.exports={renderStyle,listStyles,gallerySvg};
 if(require.main===module){
