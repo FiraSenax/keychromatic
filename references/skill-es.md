@@ -29,3 +29,15 @@ node scripts/studio-project.mjs --lang es --config "$JOB/settings.json" --out "$
 Añade `--art "$JOB/imagen.png"` para un motivo propio y `--lettering "$JOB/nombre.png" --lettering-text "Íñigo"` para un rótulo. Carga el JSON con **Abrir**. Comprueba la vista previa con los recortes y entrégala junto con el proyecto. Si no puedes ejecutar archivos, entrega las imágenes disponibles como borradores sin verificar para **Tu imagen** e **Importar rótulo**.
 
 Utiliza **Plantilla** a tamaño real (32 × 17 mm). Comprueba el contorno y el orificio de la anilla en la llave física, así como todas las zonas funcionales del anverso. Hasta entonces el diseño sigue siendo un borrador. Consulta las [herramientas](skill-tools.md) para los comandos, las capas y la comprobación del ajuste. Omite los parámetros de máquina.
+
+## Capas y pegatinas
+
+Elige **Colocar** para mover el diseño, el texto y el símbolo por separado. Arrastra una capa o usa el tirador de la esquina para girarla y cambiar su tamaño. Introduce valores en mm, porcentajes y grados. La **Galería de símbolos** contiene 43 dibujos. Al cambiar de método, un grabado sin editar sigue al diseño UV. El estudio conserva las selecciones manuales de cada método durante la sesión.
+
+En modo UV, **Pegatina** ofrece imágenes y trazados de corte del perfil seleccionado. El SVG incluye las capas Print y Cut. Oculta Cut al imprimir. Del ZIP, usa el PNG para imprimir y cut.svg para cortar. El formato es de 32 × 17 mm sin sangrado. Prueba primero con una muestra. **Comparar foto** muestra tu foto junto al boceto y la elimina al cerrar. Una foto no confirma el ajuste.
+
+Conserva `placement` y `mark` del encargo. Usa `--mark` para importar un símbolo propio. Con Chrome o Playwright Chromium y playwright-core, el siguiente comando genera una vista previa del primer nombre del proyecto JSON. Sin navegador, abre el JSON en el estudio o entrega el proyecto para su revisión visual.
+
+```sh
+node scripts/studio-preview.mjs --lang es --project "$JOB/Borrador.json" --out "$JOB/preview.png"
+```

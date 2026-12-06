@@ -1,3 +1,4 @@
+import { freshPlacement, changed, frame, bounds, touchesMask, stickerSvg } from './composition.js';
 import { t } from './i18n.js';
 import { brushOutline, alphaBounds, brushSupports } from './brush.js';
 // Original browser renderer. The same masked pixels drive preview and export.
@@ -72,6 +73,32 @@ export function normalizeConfig(input = {}) {
       dither: choice(laser.dither, 'threshold', ['threshold', 'floyd-steinberg'], t('Rasterung')) },
   };
   if (typeof config.styleId !== 'string' || !/^[a-z0-9-]{1,80}$/u.test(config.styleId)) throw new Error(t('Ungültiger Designstil.'));
+  config.placement=freshPlacement();
+  const invalid=()=>new Error(t('Ungültige Ebenen- oder Bildangaben.'));
+  if(input.placement!==undefined){
+    if(!plainObject(input.placement))throw invalid();
+    for(const key of Object.keys(config.placement)){
+      if(!Object.hasOwn(input.placement,key))continue;
+      const pos=input.placement[key];if(!plainObject(pos))throw invalid();
+      for(const [k,lo,hi] of [['x',-32,32],['y',-17,17],['scale',.25,3],['rotation',-180,180]]){
+        if(!Object.hasOwn(pos,k))continue;
+        const n=pos[k];if(!Number.isFinite(n)||n<lo||n>hi)throw invalid();
+        config.placement[key][k]=n;
+      }
+    }
+  }
+  config.mark=null;
+  if(input.mark!=null){
+    const m=input.mark;
+    if(!plainObject(m))throw invalid();
+    if(typeof m.styleId==='string' && /^druck-[a-z0-9-]{1,40}$/.test(m.styleId) && !('dataUrl' in m))config.mark={styleId:m.styleId};
+    else if(!('styleId' in m)&&typeof m.dataUrl==='string'&&m.dataUrl.length<=4_200_000&&/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/.test(m.dataUrl))config.mark={dataUrl:m.dataUrl};
+    else throw invalid();
+    if(m.color!==undefined){
+      if(!m.styleId||typeof m.color!=='string'||!/^#[0-9a-f]{6}$/i.test(m.color))throw invalid();
+      config.mark.color=m.color;
+    }
+  }
   const labels=expandLabels(config);
   config.lettering=null;
   if(input.lettering!=null){
@@ -149,8 +176,8 @@ export async function loadAssets() {
         }
       }
       if (typeof style.body !== 'string' || typeof style.defs !== 'string'
-        || /<(?:script|foreignObject|iframe|image)\b|\bon\w+\s*=|(?:href|src)\s*=/iu.test(style.defs + style.body + (style.laserBody||''))
-        || /url\(\s*[^#]/iu.test(style.defs + style.body + (style.laserBody||''))) throw new Error(t('Der Katalog enthält eine nicht erlaubte externe Grafik.'));
+        || /<(?:script|foreignObject|iframe|image)\b|\bon\w+\s*=|(?:href|src)\s*=/iu.test(style.defs + style.body + (style.laserBody||'') + (style.emblem||''))
+        || /url\(\s*[^#]/iu.test(style.defs + style.body + (style.laserBody||'') + (style.emblem||''))) throw new Error(t('Der Katalog enthält eine nicht erlaubte externe Grafik.'));
     }
     return { catalog, geometry };
   })().catch(error => { assetsPromise = undefined; throw error; });
@@ -240,9 +267,9 @@ export function convertLaserPixels(pixels, mask, width, height, settings = {}) {
   return result;
 }
 
-function canvas() {
+function canvas(draft=false) {
   if (typeof document === 'undefined') throw new Error(t('Die Vorschau benötigt einen Browser.'));
-  const result = document.createElement('canvas'); result.width = PHYSICAL.widthPx; result.height = PHYSICAL.heightPx;
+  const result = document.createElement('canvas'); result.width = draft?512:PHYSICAL.widthPx; result.height = draft?272:PHYSICAL.heightPx;
   return result;
 }
 function imageFromUrl(url) {
@@ -259,7 +286,7 @@ async function svgImage(svg) {
 }
 function mmContext(target) {
   const context = target.getContext('2d', { willReadFrequently: true });
-  context.setTransform(PHYSICAL.widthPx / 32, 0, 0, PHYSICAL.heightPx / 17, 0, 0);
+  context.setTransform(target.width / 32, 0, 0, target.height / 17, 0, 0);
   return context;
 }
 function finishMask(target, mask) {
@@ -301,9 +328,9 @@ function drawName(context, text, config, color, mono = false, outline=null) {
   const maxWidth = config.side === 'back' ? 22 : zone.maxWidth;
   const maxHeight = config.side === 'back' ? 6.2 : zone.maxHeight;
   const scale = Math.min(maxWidth / inkWidth, maxHeight / inkHeight), width = inkWidth * scale, height = inkHeight * scale;
-  if (!Number.isFinite(scale) || height < 1.15) { context.restore(); throw new Error(t('„{0}“ wird kleiner als 1,15 mm. Bitte Beschriftung kürzen oder eine schmalere Schrift wählen.',text)); }
-  if (config.side === 'front') { context.translate(zone.centerX, 8.5); context.rotate(-Math.PI / 2); }
-  else context.translate(19.75, 8.5);
+  if (!Number.isFinite(scale) || height * config.placement.text.scale < 1.15) { context.restore(); throw new Error(t('„{0}“ wird kleiner als 1,15 mm. Bitte Beschriftung kürzen oder eine schmalere Schrift wählen.',text)); }
+  const front=config.side==='front', textFrame=frame(front?zone.centerX:19.75,8.5,width,height,front?-90:0,config.placement.text);
+  moveContext(context,textFrame,config.placement.text.scale);
   context.scale(scale, scale);
   context.fillStyle=mono?'#ffffff':color;
   if (outline) {
@@ -322,13 +349,46 @@ function drawName(context, text, config, color, mono = false, outline=null) {
   }
   context.restore();
   return { fallback, textSource:outline?.alpha?'single-label-alpha':outline?'original-brush':fallback?'fallback-sans-serif':'browser-system-font',
-    textHeightMm: height, textBoundsMm: config.side === 'back'
-    ? { x: 19.75 - width / 2, y: 8.5 - height / 2, width, height }
-    : { x: zone.centerX - height / 2, y: 8.5 - width / 2, width: height, height: width } };
+    textHeightMm:textFrame.height,textBoundsMm:bounds(textFrame),textFrame };
 }
-async function renderLayers(config, label, style) {
+function moveContext(ctx,box,scale){
+  ctx.translate(box.cx,box.cy);ctx.rotate(box.angle*Math.PI/180);ctx.scale(scale,scale);
+}
+const maskCache=new Map();
+function cachedMask(config,width,height){
+  const key=[config.side,config.geometryProfile,config.model,width,height].join('/');
+  if(!maskCache.has(key))maskCache.set(key,coverageMask(config,width,height));
+  return maskCache.get(key);
+}
+async function drawMark(ctx,config,color){
+  if(!config.mark)return null;
+  const pos=config.placement.mark;
+  let img,w=8,h=4.8;
+  if(config.mark.styleId){
+    const {catalog}=await loadAssets();
+    const symbol=catalog.find(item=>item.id===config.mark.styleId)?.emblem;
+    if(!symbol)throw new Error(t('Der ausgewählte Designstil ist nicht im Katalog.'));
+    img=await svgImage('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2.4 8 4.8" width="1200" height="720"><g color="'+xml(color)+'" fill="'+xml(color)+'">'+symbol+'</g></svg>');
+  }else{
+    img=await imageFromUrl(config.mark.dataUrl);
+    const iw=img.naturalWidth,ih=img.naturalHeight;
+    if(!iw||!ih||iw*ih>1_048_576)throw new Error(t('Ungültige Ebenen- oder Bildangaben.'));
+    const scale=Math.min(w/iw,h/ih);w=iw*scale;h=ih*scale;
+  }
+  const box=frame(4.45,14.05,w,h,0,pos);
+  ctx.save();moveContext(ctx,box,pos.scale);ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
+  return box;
+}
+async function renderLayers(config, label, style, draft=false) {
   if (document.fonts?.ready) await document.fonts.ready;
-  const color = canvas(), context = mmContext(color), mask = coverageMask(config);
+  const color = canvas(draft), context = mmContext(color), mask = cachedMask(config,color.width,color.height);
+  const artFrame=frame(16,8.5,32,17,0,config.placement.art);
+  context.save();
+  if(changed(config.placement.art)){
+    context.fillStyle=config.mode==='laser'?'#ffffff':style.background || '#211825';
+    context.fillRect(0,0,32,17);
+    moveContext(context,artFrame,config.placement.art.scale);context.translate(-16,-8.5);
+  }
   const native=config.mode==='laser' && style.laserBody && !config.artDataUrl;
   if (style.plate && !config.artDataUrl) {
     const image=await imageFromUrl(style.plateData||new URL('../assets/plates/'+style.plate+'.jpg',import.meta.url).href);
@@ -346,26 +406,31 @@ async function renderLayers(config, label, style) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1512" height="803" viewBox="0 0 32 17"><defs>${style.defs}</defs>${native?style.laserBody:style.body}</svg>`;
     context.drawImage(await svgImage(svg), 0, 0, 32, 17);
   }
+  context.restore();
   const outline=await customOutline(config.lettering) || (config.fontFamily==='brush'?brushOutline(label.displayText):null);
   // Native engraving plates always place dark lettering on a clear ground.
   let ink=native?'#000000':config.textColor || style.textColor || '#ffffff';
+  const markFrame=await drawMark(context,config,config.mode==='laser'?'#000000':(config.mark?.color||ink));
   if(config.mode==='laser' && config.artDataUrl && style.ink){
     const front=config.side==='front', cx=front?profileFor(config).textZone.centerX:19.75;
-    const region=context.getImageData(Math.floor((cx-(front ? .6 : 8))*color.width/32),Math.floor((front?3:7)*color.height/17),
+    const region=context.getImageData(Math.floor((cx+config.placement.text.x-(front ? .6 : 8))*color.width/32),Math.floor(((front?3:7)+config.placement.text.y)*color.height/17),
       Math.floor((front?1.2:16)*color.width/32),Math.floor((front?11:3)*color.height/17)).data;
     let total=0,n=0;
     for(let i=0;i<region.length;i+=52){total+=.2126*region[i]+.7152*region[i+1]+.0722*region[i+2];n++;}
     ink=total/n>=config.laser.threshold?'#000000':'#ffffff';
   }
   const textInfo=drawName(context,label.displayText,config,ink,false,outline);
+  textInfo.frames={art:artFrame,text:textInfo.textFrame||null,mark:markFrame};
+  textInfo.clearanceWarnings=['text','mark'].filter(key=>touchesMask(textInfo.frames[key],profileFor(config),config.side==='front'));
   finishMask(color, mask);
   const layers = { color };
   if (config.mode === 'laser') {
-    const laser = canvas(), source = context.getImageData(0, 0, color.width, color.height);
+    const laser = canvas(draft), source = context.getImageData(0, 0, color.width, color.height);
     const target = laser.getContext('2d');
     target.putImageData(new ImageData(convertLaserPixels(source.data, mask, color.width, color.height, config.laser), color.width, color.height), 0, 0);
     return { layers: { laser }, mask, ...textInfo };
   }
+  if(draft)return {layers,mask,...textInfo};
   if (config.layers.white || config.layers.varnish === 'full') {
     const white = canvas(), ctx = mmContext(white); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 32, 17); finishMask(white, mask);
     if (config.layers.white) layers.white = white;
@@ -384,31 +449,39 @@ async function prepared(input) {
   const config = normalizeConfig(input), { catalog, geometry } = await loadAssets();
   const style = catalog.find(item => item.id === config.styleId);
   if (!style) throw new Error(t('Der ausgewählte Designstil ist nicht im Katalog.'));
-  if(config.mode==='laser' && style.ink && !config.artDataUrl)config.laser={invert:config.laser.invert,dither:'threshold',threshold:128};
+  if(config.mode==='laser' && style.ink && !config.artDataUrl && !config.mark?.dataUrl)config.laser={invert:config.laser.invert,dither:'threshold',threshold:128};
   return { config, style, geometry, labels: expandLabels(config), ...fitStatus(config) };
 }
 
-export async function renderPreview(input) {
+export async function renderPreview(input, { draft=false }={}) {
   const preparedJob = await prepared(input), { config, style, labels } = preparedJob;
-  const rendered = await renderLayers(config, labels[0], style), layer = config.mode === 'laser' ? 'laser' : 'color';
+  const rendered = await renderLayers(config, labels[0], style, draft), layer = config.mode === 'laser' ? 'laser' : 'color';
   const dataUrl = rendered.layers[layer].toDataURL('image/png');
   // A separate placement proof makes the empty ring and sensor visible on
   // screen. The production raster above retains solid white for these areas.
   const placementUrl=config.mode==='laser'?finishMask(rendered.layers[layer],rendered.mask).toDataURL('image/png'):dataUrl;
-  const warnings=[];
+  const warnings=rendered.clearanceWarnings.map(key=>key==='text'
+    ?t('Die Schrift könnte am Rand oder an einer Aussparung abgeschnitten werden.')
+    :t('Das Symbol könnte am Rand oder an einer Aussparung abgeschnitten werden.'));
   if(config.fontFamily==='brush' && !config.lettering && labels.some(l=>l.displayText && !brushSupports(l.displayText)))warnings.push(t('Atelier Pinsel deckt einzelne Zeichen dieser Serie nicht ab. Die betreffenden Namen erscheinen vollständig in der lokalen Standardschrift.'));
   if(config.mode==='laser'&&!style.ink&&!config.artDataUrl)warnings.push(t('Übernommenes Motiv aus einem älteren Projekt. Wähle im Archiv eine Zeichnung für die Gravur.'));
   return {
-    placementUrl,dataUrl, svg: svgFromPng(dataUrl, labels[0].displayText, config.mode, layer), label: labels[0].displayText,
-    labels, productionAllowed: preparedJob.productionAllowed, requirements: preparedJob.requirements,
+    frames:rendered.frames,placementUrl,dataUrl, svg: svgFromPng(dataUrl, labels[0].displayText, config.mode, layer), label: labels[0].displayText,
+    labels, productionAllowed: !draft && preparedJob.productionAllowed, requirements: preparedJob.requirements,
     physical: { widthMm: 32, heightMm: 17 }, textHeightMm: rendered.textHeightMm, textBoundsMm: rendered.textBoundsMm,
     warnings,
   };
 }
 
 export async function exportJob(input, format = 'zip', selectedLayer = null) {
+  const sticker=['sticker-svg','sticker-zip'].includes(format);
+  if(sticker)format=format.slice(8);
   if (!['png', 'svg', 'zip'].includes(format)) throw new Error(t('Exportformat muss PNG, SVG oder ZIP sein.'));
   const { config, style, labels, productionAllowed, requirements } = await prepared(input);
+  if(sticker){
+    if(config.mode!=='uv')throw new Error(t('Sticker benötigen den UV-Modus.'));
+    config.layers={white:false,varnish:'none'};
+  }
   if (!productionAllowed) throw new Error(requirements.join(' '));
   if (format !== 'zip' && labels.length !== 1) throw new Error(t('Für mehrere Namen oder Nummern bitte ZIP exportieren.'));
   const files = [], entries = [], seenNames = new Set();
@@ -416,6 +489,7 @@ export async function exportJob(input, format = 'zip', selectedLayer = null) {
   for (const label of labels) {
     const rendered = await renderLayers(config, label, style);
     let stem = `${safeFilename(label.displayText)}_${safeFilename(config.styleId)}_${config.model}_${config.side}_${config.geometryProfile}_${config.mode}_32x17mm`;
+    if(sticker)stem+='_sticker';
     const originalStem = stem;
     for (let n = 2; seenNames.has(stem.normalize('NFC').toLowerCase()); n++) stem = `${originalStem}_${n}`;
     seenNames.add(stem.normalize('NFC').toLowerCase());
@@ -425,13 +499,13 @@ export async function exportJob(input, format = 'zip', selectedLayer = null) {
     for (const [layer, target] of Object.entries(rendered.layers)) {
       if (format !== 'zip' && layer !== wantedLayer) continue;
       const png = withPngDpi(dataUrlBytes(target.toDataURL('image/png')));
-      const svg = svgFromPng(`data:image/png;base64,${bytesBase64(png)}`, label.displayText, config.mode, layer);
+      const svg = sticker?stickerSvg(profileFor(config),config.side==='front','data:image/png;base64,'+bytesBase64(png)):svgFromPng(`data:image/png;base64,${bytesBase64(png)}`, label.displayText, config.mode, layer);
       const pngName = `${stem}_${layer}.png`, svgName = `${stem}_${layer}.svg`;
       files.push({ name: pngName, data: png }, { name: svgName, data: svg });
       outputLayers.push({ layer, png: pngName, svg: svgName });
       if (format !== 'zip') single = { blob: new Blob([format === 'png' ? png : svg], { type: format === 'png' ? 'image/png' : 'image/svg+xml' }), filename: format === 'png' ? pngName : svgName };
     }
-    entries.push({ ...label, textSource:rendered.textSource, textHeightMm: rendered.textHeightMm, textBoundsMm: rendered.textBoundsMm, files: outputLayers });
+    entries.push({ ...label, clearanceWarnings:rendered.clearanceWarnings, textSource:rendered.textSource, textHeightMm: rendered.textHeightMm, textBoundsMm: rendered.textBoundsMm, files: outputLayers });
   }
   const manifest = {
     schemaVersion: 1, generator: 'keytatou-browser', mode: config.mode,
@@ -439,7 +513,8 @@ export async function exportJob(input, format = 'zip', selectedLayer = null) {
     dimensionsMm: [32, 17], dimensionsPx: [1512, 803], densityDpi: 1200,
     geometry: profileFor(config), confirmation: { front: config.side === 'front' && config.frontConfirmed,
       body: config.side === 'back' ? (config.geometryProfile === 'original-v1' ? 'legacy-layout' : config.geometryConfirmed) : config.frontConfirmed },
-    svgType: 'raster-backed', text: { source: config.lettering?'single-label-alpha':config.fontFamily==='brush'?'original-brush-with-system-fallback':'browser-canvas-local-font', fontFamily: config.fontFamily },
+    placement:config.placement,mark:config.mark?.styleId||(config.mark?'user-provided-raster':null),
+    svgType: sticker?'raster-print-vector-cut':'raster-backed', text: { source: config.lettering?'single-label-alpha':config.fontFamily==='brush'?'original-brush-with-system-fallback':'browser-canvas-local-font', fontFamily: config.fontFamily },
     layers: config.mode === 'laser' ? { laser: 'Black engraves; white does not engrave. All protected regions are white, including when inverted.' }
       : { color: 'Visible UV artwork with transparent exclusions.', white: 'Optional white-underbase coverage mask.', varnish: 'Optional name/full varnish coverage mask.' },
     laser: config.mode === 'laser' ? config.laser : null, numbering: config.numbering,
@@ -448,9 +523,15 @@ export async function exportJob(input, format = 'zip', selectedLayer = null) {
       'Confirm actual fit and align each placed key. Browser exports use the locally rendered font visible in the preview.',
       'SVG contains the same raster image as PNG. Use the CLI for vector outlined lettering.'], entries,
   };
+  if(sticker){
+    files.push({name:'cut.svg',data:stickerSvg(profileFor(config),config.side==='front')});
+    manifest.layers={Print:'Print PNG at 32 × 17 mm. No bleed.',Cut:'Closed vector paths. Disable Cut when printing. Verify scale and alignment on a sample.'};
+    if(format==='zip')manifest.cut='cut.svg';
+    manifest.notes.pop();
+  }
   if (format !== 'zip') return { ...single, manifest };
   files.push({ name: 'manifest.json', data: JSON.stringify(manifest, null, 2) + '\n' });
-  return { blob: await makeZip(files), filename: `YubiKey_${safeFilename(config.styleId)}_${config.mode}_${labels.length}_32x17mm.zip`, manifest };
+  return { blob: await makeZip(files), filename: `YubiKey_${sticker?'sticker_':''}${safeFilename(config.styleId)}_${config.mode}_${labels.length}_32x17mm.zip`, manifest };
 }
 
 export async function exportCalibration(input, format = 'svg') {
@@ -474,7 +555,7 @@ export function serializeProject(input) {
   return JSON.stringify({ projectType: 'yubikey-designer', schemaVersion: 1, config }, null, 2) + '\n';
 }
 export function parseProject(text) {
-  if (typeof text !== 'string' || text.length > MAX_IMAGE_CHARS + 4_200_000) throw new Error(t('Die Projektdatei ist zu groß.'));
+  if (typeof text !== 'string' || text.length > MAX_IMAGE_CHARS + 8_500_000) throw new Error(t('Die Projektdatei ist zu groß.'));
   let project;
   try { project = JSON.parse(text); } catch { throw new Error(t('Die Datei enthält kein gültiges JSON-Projekt.')); }
   if (!plainObject(project) || project.projectType !== 'yubikey-designer' || project.schemaVersion !== 1 || !plainObject(project.config)) throw new Error(t('Unbekanntes Projektformat.'));

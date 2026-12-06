@@ -1,9 +1,12 @@
+import { workbench } from './workbench.js';
+import { freshPlacement, identity, pairedStyleId, changed } from './composition.js';
 import { t, currentLanguage, localNumber, bindLanguage, categoryOf, catalogSearchText } from './i18n.js';
 import { profileFor, expandLabels, checkLettering, loadAssets, normalizeConfig, renderPreview, exportJob, exportCalibration, serializeProject, parseProject } from './render-core.js';
 
 const $ = id => document.getElementById(id);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const state = {
+  placement:freshPlacement(),mark:null,
   styleId: 'atelier-hibiskus', name: 'Valerie', names: ['Valerie'], lettering:null,
   numbering: { enabled: false, start: 1, count: 1 },
   model: 'standard', side: 'back', mode: 'uv', geometryProfile: 'scan-v2',
@@ -55,14 +58,28 @@ function download(blob, filename) {
 // discards the previous session's process history.
 const workspaces=new Map();
 const freshArt=mode=>({styleId:mode==='uv'?'atelier-hibiskus':'druck-flug',artDataUrl:null,artFit:{zoom:1,offsetX:0,offsetY:0},textColor:null});
+let automatic=false,suggestion=null;
+const edited=()=>{automatic=false;syncAtelier();};
+const bench=workbench({ui,state,edit:edited,schedule:schedulePreview,availability:setExportAvailability,doExport,download,toast});
 function switchMode(mode){
   if(mode===state.mode)return;
-  const keys=Object.keys(freshArt(mode)), values=Object.fromEntries(keys.map(k=>[k,state[k]]));
-  workspaces.set(state.mode,{values,category:ui.category,search:ui.search,artworkName:ui.artworkName,view:ui.view});
-  const target=workspaces.get(mode);
-  const next=target?.values||freshArt(mode);
-  if(!target && currentStyle()?.ink && !state.artDataUrl)next.styleId=state.styleId;
-  Object.assign(state,next,{mode});
+  bench.reset();
+  const keys=[...Object.keys(freshArt(mode)),'placement','mark'];
+  const values=Object.fromEntries(keys.map(k=>[k,state[k]]));
+  workspaces.set(state.mode,{automatic,values,category:ui.category,search:ui.search,artworkName:ui.artworkName,view:ui.view});
+  let target=workspaces.get(mode);
+  const paired=pairedStyleId(state.styleId,mode);
+  const match=state.artDataUrl?(mode==='laser'?'druck-pur':state.styleId):paired;
+  // A deliberately selected design owns its workspace. Derived workspaces
+  // continue following the other process until the user edits them.
+  if(!target||target.automatic){
+    const next={...freshArt(mode),styleId:match,placement:structuredClone(state.placement),mark:state.mark};
+    if(state.artDataUrl){next.artDataUrl=state.artDataUrl;next.artFit={...state.artFit};}
+    target={automatic:true,values:next,artworkName:state.artDataUrl?ui.artworkName:'',view:target?.view};
+  }
+  automatic=target.automatic;
+  suggestion=!state.artDataUrl?ui.catalog.find(s=>s.id===paired):null;
+  Object.assign(state,target.values,{mode});
   ui.category=target?.category||'all';ui.search=target?.search||'';ui.artworkName=target?.artworkName||'';
   $('style-search').value=ui.search;
   ui.preview=null; setView(target?.view||'print');
@@ -82,6 +99,7 @@ function thumbnail(style) {
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art);
 }
 function chooseStyle(style){
+  bench.reset();automatic=false;suggestion=null;state.placement.art=identity();
   Object.assign(state,freshArt(state.mode),{styleId:style.id});
   ui.artworkName='';
   syncForm();renderStyleGrid();schedulePreview();
@@ -133,7 +151,7 @@ function syncAtelier(){
   $('view-hardware').textContent=laser?t('Laserdatei'):t('Am Key');
   $('preview-stage').dataset.view=laser?'print':ui.view;
   $('key-wrap').dataset.profile=state.geometryProfile;
-  const native=!state.artDataUrl&&!!style?.laserBody;
+  const native=!state.mark?.dataUrl&&!state.artDataUrl&&!!style?.laserBody;
   for(const id of ['laser-threshold','laser-dither'])$(id).closest('label').hidden=!!native;
   $('codex-subtitle').textContent=laser?t('Silhouetten & Schriftzüge'):t('Neue Bilder & Schriftzüge');
   $('local-option').hidden=laser;
@@ -201,6 +219,9 @@ function readForm() {
   syncConditionalControls();
 }
 function syncConditionalControls() {
+  bench.sync();
+  $('use-pair').hidden=!suggestion||suggestion.id===state.styleId||Boolean(state.artDataUrl);
+  if(suggestion)$('use-pair').textContent=t('Passendes Motiv · {0}',t(suggestion.label));
   syncAtelier();
   $('number-fields').hidden = !state.numbering.enabled;
   $('uv-controls').hidden = state.mode !== 'uv'; $('laser-controls').hidden = state.mode !== 'laser';
@@ -238,10 +259,14 @@ function syncForm() {
   state.artFit = artFitFromFields({ zoom: $('art-zoom').value, x: $('art-x').value, y: $('art-y').value });
   syncConditionalControls();
 }
-function setExportAvailability(ready) {
-  const enabled = ready && !ui.exportBusy && ui.ready;
+function setExportAvailability(ready, current=false) {
+  ui.current=current;
+  const enabled = ready && ui.current && !ui.exportBusy && ui.ready;
   $('export-zip').disabled = !enabled;
   const one = (ui.preview?.labels?.length || 1) === 1;
+  $('open-photo').disabled=$('open-sticker').disabled=!ui.current||ui.exportBusy;
+  $('sticker-svg').disabled=!enabled||!one||state.mode==='laser';
+  $('sticker-zip').disabled=!enabled||state.mode==='laser';
   $('export-png').disabled = !enabled || !one; $('export-svg').disabled = !enabled || !one;
   $('export-png').title = one ? t('PNG mit 1200 dpi und festem Format') : t('Für mehrere Designs das Paket verwenden');
   $('export-svg').title = one ? t('SVG mit identischer eingebetteter Rastergrafik, 32 × 17 mm') : t('Für mehrere Designs das Paket verwenden');
@@ -257,7 +282,7 @@ async function updatePreview() {
   try {
     const config = normalizeConfig(state), result = await renderPreview(config);
     if (revision !== ui.previewRevision) return;
-    ui.preview = result;
+    ui.preview = result;ui.current=true;bench.drawFrame(result);
     paintPreview(); $('key-preview').hidden = false; $('key-preview').classList.remove('updating'); $('preview-loading').hidden = true;
     $('preview-title').textContent = result.label || t('Dein Design');
     const count = result.labels?.length || 1;
@@ -267,13 +292,13 @@ async function updatePreview() {
     $('preview-status-text').textContent = result.productionAllowed ? t('Konturen unverändert · Export verfügbar') : t('Entwurf · Passprüfung erforderlich');
     $('export-label-count').textContent = `${count} ${count === 1 ? t('Design') : t('Designs')}`;
     const notices = [...(result.warnings || [])];
-    if (state.model === 'bio' && state.side === 'front') notices.push(t('Beim Bio liegt die Schrift im schmalen Bereich zwischen Ringloch und Sensor.'));
+    if (state.model === 'bio' && state.side === 'front' && !changed(state.placement.text)) notices.push(t('Beim Bio liegt die Schrift im schmalen Bereich zwischen Ringloch und Sensor.'));
     const fragment = document.createDocumentFragment();
     for (const notice of notices) { const p = document.createElement('p'); p.textContent = notice; fragment.append(p); }
     $('preview-notices').replaceChildren(fragment);
     if (!result.productionAllowed) { $('export-message').className = 'export-message'; $('export-message').textContent = result.requirements?.join(' ') || t('Bitte die Passung am eigenen Key prüfen.'); }
     else { $('export-message').textContent = ''; $('export-message').className = 'export-message'; }
-    setExportAvailability(result.productionAllowed);
+    setExportAvailability(result.productionAllowed,true);
   } catch (error) {
     if (revision !== ui.previewRevision) return;
     ui.preview = null; $('preview-loading').hidden = true; $('key-preview').classList.add('updating');
@@ -289,14 +314,14 @@ function setView(view) {
 }
 async function doExport(format) {
   if (ui.exportBusy) return;
-  readForm(); ui.exportBusy = true; setExportAvailability(false); $('export-zip').classList.add('loading-button');
+  readForm(); ui.exportBusy = true; setExportAvailability(false,ui.current); $('export-zip').classList.add('loading-button');
   $('export-message').className = 'export-message'; $('export-message').textContent = t('Dateien werden erstellt …');
   try {
     const result = await exportJob(normalizeConfig(state), format); download(result.blob, result.filename);
     $('export-message').textContent = format === 'svg' ? t('SVG mit eingebetteter Rastergrafik in 32 × 17 mm geladen.') : t('Fertig. Beim Import 32 × 17 mm beibehalten.');
     toast(format === 'zip' ? t('Dein Paket ist bereit.') : t('{0} heruntergeladen.',format.toUpperCase()));
   } catch (error) { $('export-message').textContent = message(error); $('export-message').className = 'export-message error'; toast(message(error), true); }
-  finally { ui.exportBusy = false; $('export-zip').classList.remove('loading-button'); setExportAvailability(ui.preview?.productionAllowed === true); }
+  finally { ui.exportBusy = false; $('export-zip').classList.remove('loading-button'); setExportAvailability(ui.preview?.productionAllowed === true,ui.current); }
 }
 async function doCalibration() {
   try {
@@ -321,7 +346,8 @@ async function imageDataUrl(dataUrl) {
   return canvas.toDataURL('image/png');
 }
 async function applyArtwork(dataUrl, label) {
-  state.artDataUrl = await imageDataUrl(dataUrl); state.artFit = { zoom: 1, offsetX: 0, offsetY: 0 }; ui.artworkName = label;
+  const mode=state.mode,art=await imageDataUrl(dataUrl);if(state.mode!==mode)return;
+  automatic=false;bench.reset();state.placement.art=identity();state.artDataUrl = art; state.artFit = { zoom: 1, offsetX: 0, offsetY: 0 }; ui.artworkName = label;
   syncForm(); schedulePreview();
 }
 function saveProject() {
@@ -450,7 +476,7 @@ export function makeBrief(config, style, direction='', target='codex'){
   const laser=config.mode==='laser',profile=profileFor(config),labels=expandLabels(config);
   // Omit images and confirmations. Only text visible in the dialog is copied.
   const {model,geometryProfile,side,mode,styleId,names,numbering,fontFamily}=config;
-  const params={replyLanguage:currentLanguage(),model,geometryProfile,side,mode,styleId:laser&&!style.ink?'druck-pur':styleId,names,numbering,fontFamily,...(laser?{laser:config.laser}:{textColor:config.textColor,layers:config.layers})};
+  const params={replyLanguage:currentLanguage(),model,geometryProfile,side,mode,styleId:laser&&!style.ink?'druck-pur':styleId,names,numbering,fontFamily,...(Object.values(config.placement||{}).some(changed)?{placement:config.placement}:{}),...(config.mark?.styleId?{mark:{styleId:config.mark.styleId,...(!laser&&config.mark.color?{color:config.mark.color}:{})}}:{}),...(laser?{laser:config.laser}:{textColor:config.textColor,layers:config.layers})};
   return [
     invocation,
     t('Prüfe, ob du Bilder erzeugen kannst. Ohne Generator liefere einen Katalogentwurf und einen kopierbaren Bildauftrag. Teile meine Daten nur mit einem von mir gewählten Dienst.'),
@@ -518,6 +544,8 @@ function bindAtelier(){
 }
 
 function bindEvents() {
+  bench.bind();$('use-pair').onclick=()=>{if(suggestion)chooseStyle(suggestion)};
+  for(const id of ['art-zoom','art-x','art-y','text-color','laser-invert','laser-threshold','laser-dither','white-layer','varnish-select'])$(id).addEventListener('input',()=>{automatic=false});
   bindAtelier();
   $('design-form').addEventListener('submit', event => event.preventDefault());
   for (const id of ['name-input', 'batch-names', 'number-enabled', 'number-start', 'number-count', 'font-select', 'white-layer', 'varnish-select', 'laser-invert', 'laser-threshold', 'laser-dither', 'art-zoom', 'art-x', 'art-y']) $(id).addEventListener('input', () => {
@@ -544,17 +572,18 @@ function bindEvents() {
     try { if (file.size > 20_000_000) throw new Error(t('Bitte ein Bild mit höchstens 20 MB auswählen.')); await applyArtwork(await readFile(file), file.name); toast(t('Dein Motiv wurde übernommen.')); }
     catch (error) { toast(message(error), true); } finally { event.target.value = ''; }
   });
-  $('clear-art').addEventListener('click', () => { state.artDataUrl = null; ui.artworkName = ''; state.artFit = { zoom: 1, offsetX: 0, offsetY: 0 }; syncForm(); schedulePreview(); });
-  $('reset-art-fit').addEventListener('click', () => { state.artFit = { zoom: 1, offsetX: 0, offsetY: 0 }; syncForm(); schedulePreview(); });
+  $('clear-art').addEventListener('click', () => { automatic=false;state.artDataUrl = null; ui.artworkName = ''; state.artFit = { zoom: 1, offsetX: 0, offsetY: 0 }; syncForm(); schedulePreview(); });
+  $('reset-art-fit').addEventListener('click', () => { automatic=false;state.artFit = { zoom: 1, offsetX: 0, offsetY: 0 }; syncForm(); schedulePreview(); });
   $('save-project').addEventListener('click', saveProject); $('load-project').addEventListener('click', () => $('project-file').click());
   $('project-file').addEventListener('change', async event => {
     const file = event.target.files?.[0]; if (!file) return;
     try {
-      if (file.size > 32_200_000) throw new Error(t('Die Projektdatei ist zu groß.'));
+      if (file.size > 36_500_000) throw new Error(t('Die Projektdatei ist zu groß.'));
       const loaded = parseProject(await file.text());
       if (!ui.catalog.some(style => style.id === loaded.styleId)) throw new Error(t('Dieses Projekt verwendet einen nicht verfügbaren Designstil.'));
       if(loaded.lettering)await checkLettering(loaded.lettering.dataUrl);
-      workspaces.clear();ui.category='all';ui.search='';$('style-search').value='';ui.preview=null;
+      if(loaded.mark)await renderPreview(loaded);
+      bench.reset();automatic=false;suggestion=null;workspaces.clear();ui.category='all';ui.search='';$('style-search').value='';ui.preview=null;
       Object.assign(state, loaded);setView('print');resetGrid(); ui.artworkName = loaded.artDataUrl ? {key:'Motiv aus deinem Projekt'} : ''; syncForm(); renderStyleGrid(); schedulePreview();
       toast(t('Projekt geöffnet. Die Passung für den aktuellen Key bitte erneut prüfen.'));
     } catch (error) { toast(message(error), true); } finally { event.target.value = ''; }

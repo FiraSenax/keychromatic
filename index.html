@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#261d27">
-  <meta name="description" content="Dein YubiKey, dein Design. 122 Motive, 28 Gravurzeichnungen, Pinselschrift und eigene Entwürfe mit KI.">
+  <meta name="description" content="Dein YubiKey, dein Design. 138 Motive, 44 Gravurzeichnungen, Pinselschrift und eigene Entwürfe mit KI.">
   <title>KeyTatou Studio · Tattoostudio für Keys</title>
   <meta name="repository-url" content="">
   <link rel="icon" href="assets/designer-icon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 
   <main class="studio-grid">
     <section id="archive" class="panel library-panel" aria-labelledby="library-title">
-      <div class="panel-heading"><div><p class="eyebrow" id="archive-label">KOLLEKTION  /  01</p><h2 id="library-title"><span id="archive-heading">Motivarchiv</span> <span class="count-badge" id="style-count">122</span></h2></div></div>
+      <div class="panel-heading"><div><p class="eyebrow" id="archive-label">KOLLEKTION  /  01</p><h2 id="library-title"><span id="archive-heading">Motivarchiv</span> <span class="count-badge" id="style-count">138</span></h2></div></div>
       <label class="search-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="style-search" type="search" placeholder="Motiv suchen …" autocomplete="off" aria-label="Designs durchsuchen"><span class="search-key" aria-hidden="true">⌕</span></label>
       <div class="category-list" id="style-categories" aria-label="Designkategorien"><button class="category-button active" data-category="all" type="button">Alle</button></div>
       <div class="style-grid" id="style-grid" aria-live="polite"><div class="library-loading">Designs werden geladen …</div></div>
@@ -50,6 +50,7 @@
         <div class="key-wrap" id="key-wrap">
           <div class="hardware-body" aria-hidden="true"><span class="hardware-usb"></span><span class="hardware-hole"></span><span class="hardware-contact"></span><span class="hardware-led"></span></div>
           <img id="key-preview" class="key-preview" alt="Vorschau des aktuellen Druckmotivs" draggable="false" hidden>
+          <div id="drag-surface" role="group" tabindex="0" aria-label="Ebene verschieben" aria-describedby="drag-help" hidden><i id="drag-frame" aria-hidden="true"><b id="arr-handle" title="Drehen und skalieren">⤡</b></i></div>
           <div class="preview-loading" id="preview-loading"><span class="spinner"></span><span>Dein Design entsteht …</span></div>
         </div>
         <div class="orientation-note"><span>← Schlüsselring</span><span>USB-Anschluss →</span></div>
@@ -57,11 +58,32 @@
         <div class="preview-status" id="preview-status"><span class="status-dot"></span><span id="preview-status-text">Vorlage wird geladen</span></div>
       </div>
       </div>
+      <nav class="bench-tabs" aria-label="Werkzeuge">
+        <button type="button" id="open-arrange" aria-expanded="false" aria-controls="arrangement"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2-7 4 7 4 7-4-7-4ZM3 10l7 4 7-4M3 14l7 4 7-4"/></svg><span>Anordnen</span></button>
+        <button type="button" id="open-sticker" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10q2 0 2 2v7L11 17.5H5q-2 0-2-2v-11q0-2 2-2Zm6 15v-4q0-2 2-2h4"/><circle cx="7" cy="7.5" r="1.4"/></svg><span>Sticker</span></button>
+        <button type="button" id="open-photo" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h4l2-3h4l2 3h4v10H2z"/><circle cx="10" cy="10.5" r="3"/></svg><span>Fotovergleich</span></button>
+      </nav>
+      <section id="arrangement" aria-label="Anordnen" hidden>
+        <header><div class="targets" role="group" aria-label="Ebene"><button type="button" data-target="art">Motiv</button><button type="button" data-target="text">Schrift</button><button type="button" data-target="mark">Symbol</button></div>
+          <div class="edits"><button type="button" id="arr-undo" title="Rückgängig" aria-label="Rückgängig">↶</button><button type="button" id="arr-redo" title="Wiederholen" aria-label="Wiederholen">↷</button></div>
+        </header>
+        <div id="mark-choices" hidden><select id="mark-library" aria-label="Symbol auswählen"></select><button type="button" id="mark-load">Eigenes Symbol</button><input type="file" id="mark-file" accept="image/png,image/jpeg,image/webp" hidden></div>
+        <details id="mark-palette" open hidden><summary>Symbolgalerie</summary><div id="mark-cards" role="group" aria-label="Symbolgalerie"></div></details>
+        <label id="mark-color-field" hidden><span>Symbolfarbe</span><input type="color" id="mark-color" value="#ffffff"></label>
+        <div class="placement-fields">
+          <label><span>X <small>mm</small></span><input id="place-x" aria-label="Versatz X in mm" type="number" min="-32" max="32" step="0.1"></label>
+          <label><span>Y <small>mm</small></span><input id="place-y" aria-label="Versatz Y in mm" type="number" min="-17" max="17" step="0.1"></label>
+          <label><span><span>Größe</span> <small>%</small></span><input id="place-scale" type="number" min="25" max="300" step="1"></label>
+          <label><span><span>Winkel</span> <small>°</small></span><input id="place-rotation" type="number" min="-180" max="180" step="1"></label>
+        </div>
+        <footer><p id="drag-help">In der Vorschau ziehen. Pfeiltasten bewegen um 0,1 mm, mit Umschalt um 1 mm.</p><button type="button" id="place-reset">Zurücksetzen</button></footer>
+      </section>
+      <button type="button" id="use-pair" hidden></button>
       <div class="creative-tools"><button class="ai-launch" id="open-codex" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/><path d="m21 2 .6 1.4L23 4l-1.4.6L21 6l-.6-1.4L19 4l1.4-.6L21 2Z"/></svg><span>Mit KI gestalten<small id="codex-subtitle">Neue Bilder &amp; Schriftzüge</small></span><span class="button-arrow">↗</span></button><button class="upload-launch" id="upload-art" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg><span>Eigenes Motiv<small>PNG, JPG oder WebP</small></span></button></div>
       <div class="artwork-banner" id="artwork-banner" hidden><span><span class="status-dot"></span> <span id="artwork-name">Eigenes Motiv aktiv</span></span><button id="clear-art" type="button">Entfernen ×</button></div>
       <div class="preview-notices" id="preview-notices" aria-live="polite"></div>
       <section id="related" aria-label="Weitere Entwürfe"><header><h2>Weiterblättern</h2><a href="#archive">Zum Archiv ↗</a></header><div id="related-row"></div></section>
-      <div class="studio-footnote"><span>KeyTatou Studio <b>/</b> Edition 04</span><span class="help-links"><a data-help href="docs/guide.html" target="_blank" rel="noopener">Anleitung</a></span></div>
+      <div class="studio-footnote"><span>KeyTatou Studio <b>/</b> Edition 05</span><span class="help-links"><a data-help href="docs/guide.html" target="_blank" rel="noopener">Anleitung</a></span></div>
     </section>
 
     <aside class="panel inspector-panel" id="design-controls" aria-label="Designeinstellungen">
@@ -80,6 +102,27 @@
   </main>
   <footer class="page-footer"><span>Ein unabhängiges Open-Source-Projekt.</span><span>YubiKey und xTool bezeichnen die Kompatibilität.</span><a href="LICENSE" target="_blank" rel="noopener">MIT-Lizenz ↗</a></footer>
 
+  <dialog id="sticker-dialog" class="ai-dialog bench-dialog" aria-labelledby="sticker-title">
+    <div class="dialog-header"><div><p class="eyebrow">KEYTATOU / 32 × 17 MM</p><h2 id="sticker-title">Stickerwerkstatt</h2></div><button type="button" aria-label="Schließen" class="icon-button" id="close-sticker">×</button></div>
+    <div class="bench-body"><div class="sticker-proof"><div><img id="sticker-art" alt="Druckbild"><img id="sticker-lines" alt="Schnittkontur"></div></div>
+    <div class="bench-legend"><span>Druckbild</span><span>Schnittkontur</span><output id="cut-count"></output></div>
+    <p>Die SVG enthält die Ebenen Print und Cut. Blende Cut beim Drucken aus. Das ZIP enthält zusätzlich druckfertige PNGs und eine separate cut.svg.</p>
+    <p>Ohne Beschnitt. Prüfe Größe und Schnitt zuerst auf einem Muster.</p><p id="sticker-fit" role="status"></p>
+    <div class="bench-actions"><button type="button" id="sticker-svg">Sticker als SVG</button><button type="button" id="sticker-zip">Stickerpaket laden</button></div></div>
+  </dialog>
+  <dialog id="photo-dialog" class="ai-dialog bench-dialog" aria-labelledby="photo-title">
+    <div class="dialog-header"><div><p class="eyebrow">KEYTATOU / STUDIO</p><h2 id="photo-title">Fotovergleich</h2></div><button type="button" aria-label="Schließen" class="icon-button" id="close-photo">×</button></div>
+    <div class="bench-body"><div class="photo-grid"><figure><figcaption>Entwurf</figcaption><div><img id="photo-design" alt="Entwurf"></div></figure><figure><figcaption>Dein Foto</figcaption><div><canvas width="960" height="510" id="photo-canvas" aria-label="Dein Foto"></canvas><button id="photo-empty" type="button">Foto auswählen</button></div></figure></div>
+      <p>Fotografiere den Key von oben mit dem Ringloch links. Richte das Foto an der Kontur aus. Die Passprüfung bleibt unabhängig davon.</p>
+      <div id="photo-fields" hidden>
+        <div class="photo-sliders"><label>Größe<input id="photo-zoom" type="range" min="25" max="800" value="100"></label><label>Winkel<input id="photo-angle" type="range" min="-180" max="180" value="0"></label><label>X<input id="photo-x" type="range" min="-400" max="400" value="0"></label><label>Y<input id="photo-y" type="range" min="-400" max="400" value="0"></label></div>
+        <label class="overlay-check"><input id="photo-lines" type="checkbox">Kontur im Foto anzeigen</label>
+        <div class="bench-actions"><button type="button" id="photo-replace">Foto wechseln</button><button type="button" id="photo-save">Vergleich als PNG</button></div>
+      </div>
+      <input id="photo-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <p class="private-note">Dein Foto bleibt auf diesem Gerät. Beim Schließen verwirft das Studio das Foto. Nur im Vergleichsbild wird es auf Wunsch gespeichert.</p><p role="status" id="photo-status"></p>
+    </div>
+  </dialog>
   <dialog id="codex-dialog" class="ai-dialog brief-dialog" aria-labelledby="brief-title">
     <div class="dialog-header"><div><p class="eyebrow">KEYTATOU  /  SKILL</p><h2 id="brief-title">Mit KI gestalten</h2><p>Wähle, wo du deine Idee ausarbeiten möchtest.</p></div><button class="icon-button" id="close-codex" type="button" aria-label="Fenster schließen">×</button></div>
     <div class="brief-content">

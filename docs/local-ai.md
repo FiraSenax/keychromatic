@@ -2,7 +2,7 @@
 
 Image generation runs on the computer of the person using the designer. GitHub Pages hosts the static interface. It does not host inference, hold a shared provider key or pay for visitors' generation requests.
 
-The optional bridge connects the designer to **your local ComfyUI**. It uses standard local checkpoint nodes and contains no cloud API integration. The 122 catalog styles, image import, personalization and print exports work without ComfyUI.
+The optional bridge connects the designer to **your local ComfyUI**. It uses standard local checkpoint nodes and contains no cloud API integration. The 138 catalog styles, image import, personalization and print exports work without ComfyUI.
 
 ## Start locally
 

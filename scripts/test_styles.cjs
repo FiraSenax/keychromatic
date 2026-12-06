@@ -9,7 +9,7 @@ const {resolveSharp}=require('./render.cjs');
 
 async function main(){
  const catalog=listStyles(),ids=catalog.map(s=>s.id),sharp=resolveSharp();
- assert.equal(catalog.length,122,'Public catalog promises exactly 122 styles.');
+ assert.equal(catalog.length,138,'Public catalog promises exactly 138 styles.');
  assert.equal(new Set(ids).size,catalog.length,'Style ids must be unique.');
  const structures=new Map(),rasters=new Set();
  for(const style of catalog){
@@ -43,7 +43,7 @@ async function main(){
  const gallery=gallerySvg();
  for(const id of ids)assert.ok(gallery.includes(`>${id}</text>`),`${id}: missing gallery card`);
  const galleryMeta=await sharp(Buffer.from(gallery)).metadata();
- assert.equal(galleryMeta.width,1440);assert.ok(galleryMeta.height>3000,'All 122 cards must fit on the gallery.');
+ assert.equal(galleryMeta.width,1440);assert.ok(galleryMeta.height>3000,'All 138 cards must fit on the gallery.');
  console.log(`PASS: ${catalog.length} distinct original recipes; deterministic SVG, valid opaque rasters, complete gallery.`);
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

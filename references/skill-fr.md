@@ -29,3 +29,15 @@ node scripts/studio-project.mjs --lang fr --config "$JOB/settings.json" --out "$
 Ajoute `--art "$JOB/image.png"` pour ton illustration et `--lettering "$JOB/nom.png" --lettering-text "Éloïse"` pour le lettrage. Charge le JSON avec **Ouvrir**. Vérifie l’aperçu avec les découpes et joins-le au projet. Si tu ne peux pas exécuter de fichiers, fournis les images disponibles comme brouillons à vérifier, à importer avec **Votre image** et **Importer un lettrage**.
 
 Utilise le **Gabarit** à taille réelle (32 × 17 mm). Vérifie le contour et le trou de l’anneau sur la clé physique, ainsi que toutes les zones fonctionnelles au recto. Le projet reste un brouillon jusqu’à cette vérification. Consulte les [outils](skill-tools.md) pour les commandes, les couches et la validation. Évite de prescrire des réglages de machine.
+
+## Calques et autocollants
+
+Choisissez **Disposer** pour placer le motif, le lettrage et le symbole séparément. Faites glisser un calque ou utilisez la poignée pour le faire pivoter et le redimensionner. Les champs acceptent les mm, les pourcentages et les degrés. La **Galerie de symboles** contient 43 dessins. Au changement de procédé, une gravure encore intacte suit le motif UV. Le studio conserve les choix manuels pour chaque procédé pendant la session.
+
+En mode UV, **Autocollant** fournit le visuel et les tracés de découpe du profil sélectionné. Le SVG contient les calques Print et Cut. Masquez Cut à l’impression. Dans le ZIP, imprimez le PNG et utilisez cut.svg pour la découpe. Le format est de 32 × 17 mm sans fond perdu. Testez un échantillon. **Comparer la photo** affiche votre photo à côté de la maquette et l’efface à la fermeture. Une photo ne valide pas l’ajustement.
+
+Conservez `placement` et `mark` de la demande. Utilisez `--mark` pour importer un symbole personnel. Avec Chrome ou Playwright Chromium et playwright-core, la commande suivante crée un aperçu du premier nom du projet JSON. Sans navigateur, ouvrez le JSON dans le studio ou livrez le projet pour contrôle visuel.
+
+```sh
+node scripts/studio-preview.mjs --lang fr --project "$JOB/Brouillon.json" --out "$JOB/preview.png"
+```

@@ -1,3 +1,4 @@
+import {checkWorkbench} from './browser-workbench.mjs';
 import os from 'node:os';
 import {mkdtemp,rm} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
@@ -52,9 +53,10 @@ try {
     assert.equal(await file.failure(), null);
     return await file.path();
   };
+  await checkWorkbench(page,url);
   await page.goto(url);
   await page.locator('#key-preview').waitFor();
-  assert.equal(await page.locator('.style-card').count(), 122);
+  assert.equal(await page.locator('.style-card').count(), 138);
   assert.equal(await page.locator('#geometry-select').inputValue(), 'scan-v2');
   assert(await page.locator('#export-zip').isDisabled());
   await checkLanguages(page,url);
@@ -81,7 +83,7 @@ try {
   await page.locator('[data-style="atelier-biss"]').click();
   await page.locator('#name-input').fill('Lia');
   await page.locator('[data-mode=laser]').click();
-  assert.equal(await page.locator('.style-card').count(),28);
+  assert.equal(await page.locator('.style-card').count(),44);
   assert.equal(await page.locator('.style-card:not([data-style^="druck-"])').count(),0);
   for(const field of ['uv-controls','text-color','laser-dither','laser-threshold'])assert(await page.locator('#'+field).isHidden(),field);
   await page.locator('[data-style="druck-fang"]').click();
@@ -142,7 +144,7 @@ try {
   await page.locator('[data-category="all"]').click();
   console.log('PASS: Masked catalog cards, process isolation, protected white engraving, exact PNG lettering and Codex brief.');
   const qa = await page.evaluate(async () => (await import('./web/render-core.js')).runBrowserSelfTest());
-  assert(qa.passed && qa.styles === 122);
+  assert(qa.passed && qa.styles === 138);
   console.log('PASS: ' + qa.checks.join(', '));
   await page.locator('#style-search').fill('Urban Hunt');
   await page.locator('[data-style="urban-hunt"]').click();
@@ -202,7 +204,17 @@ try {
     await p.locator('#close-codex').click();
     await p.locator('[data-mode=laser]').click();
     await p.locator('#key-preview:not(.updating)').waitFor();
-    assert.equal(await p.locator('.style-card').count(),28);
+    assert.equal(await p.locator('.style-card').count(),44);
+    await p.locator('#open-arrange').click();
+    await p.locator('[data-target=mark]').click();await p.selectOption('#mark-library','druck-drache');
+    await p.locator('#place-rotation').fill('-22');
+    await p.locator('#key-preview:not(.updating)').waitFor();
+    assert(await p.locator('#open-sticker').isHidden());
+    await p.locator('[data-mode=uv]').click();
+    await p.locator('#fit-confirmed').check();await p.locator('#open-sticker').click();
+    assert(await p.locator('#sticker-svg').isEnabled());
+    const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#sticker-svg').click()]);
+    assert((await readFile(await d.path(),'utf8')).includes('id="ring"'));
     console.log('PASS: Offline HTML, language detection, illustration and laser mode in Chrome.');
   }finally{
     await portable.close();

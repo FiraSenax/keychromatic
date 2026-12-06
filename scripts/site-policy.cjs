@@ -17,6 +17,8 @@ const files = Object.freeze([
   'web/guide.js',
   'web/brush.js',
   'web/app.js',
+  'web/composition.js',
+  'web/workbench.js',
   'web/catalog.json',
   'web/export-utils.js',
   'web/geometry.json',

@@ -29,3 +29,15 @@ node scripts/studio-project.mjs --lang de --config "$JOB/settings.json" --out "$
 Ergänze für ein eigenes Bild `--art "$JOB/bild.png"` und für ein Wortbild `--lettering "$JOB/wort.png" --lettering-text "Jörg"`. Öffne die JSON-Datei im Studio über **Öffnen**. Prüfe die maskierte Vorschau und liefere sie mit dem Projekt. Ohne Dateiausführung liefere verfügbare Rohbilder als ungeprüfte Entwürfe für **Eigenes Motiv** und **Eigenen Schriftzug laden**.
 
 Für die Passprobe verwende **Passschablone** in Originalgröße (32 × 17 mm). Prüfe Außenkontur und Ringloch am echten Key sowie vorn alle Funktionsflächen. Bis dahin bleibt die Ausgabe ein Entwurf. Für Befehle, Schichten und Freigaben siehe [Werkzeuge](skill-tools.md). Gib keine Maschinenparameter vor.
+
+## Ebenen und Sticker
+
+Wähle **Anordnen**, um Motiv, Schrift und Symbol getrennt zu bewegen. Ziehe eine Ebene oder drehe und skaliere sie am Eckgriff. Die Zahlenfelder erlauben Eingaben in mm, Prozent und Grad. **Symbolgalerie** enthält 43 Zeichnungen. Bei einem Verfahrenswechsel folgt eine unbearbeitete Gravur dem UV-Motiv. Manuell gewählte Vorlagen bleiben pro Verfahren in der Sitzung erhalten.
+
+Unter **Sticker** gibt es im UV-Modus Druckbilder und Schnittpfade für das aktuelle Profil. Die SVG enthält Print und Cut. Blende Cut beim Drucken aus. Wähle im ZIP die PNG zum Drucken und cut.svg zum Schneiden. Das Format ist 32 × 17 mm ohne Beschnitt. Prüfe zuerst ein Muster. **Fotovergleich** legt dein eigenes Foto neben den Entwurf und verwirft es beim Schließen. Ein Foto bestätigt keine Passung.
+
+Übernimm `placement` und `mark` aus dem Auftrag. Eine eigene Grafik kannst du mit `--mark` laden. Für eine gekennzeichnete Vorschau des ersten Namens aus der fertigen JSON nutze bei verfügbarem Chrome oder Playwright Chromium und playwright-core den folgenden Befehl. Ohne Browser öffne die JSON im Studio oder übergib das Projekt zur Sichtprüfung.
+
+```sh
+node scripts/studio-preview.mjs --lang de --project "$JOB/Entwurf.json" --out "$JOB/preview.png"
+```

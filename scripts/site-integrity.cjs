@@ -48,8 +48,8 @@ function verify(root, dir, repository = process.env.GITHUB_REPOSITORY) {
   }
   assert(readRegular(dir, 'web/geometry.json').equals(readRegular(root, 'assets/geometry.json')));
   const catalog = JSON.parse(readRegular(dir, 'web/catalog.json'));
-  assert.equal(catalog.styles.length, 122);
-  assert.equal(catalog.styles.filter(s=>s.laserBody).length,28);
+  assert.equal(catalog.styles.length, 138);
+  assert.equal(catalog.styles.filter(s=>s.laserBody).length,44);
   const { plates }=require('../assets/illustrations.json');
   assert.equal(plates.length,44);
   assert.deepEqual(plates.map(p=>p.id).sort(),catalog.styles.filter(s=>s.plate).map(s=>s.plate).sort());

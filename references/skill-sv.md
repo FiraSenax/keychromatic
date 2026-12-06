@@ -29,3 +29,15 @@ node scripts/studio-project.mjs --lang sv --config "$JOB/settings.json" --out "$
 Lägg till `--art "$JOB/bild.png"` för ett eget motiv och `--lettering "$JOB/namn.png" --lettering-text "Åsa"` för en textbild. Läs in JSON-filen via **Öppna**. Kontrollera förhandsvisningen med utsparningar och skicka den med projektet. Om du inte kan köra filer, leverera tillgängliga bilder som okontrollerade utkast för **Eget motiv** och **Läs in egen textbild**.
 
 Använd **Passningsmall** i verklig storlek (32 × 17 mm). Kontrollera ytterkant och ringhål mot den fysiska nyckeln, samt alla funktionsytor på framsidan. Projektet är ett utkast tills passformen har kontrollerats. Se [verktyg](skill-tools.md) för kommandon, lager och bekräftelser. Ange inga maskininställningar.
+
+## Lager och dekaler
+
+Välj **Placera** för att flytta motiv, text och symbol var för sig. Dra i ett lager eller använd hörnhandtaget för att rotera och skala det. Ange exakta värden i mm, procent och grader. **Symbolgalleri** innehåller 43 teckningar. När du byter metod följer en orörd gravyr UV-motivet. Studion behåller manuella val för varje metod under sessionen.
+
+I UV-läget ger **Dekal** tryckbild och skärbanor för den valda profilen. SVG-filen har lagren Print och Cut. Dölj Cut vid utskrift. Använd PNG-filen i ZIP för utskrift och cut.svg för skärning. Formatet är 32 × 17 mm utan utfall. Prova på ett prov först. **Jämför foto** visar ditt foto bredvid utkastet och tar bort det när fönstret stängs. Ett foto bekräftar inte passformen.
+
+Behåll `placement` och `mark` från uppdraget. Använd `--mark` för att läsa in en egen symbol. Med Chrome eller Playwright Chromium och playwright-core skapar följande kommando en förhandsvisning av det första namnet i JSON-projektet. Utan webbläsare kan du öppna JSON-filen i studion eller lämna projektet för visuell granskning.
+
+```sh
+node scripts/studio-preview.mjs --lang sv --project "$JOB/Utkast.json" --out "$JOB/preview.png"
+```

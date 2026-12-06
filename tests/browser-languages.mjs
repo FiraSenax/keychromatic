@@ -80,7 +80,7 @@ export async function checkLanguages(page,url){
     });
     assert.deepEqual(untranslated,[],lang);
     await page.locator('[data-mode=laser]').click();await ready();
-    assert.equal(await page.locator('.style-card').count(),28);
+    assert.equal(await page.locator('.style-card').count(),44);
     assert(await at('uv-controls').isHidden());
     const laserTitle=await page.evaluate(async()=>(await import('./web/i18n.js')).t('Laserpaket laden'));
     assert.equal((await at('export-zip').innerText()).trim(),laserTitle);

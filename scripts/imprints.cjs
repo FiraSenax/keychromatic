@@ -34,10 +34,30 @@ const fish=p('M-3.82 -1.47 L-1.72 -.38 Q.29 -2.63 3.72 -.05 Q1.85 2.72 -1.68 .43
 const fan=repeat(9,i=>tr(0,1.8,1,line('M0 -.84V-3.71',.37),i*19-76));
 const crystal=line('M0 2.1L-3.48 -.72l1.36 -1.09h4.24L3.48 -.72Z M-3.36 -.68H3.31 M0 1.97L-1.26 -.7l1.1 -1.09 M0 1.97L1.26 -.7 0 -1.79',.33);
 const arc=repeat(4,i=>line('M'+(-.53-i*.89)+' 1.56a'+(.53+i*.89)+' '+(.53+i*.89)+' 0 0 1 '+(1.06+i*1.78)+' 0'));
+// Second set of individually drawn emblems. Keep the recognisable feature
+// inside the same space above the ring as the first edition.
+const hibiscus=repeat(5,i=>tr(0,0,1,p('M0 -.22 C-1.28 -1.06 -1.02 -2.42 -.25 -2.04 C.6 -2.72 1.12 -1.59 .15 -.4Z'),i*72))+line('M.19 -.04 Q1.7 -.31 2.86 -1.15',.34)+c(3,-1.31,.36)+c(2.51,-1.68,.23)+c(3.35,-.81,.24);
+const rose=p('M-2.31 -.44 L-1.52 -1.79 -.35 -1.67 .37 -2.16 1.83 -1.63 1.97 -.73 2.47 -.36 1.9 1.41 .42 2.14 -1.17 1.85 -2.16 .77Z M-1.59 -.59 L-.63 -1.2 .76 -1.12 1.45 -.18 .6 .93 -.68 .75 -.92 -.26 -.25 -.69 .46 -.42 .13 .01 -.36 -.03 -.17 .39 .51 .37 .85 -.24 .53 -.62 -.53 -.86 -1.13 -.39 -1.09 .64Z')+p('M-2.16 .85l-1.7 -.82q.3 1.42 1.98 1.62Z M1.98 .92l1.76 -1.16q-.11 1.71 -2.12 1.93Z');
+const plume=tr(.3,-.22,1,p('M-1.92 1.08 Q-2.24 -.8 -.49 -1.73 Q1.46 -2.24 3.57 -1.92 Q3.01 .01 .85 1.03 Q-.88 1.71 -1.92 1.08Z M-.89 .38 Q-.99 -.64 1.71 -1.16 Q1.03 .63 -.89 .38Z')+c(.1,-.17,.28))+line('M-3.51 2.04L-.98 .45',.32);
+const jelly=p('M-2.63 .03 Q-2.16 -2.64 .08 -2.16 Q1.94 -2.35 2.63 .03 Q1.57 .36 .88 .01 Q0 .53 -.64 .06 Q-1.43 .39 -2.63 .03Z M-1.8 -.52 Q-1.47 -1.69 -.73 -1.59 Q-1.3 -1.19 -1.4 -.51Z')+line('M-1.5 .42q.28 .62 -.58 1.37 M-.56 .42q-.51 1.3 .32 1.76 M.49 .48q.83 .61 .3 1.51 M1.45 .39q-.1 .86 .98 1.27',.4);
+const hum=p('M-2.97 2.24 L-1.02 .58 Q-1.9 -.14 -3.47 -2.2 Q-1.02 -1.77 .27 -.22 Q.52 -1.6 1.79 -.74 L3.86 -.46 1.78 -.32 Q1.11 .02 .67 .82 Q-.25 1.73 -1.04 1.36Z M1.06 -.67 a.19 .19 0 1 0 .38 0 a.19 .19 0 1 0 -.38 0Z');
+const coral=line('M0 2.06V-1.94 M-.13 1.41Q-2.11 1.21 -2.04 -1.31 M-2.01 .16Q-3.23 .09 -3.34 -.76 M-1.98 -.33l.87 -.72 M.08 .58Q2.09 .16 2.51 -1.62 M1.49 .05l-.24 -1.49 M2.05 -.31q1.19 .1 1.56 -.57 M.11 1.53Q2.3 1.79 3.14 .82',.48);
+const guitar=tr(0,0,1,p('M-2.34 -1.13Q-1.65 -1.31 -.63 -1.15 Q-1.18 -.55 -.66 -.25L2.46 -.26l.38 -.25 .9 .2 -.09 .49 -.89 .14 -.26 -.18 -3.11 .14Q-.92 .87 -.45 1.21L-1.81 .91Q-3.61 2.04 -3.63 .25Q-3.65 -.72 -2.34 -1.13Z M-2.32 -.25l.3 -.04 .03 .86 -.35 .06Z'),-20);
+const city=p('M-3.78 1.99V-.32h1.36v.71h.62V-1.37l1.24 -.76v2.6H0v-1.61h1.34v1.98h.49V-.57h1.63v2.56Z M-1.37 -.51h.38v.46h-.38Z M.43 -.54h.41v.43H.43Z M2.26 .32h.65v.35h-.65Z');
+const coupe=p('M-3.63 .94l-.22 -1.06 1.7 -.22 1.58 -1.24h1.72l1.11 1.18 1.28 .27 .31 1.05h-.63a.97 .97 0 0 0 -1.93 0h-2.45a.97 .97 0 0 0 -1.94 0Z M-1.13 -.46l.83 -.73H.89l.59 .73Z')+c(-2.16,1,.64)+c(2.25,1,.64);
+const drape=repeat(3,i=>tr(0,-1.26+i*1.25,1,p('M-3.67 .51C-.79 1.19 -1.51 -1.74 3.61 -.43C.03 -1.08 -.06 2.03 -3.67 .51Z')));
+const lace=repeat(3,i=>tr(i*2.51-2.53,0,i===1?1:.72,p('M0 -1.81q.57 .87 1.42 1.81Q.6 .72 0 1.77q-.49 -.8 -1.46 -1.77Z M0 -.71l.52 .71 -.52 .67 -.51 -.67Z')))+c(-1.56,-1.59,.24)+c(1.48,1.65,.24);
+const pumpkin=p('M0 -1.04 C-3.91 -2.58 -3.35 2.69 -.61 2.01 Q0 2.36 .54 2 C3.31 2.61 3.74 -2.53 .22 -1.09Z M-1.69 -.51l1.13 .51 -1.1 .28Z M1.63 -.52l-1.18 .51 1.13 .26Z M-1.66 .67l.98 .27 .35 -.26 .41 .41 1.37 -.45 Q0 2.18 -1.66 .67Z')+line('M-.04 -1.44q-.06 -.56 .61 -.73');
+const spirit=p('M-3.09 1.93Q-1.94 .89 -1.75 -.53Q-1.67 -2.36 .36 -2.14Q2.31 -2.09 2.34 -.4V1.94l-1.07 -.59 -1.02 .8 -.93 -.64Z M-.54 -.56a.35 .46 0 1 0 .7 0a.35 .46 0 1 0 -.7 0Z M.83 -.61a.35 .46 0 1 0 .7 0a.35 .46 0 1 0 -.7 0Z');
+const wyrm=p('M-3.65 2.18l1.19 -1.34 -1.03 .21 1.24 -1.13 -1.06 -.27 1.72 -.59 -.9 -1.2 2.06 .79 .66 -.67 1.21 1.34 2.32 .57 -.34 1.08 -1.25 -.37 -.31 .55 -.86 -.74 -1.72 .26 -.59 1.49Z M-.27 -.74l.85 .37 -.66 .27Z');
+const trace=line('M-3.37 1.71l1.54 -1.59h2.67l1.3 -1.2 M-3.22 -.02l1.21 -1.2h.95 M-.75 1.51h2.04l1.18 -1.11',.46)+ring(2.55,-1.39,.52,.38)+ring(3.03,.08,.53,.38)+c(-.67,-1.19,.4);
+const dawn=p('M-1.49 .63a1.5 1.5 0 0 1 3 0Z')+repeat(7,i=>tr(0,.61,1,line('M0 -2v-.63',.35),i*27-81))+line('M-3.37 1.02H3.37 M-1.26 1.82h2.55');
 const catalog=[
  ['flug','Nachtschwarm',bat,'Vampir & Goth','swarm'],['fang','Fangpaar',fang,'Vampir & Goth','drip'],['rabe','Kolk',raven,'Vampir & Goth','thorn'],['mond','Sichelmond',moon,'Vampir & Goth','sky'],['tropfen','Roter Tropfen',drop,'Vampir & Goth','drip'],['dorn','Dornranke',thorn,'Vampir & Goth','thorn'],['falter','Nachtfalter',moth,'Vampir & Goth','sky'],['auge','Katzenblick',eye,'Vampir & Goth','deco'],
  ['schadel','Totenkopf',skull,'Metal','thorn'],['kette','Kettenzug',chain,'Metal','chain'],['blitz','Hochspannung',bolt,'Metal','speed'],['flamme','Glut',fire,'Metal','fire'],['puls','Verzerrung',pulse,'Metal','beat'],['drums','Bassdrums',drum,'Metal','beat'],['vinyl','Rillen',vinyl,'Nachtleben','deco'],
- ['blute','Marguerite',bloom,'Florales','leaf'],['stiel','Olivenzweig',stem,'Florales','leaf'],['lotus','Lotussiegel',lotus,'Florales','deco'],['grat','Felsgrat',mountain,'Fernweh','ridge'],['welle','Wellenkamm',wave,'Fernweh','tide'],['planet','Saturn',planet,'Kosmos','sky'],['wald','Tannenhain',forest,'Fernweh','ridge'],['fuchs','Rotfuchs',fox,'Fauna','ridge'],['fisch','Silberfisch',fish,'Fauna','tide'],['facher','Fächer',fan,'Grafik','deco'],['kristall','Facetten',crystal,'Grafik','deco'],['bogen','Torbogen',arc,'Grafik','tide'],['pur','Nur Schrift','','Grafik','none']
+ ['blute','Marguerite',bloom,'Florales','leaf'],['stiel','Olivenzweig',stem,'Florales','leaf'],['lotus','Lotussiegel',lotus,'Florales','deco'],['grat','Felsgrat',mountain,'Fernweh','ridge'],['welle','Wellenkamm',wave,'Fernweh','tide'],['planet','Saturn',planet,'Kosmos','sky'],['wald','Tannenhain',forest,'Fernweh','ridge'],['fuchs','Rotfuchs',fox,'Fauna','ridge'],['fisch','Silberfisch',fish,'Fauna','tide'],['facher','Fächer',fan,'Grafik','deco'],['kristall','Facetten',crystal,'Grafik','deco'],['bogen','Torbogen',arc,'Grafik','tide'],
+ ['hibiskus','Hibiskussiegel',hibiscus,'Florales','leaf'],['rose','Samtrose',rose,'Vampir & Goth','thorn'],['feder','Pfauenfeder',plume,'Fauna','deco'],['qualle','Schirmqualle',jelly,'Fauna','tide'],['kolibri','Kolibriflug',hum,'Fauna','leaf'],['koralle','Korallenzweig',coral,'Fauna','tide'],['gitarre','Stahlsaiten',guitar,'Metal','beat'],['stadt','Stadtsilhouette',city,'Nachtleben','speed'],['coupe','Nachtfahrt',coupe,'Nachtleben','speed'],['seide','Seidenfalten',drape,'Materialien','tide'],['spitze','Klöppelspitze',lace,'Vampir & Goth','deco'],['kuerbis','Kürbisgrinsen',pumpkin,'Halloween','thorn'],['geist','Spuk',spirit,'Halloween','sky'],['drache','Lindwurm',wyrm,'Fantasy','ridge'],['leitung','Leiterbahn',trace,'Digital','speed'],['sonne','Taganbruch',dawn,'Fernweh','ridge'],
+ ['pur','Nur Schrift','','Grafik','none']
 ];
 function border(kind){
  switch(kind){
@@ -61,4 +81,5 @@ function imprint(id,laser){
  const bg=laser?'#ffffff':'#211825', color=laser?'#000000':({'Metal':'#f8b79c','Vampir & Goth':'#ff8389','Florales':'#eedc98','Fernweh':'#98e2cf'}[category]||'#bea4eb');
  return '<rect width="32" height="17" fill="'+bg+'"/><g color="'+color+'" fill="'+color+'">'+tr(4.28,2.7,.96,symbol)+border(kind)+'</g>';
 }
-module.exports={catalog,imprint};
+const emblem=id=>catalog.find(item=>item[0]===id)?.[2] || "";
+module.exports={catalog,imprint,emblem};

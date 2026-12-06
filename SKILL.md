@@ -1,6 +1,6 @@
 ---
 name: keytatou
-description: "YubiKey 5C NFC & Bio · KeyTatou Studio. Motive mit Namen für UV-Druck oder Lasergravur gestalten. Design personalised artwork and lettering for UV printing or laser engraving. Créer des motifs nominatifs pour impression UV ou gravure laser. Formge personliga motiv för UV-tryck eller lasergravyr. Diseñar motivos con nombre para impresión UV o grabado láser."
+description: "YubiKey 5C NFC & Bio · KeyTatou Studio. Motive mit Namen für UV-Druck, Sticker oder Lasergravur gestalten. Design personalised artwork and lettering for UV printing, stickers or laser engraving. Créer des motifs nominatifs pour impression UV, autocollants ou gravure laser. Formge personliga motiv för UV-tryck, dekaler eller lasergravyr. Diseñar motivos con nombre para impresión UV, pegatinas o grabado láser."
 ---
 
 # KeyTatou Studio
@@ -20,6 +20,10 @@ For a bare invocation or the multilingual starter with no prior language or desi
 ## Choose the image tool
 
 Use this same skill in ChatGPT, Codex, Claude or Claude Code. A skill supplies instructions and project tools. Check which tools are actually available in this conversation before offering a new illustration. Follow [image tools and handoff](references/image-tools.md) for bespoke images, edits, special lettering, or a request to use a particular model. Prefer the current host's capable image generator. Image understanding alone supports reference analysis. If generation is unavailable, offer a usable catalog draft and a copyable image prompt. Never describe a catalog plate, hand-drawn graphic or prompt as a new model output.
+
+## Compose and review
+
+For layout changes, independent symbols, stickers or a photo comparison, follow the selected language guide and [composition settings](references/skill-tools.md#composition). Preserve exact placements from a Studio brief. Use the paired engraving ID from the catalog when adapting a colour design. Generate any proof of a composed project from the saved JSON using `scripts/studio-preview.mjs` or the Studio preview. If that is unavailable, describe which checks remain open. A user photo is private and never certifies the profile. Keep ring, contact, sensor and LED exclusions fixed.
 
 ## Reference files
 

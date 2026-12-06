@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
 if (args.some(arg => arg !== '--site')) throw new Error('Usage: node scripts/build_web.cjs [--site]');
 const styles = listStyles();
-if (styles.length !== 122 || new Set(styles.map(s => s.id)).size !== 122) throw new Error('Expected exactly 122 unique styles.');
+if (styles.length !== 138 || new Set(styles.map(s => s.id)).size !== 138) throw new Error('Expected exactly 138 unique styles.');
 const geometryBytes = fs.readFileSync(path.join(root, 'assets/geometry.json'));
 const geometry = JSON.parse(geometryBytes);
 if (geometry.panel.width !== 32 || geometry.panel.height !== 17) throw new Error('Unexpected print profile dimensions.');

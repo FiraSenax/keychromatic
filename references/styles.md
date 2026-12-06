@@ -1,6 +1,6 @@
 # Original style catalog
 
-List all 122 choices with `node scripts/styles.cjs --list`. The 44 generated illustrations live under `atelier-*`. Start with `atelier-biss`, `atelier-graefin` or `atelier-nachtflug` for a vampire theme, `atelier-chrom` or `atelier-kette` for metal, and `atelier-hibiskus` for floral lettering. The 28 `druck-*` drawings support laser with `--ink`. See [the masked gallery](../docs/style-gallery.svg). The table below indexes the retained classic IDs.
+List all 138 choices with `node scripts/styles.cjs --list`. The 44 generated illustrations live under `atelier-*`. Start with `atelier-biss`, `atelier-graefin` or `atelier-nachtflug` for a vampire theme, `atelier-chrom` or `atelier-kette` for metal, and `atelier-hibiskus` for floral lettering. The 44 `druck-*` drawings support laser with `--ink`. See [the masked gallery](../docs/style-gallery.svg). The table below indexes the retained classic IDs.
 
 ## Interpret a requested mood
 

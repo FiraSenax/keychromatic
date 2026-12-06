@@ -38,4 +38,4 @@ for (const [tag,clause] of Object.entries(requests)){
   assert.deepEqual(settings.names,cfg.names);assert.equal(settings.styleId,cfg.styleId);
   assert(!/\{\d+\}/.test(prompt));
 }
-console.log('PASS: Five full dictionaries, 122 translated titles, locale negotiation, Unicode brush glyphs and unchanged project values.');
+console.log('PASS: Five full dictionaries, 138 translated titles, locale negotiation, Unicode brush glyphs and unchanged project values.');

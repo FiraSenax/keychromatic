@@ -1,6 +1,6 @@
 // Catalog additions. Only checked-in names from the reviewed inventory can
 // resolve files, and the original compressed bytes stay out of the index.
-const {catalog:imprints,imprint}=require('./imprints.cjs');
+const {catalog:imprints,imprint,emblem}=require('./imprints.cjs');
 const {plates, prompt, placement}=require('../assets/illustrations.json');
 const thumbnails=require('../assets/thumbnails.json');
 const fs=require('node:fs');
@@ -30,7 +30,7 @@ function artwork(style,width,height,options){
  }else{
   const sized=mono=>'<g transform="scale('+(width/32)+' '+(height/17)+')">'+imprint(ink,mono)+'</g>';
   out.body=sized(laser);
-  if(options.browser)out.laserBody=sized(true);
+  if(options.browser){out.laserBody=sized(true);out.emblem=emblem(ink);}
  }
  return out;
 }
