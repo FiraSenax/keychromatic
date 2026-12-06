@@ -409,18 +409,56 @@ async function generateAi() {
   } finally { ai.generating = false; ai.controller = null; syncAiState(); }
 }
 
-export function makeBrief(config, style, direction=''){
+const artMedium=laser=>laser?t('Zeichne eine schwarze Silhouette auf Weiß. Nutze kräftige Formen und halte die Schriftzone frei.'):t('Male eine randfüllende Illustration mit ruhiger Schriftzone. Ohne Text im Hintergrund.');
+const ringPrompt=profile=>t('Format 32 × 17 mm. Lochmitte links bei ({0} / 8,5) mm, Radius 3 mm. Halte Gesichter und Details von Loch und Schrift frei. Male kein Loch ins Bild.',localNumber(profile.hole.x));
+const omissions=()=>t('Keine religiösen Motive, Marken oder Geräteabbildung.');
+
+function wordmarkLabel(config){
+  if(config.mode!=='uv') return '';
+  const labels=expandLabels(config);
+  return labels.length===1 && labels[0].displayText.trim() ? labels[0].displayText : '';
+}
+
+export function makeWordmarkBrief(config, direction=''){
+  const text=wordmarkLabel(config);
+  if(!text) throw new Error(t('Der Schriftzug braucht eine einzige, exakt passende Beschriftung.'));
+  return [direction.trim(),t('Erzeuge nur den exakten Schriftzug „{0}“ in Weiß als PNG mit echtem Alphakanal. Erhalte alle Akzente, Großbuchstaben und Abstände. Lass rundum etwas Platz. Ohne Hintergrund, Schatten, Motiv oder weitere Zeichen.',text)].filter(Boolean).join('\n\n');
+}
+
+export function makeImageBrief(config, style, direction=''){
+  const profile=profileFor(config);
+  const front=config.side==='front';
+  const field=profile.textZone;
+  return [
+    t('Erzeuge ein einzelnes Bild im Querformat 32∶17. Wähle das nächste breite Format mit Beschnittreserve. Das Motiv muss bei 32 mm Breite erkennbar bleiben.'),
+    direction.trim()||t('Entwirf eine eigenständige Variante von „{0}“.',t(style.label)),
+    artMedium(config.mode==='laser'),
+    ringPrompt(profile),
+    t('Koordinaten ab links oben. In den linken 25 % liegen wichtige Details ganz oben oder ganz unten, außerhalb der mittleren 40 % der Höhe.'),
+    front?t('Halte den Bereich um (17,8 / 8,5) mm mit Radius {0} mm und den senkrechten Streifen bei x = {1} mm (Breite {2} mm) frei von wichtigen Details.',localNumber(profile.contact.radius),localNumber(field.centerX),localNumber(field.maxHeight)):t('Halte die Mitte rechts für einen späteren Schriftzug ruhig (x 27–96 %, y 32–68 %).'),
+    front && profile.extraExclusions.length ? t('Reserviere auch x 27–31,5 mm bei y 7–10 mm für die LEDs.') : '',
+    omissions(),
+    t('Nur die flache Bilddatei. Ohne Schrift, Zahlen, Rahmen, Schablone oder sichtbare Aussparungen.')
+  ].filter(Boolean).join('\n\n');
+}
+
+export function makeBrief(config, style, direction='', target='codex'){
+  if(target==='image')return makeImageBrief(config, style, direction);
+  if(!['codex','claude','claude-code'].includes(target))throw new Error('Unknown brief target');
+  const invocation=target==='codex'?t('Nutze $keytatou. Antworte auf Deutsch und nutze die integrierte Bilderzeugung, falls verfügbar.'):
+    (target==='claude-code'?'/keytatou':t('Nutze den Skill KeyTatou.'))+' '+t('Antworte auf Deutsch.');
   const laser=config.mode==='laser',profile=profileFor(config),labels=expandLabels(config);
   // Omit images and confirmations. Only text visible in the dialog is copied.
   const {model,geometryProfile,side,mode,styleId,names,numbering,fontFamily}=config;
   const params={replyLanguage:currentLanguage(),model,geometryProfile,side,mode,styleId:laser&&!style.ink?'druck-pur':styleId,names,numbering,fontFamily,...(laser?{laser:config.laser}:{textColor:config.textColor,layers:config.layers})};
   return [
-    t('Nutze $keytatou. Antworte auf Deutsch und nutze die integrierte Bilderzeugung, falls verfügbar.'),
+    invocation,
+    t('Prüfe, ob du Bilder erzeugen kannst. Ohne Generator liefere einen Katalogentwurf und einen kopierbaren Bildauftrag. Teile meine Daten nur mit einem von mir gewählten Dienst.'),
     direction.trim()||t('Entwirf eine eigenständige Variante von „{0}“.',t(style.label)),
-    laser?t('Zeichne eine schwarze Silhouette auf Weiß. Nutze kräftige Formen und halte die Schriftzone frei.'):t('Male eine randfüllende Illustration mit ruhiger Schriftzone. Ohne Text im Hintergrund.'),
-    t('Format 32 × 17 mm. Lochmitte links bei ({0} / 8,5) mm, Radius 3 mm. Halte Gesichter und Details von Loch und Schrift frei. Male kein Loch ins Bild.',localNumber(profile.hole.x)),
+    artMedium(laser),
+    ringPrompt(profile),
     side==='front'?t('Halte den Kontakt vorn bei (17,8 / 8,5) mm mit Radius {0} mm frei. Setze die Schrift in die vertikale Zone.',profile.contact.radius)+(model==='bio'?' '+t('Halte auch das LED-Fenster frei.'):''):t('Setze die Schrift rechts vom Ringloch.'),
-    t('Keine religiösen Motive, Marken oder Geräteabbildung.'),
+    omissions(),
     t('Beschriftungen exakt übernehmen.')+' '+(numbering.enabled?t('Nur die angegebene Nummernfolge.'):t('Keine Nummer hinzufügen.')),
     labels.length===1&&labels[0].displayText?t('Gestalte besondere Schriftzüge separat als transparentes PNG. Prüfe jeden Buchstaben und binde die Maske an genau dieses Label.'):t('Verwende für Serien editierbare Schriftkonturen. Leere Namen bleiben leer.'),
     t('Liefere ein Studio-Projekt mit scripts/studio-project.mjs und eine maskierte Vorschau. Die Passprüfung bleibt offen. Ohne Dateiausführung liefere die Bilder einzeln als ungeprüfte Entwürfe.'),
@@ -429,20 +467,36 @@ export function makeBrief(config, style, direction=''){
 }
 function refreshBrief(){
   try{
-    $('brief-text').value=makeBrief(normalizeConfig(state),currentStyle(),$('brief-idea').value);
+    const config=normalizeConfig(state), target=$('brief-target').value;
+    const image=target==='image', hasWord=image&&!!wordmarkLabel(config);
+    const select=$('brief-layer');
+    $('layer-field').hidden=!hasWord;
+    select.disabled=!hasWord;
+    if(!hasWord)select.value='art';
+    const word=hasWord && select.value==='word';
+    $('target-help').textContent=image?(word?t('Für ein Bildwerkzeug mit transparentem PNG als Ausgabe. Prüfe die Schreibweise auf dunklem Grund.'):t('Für GPT Image, Gemini mit Bilderzeugung oder dein bevorzugtes Bildwerkzeug. Du brauchst dafür keinen Skill.')):
+      target==='codex'?t('Der Skill nutzt das Bildwerkzeug deines Chats, sofern verfügbar.'):t('Claude kann Referenzen beurteilen und Katalogentwürfe erstellen. Für neue Illustrationen braucht Claude einen Bildgenerator.');
+    $('brief-privacy').textContent=image?(word?t('Dieser Auftrag enthält deine vollständige Beschriftung und deinen Freitext. Du entscheidest, wo du beides einfügst.'):t('Nur deine Idee und die Bildvorgaben werden kopiert. Namen aus den Einstellungen bleiben im Studio. Prüfe deinen Freitext vor dem Teilen.')):
+      t('Der Auftrag enthält Namen und Profil. Bilder kannst du im Chat separat anhängen. Erst beim Absenden im Chat teilst du diese Inhalte.');
+    $('skill-handoff').hidden=image;
+    $('image-handoff').hidden=!image;
+    $('image-handoff').textContent=word?t('Füge den Auftrag in dein Bildwerkzeug ein und speichere das transparente PNG. Wähle hier „Eigenen Schriftzug laden“.'):t('Füge den Auftrag in dein Bildwerkzeug ein. Speichere das Bild und lade es über „Eigenes Motiv“. Prüfe die Platzierung an den Aussparungen.');
+    const direction=$('brief-idea').value;
+    $('brief-text').value=word?makeWordmarkBrief(config,direction):makeBrief(config,currentStyle(),direction,target);
     $('brief-copy').disabled=false;$('brief-status').textContent='';
   }catch(error){$('brief-text').value='';$('brief-status').textContent=message(error);$('brief-copy').disabled=true;}
 }
 function removeLettering(){state.lettering=null;syncConditionalControls();schedulePreview()}
 function bindAtelier(){
   $('previous-sheet').addEventListener('click',()=>navigate(-1));$('next-sheet').addEventListener('click',()=>navigate(1));
-  $('open-codex').addEventListener('click',()=>{refreshBrief();$('codex-dialog').showModal()});
+  $('open-codex').addEventListener('click',()=>{$('brief-layer').value='art';refreshBrief();$('codex-dialog').showModal()});
   $('close-codex').addEventListener('click',()=>$('codex-dialog').close());
+  for(const id of ['brief-target','brief-layer'])$(id).addEventListener('change',refreshBrief);
   $('brief-idea').addEventListener('input',refreshBrief);
   $('brief-copy').addEventListener('click',async()=>{
     try{
       await navigator.clipboard.writeText($('brief-text').value);
-      $('brief-status').textContent=t('Kopiert. Füge den Auftrag in deinen Chat mit dem Skill ein.');
+      $('brief-status').textContent=t('Auftrag kopiert. Du kannst ihn jetzt einfügen.');
     }catch{
       $('brief-full').open=true;$('brief-text').focus();$('brief-text').select();
       $('brief-status').textContent=t('Der Auftrag ist markiert. Du kannst ihn jetzt manuell kopieren.');

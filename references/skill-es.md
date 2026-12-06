@@ -4,6 +4,10 @@
 
 **[Abrir el estudio en español](https://firasenax.github.io/keytatou/?lang=es)**
 
+## Elegir la herramienta de imagen
+
+Pide a Claude que use KeyTatou. Empieza con `/keytatou` en Claude Code o `$keytatou` en Codex. Comprueba si el chat puede generar archivos de imagen. Si hay una referencia, usa una herramienta de edición. Sin generador, ofrece un borrador del catálogo y una instrucción aparte para GPT Image, un modelo Gemini que genere imágenes o una herramienta equivalente. En el estudio elige **Diseñar con IA → Modelo de imagen**. Deja que la persona elija el servicio. Omite los nombres de los ajustes al describir el fondo. Revisa el texto libre antes de compartirlo. Explica cómo se creó la imagen. [Herramientas y entrega](image-tools.md).
+
 ## De la idea al motivo
 
 Respeta los nombres, la cara, el modelo y el proceso que pida la persona. Si no se especifican, prepara el reverso de una YubiKey 5C NFC con el perfil scan-v2 para impresión UV. Numera solo si te lo piden. Conserva «Íñigo #2» tal cual. Para una serie, repite la secuencia acordada con cada nombre. Deja el campo del nombre vacío en el estudio para crear un motivo sin texto.

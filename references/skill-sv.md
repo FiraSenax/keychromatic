@@ -4,6 +4,10 @@
 
 **[Öppna studion på svenska](https://firasenax.github.io/keytatou/?lang=sv)**
 
+## Välj bildverktyg
+
+Be Claude använda KeyTatou. Börja med `/keytatou` i Claude Code eller `$keytatou` i Codex. Kontrollera om chatten kan skapa bildfiler. Välj ett bildredigeringsverktyg för referensbilder. Om en bildgenerator saknas, erbjud ett utkast ur katalogen och en separat beskrivning för GPT Image, en Gemini-modell som skapar bilder eller ett likvärdigt verktyg. I studion väljer du **Skapa med AI → Bildmodell**. Låt användaren välja tjänst. Utelämna namnen från inställningarna i beskrivningen av bakgrunden. Läs igenom fritexten innan du delar den. Förklara hur bilden skapades. [Bildverktyg och överlämning](image-tools.md).
+
 ## Från idé till motiv
 
 Utgå från önskemålen om namn, sida, modell och metod. Standardvalen är YubiKey 5C NFC, baksida, scan-v2 och UV-tryck. Lägg bara till nummer på begäran. Behåll ”Åsa #2” precis som det står. Upprepa den önskade nummerföljden för varje namn i en serie. Lämna namnfältet i studion tomt för ett motiv utan text.

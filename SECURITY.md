@@ -11,9 +11,10 @@ Security fixes target the current `main` branch. Local installations and offline
 | Component | Data and trust boundary |
 | --- | --- |
 | Hosted studio | GitHub Pages serves static files. GitHub handles the HTTP requests. Image editing, rendering and downloads run in the browser. Project files may contain names and embedded images. Treat them as private. |
+| Chat and image briefs | Copying a chat brief puts labels and project settings on the clipboard. The image background prompt omits labels from settings. Selecting a wordmark adds one full label. All prompts include your free text. Review it before pasting into your chosen service. Share reference images separately. |
 | Local AI | A user explicitly connects to a loopback bridge with a connection code. The bridge calls the user's local ComfyUI. Prompts and images can persist in ComfyUI history and output directories. The project distributes no model or paid service credentials. |
 | CLI and offline HTML | Run a trusted revision on your own machine. Keep jobs, scans, generated files and fonts outside the checkout. Review dependencies and model sources separately. |
-| Publication | A GitHub-hosted workflow builds the site from an explicit file list. A separate job attests its checksum manifest. Only the deploy job has Pages write access. |
+| Publication | A GitHub-hosted workflow builds the site from an explicit file list. A separate job attests its checksum manifest and both release downloads. Only the deploy job has Pages write access. |
 
 ## Local precautions
 

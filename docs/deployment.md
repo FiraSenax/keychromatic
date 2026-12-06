@@ -33,12 +33,37 @@ node scripts/verify-live.cjs
 
 A successful comparison establishes that the served files match the attested manifest at the time of the check. The trust chain includes the repository maintainers, GitHub's runners, the pinned actions and GitHub Pages. Runner images, Chrome and runtime patch versions receive upstream updates.
 
+## Verify release downloads
+
+Starting with v0.7.0, the workflow builds and attests both downloadable files from the same revision as Pages. The ZIP contains the skill runtime, guides and artwork from an explicit list. Builds use stable timestamps and file order. Unpacking the ZIP and running its project and image prompt commands are part of the required build. The separate provenance job receives only digests. The final job rebuilds the files and verifies the signed provenance. Publishing a tagged release remains a separate maintainer action.
+
+Run this in a fresh directory with a current authenticated GitHub CLI. Choose a release version. These commands verify both the immutable release and the workflow provenance of its downloaded files, including the source commit and hosted runner.
+
+```sh
+set -eu
+repo=FiraSenax/keytatou
+tag=v0.7.0
+gh release verify "$tag" --repo "$repo"
+revision=$(gh api "repos/$repo/commits/$tag" --jq '.sha')
+for file in keytatou.zip keytatou-offline.html; do
+  gh release download "$tag" --repo "$repo" --pattern "$file"
+  gh release verify-asset "$tag" "$file" --repo "$repo"
+  gh attestation verify "$file" --repo "$repo" \
+    --signer-workflow "$repo/.github/workflows/pages.yml" \
+    --source-ref refs/heads/main --source-digest "$revision" --deny-self-hosted-runners
+done
+```
+
+To reproduce both files in a clean checkout at the tagged commit, run `node scripts/build-release.mjs ../downloads` with Node 24 and a fresh destination. Compare the digests with those of the verified downloads. For a release, verify the main workflow, build from its exact commit, create a signed annotated tag and draft the release with both files and SHA256SUMS. Verify the two downloaded draft assets against that commit's attestations before publishing. Run the checks above on the public release. GitHub's source archives are separate from the skill ZIP.
+
 ## Repository settings
 
 These settings live on GitHub. Forks must configure them separately. Inspect [active rules](https://github.com/FiraSenax/keytatou/rules), the Pages environment, Actions permissions and Code security after changing ownership or adding maintainers.
 
 - `Protect main` requires signed commits, an up-to-date pull request, resolved conversations, squash merges, all five named Actions checks and CodeQL results. It blocks deletion and force pushes. Its bypass list is empty.
 - `Owner review` requires a current approval from the code owner. Only `FiraSenax` can bypass this **review rule** during a PR merge. GitHub applies the exception to any PR merged by that account. Use it only for the sole maintainer's own work. Remove it once a second maintainer can review. The core checks remain mandatory.
+- `Create version tags` restricts new `v*` tags to the owner account `FiraSenax`. The exception only applies to tag creation.
+- `Limit workflow triggers` permits `push`, `pull_request`, `workflow_dispatch` and `schedule` across the repository. Review this policy before adding a workflow with a different trigger.
 - `Protect version tags` prevents updates and deletion of existing `v*` tags. Immutable releases are enabled. Check assets on a draft before publishing a release.
 - Actions uses an allowlist, SHA pinning, read-only default token permissions and approval for all external contributors' fork runs. Workflow tokens cannot approve PRs. The `github-pages` environment allows only the `main` branch with administrator bypass disabled.
 - Secret scanning, push protection, private reporting, Dependabot alerts, security updates and CodeQL default setup are enabled. Dependency updates require the same review and checks. Repository administrators can change settings, so review them periodically.

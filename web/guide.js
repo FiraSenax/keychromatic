@@ -30,19 +30,19 @@ const landing={
 const setup={
   en:['The optional bridge connects your studio to ComfyUI on this computer. You can use the library and the skill without the bridge.',
     'Start ComfyUI on your computer with a compatible checkpoint. In the project directory, start the bridge with the following command using Node 22 or later.',
-    'Open the local address printed in the terminal. Choose “Design with Codex”, then “Optional local generation”. Enter the local address and connection code, test the connection and choose an installed model. Keep the code private and the service on your own computer.',
+    'Open the local address printed in the terminal. Choose “Design with AI”, then “Optional local generation”. Enter the local address and connection code, test the connection and choose an installed model. Keep the code private and the service on your own computer.',
     'Describe a background without text or holes. Start generation and inspect the masked preview. Check the model’s license. If the public page cannot reach the service, use the studio at the address printed in the terminal.','Technical notes in English'],
   fr:['La passerelle facultative relie le studio à ComfyUI sur cet ordinateur. La collection et le skill fonctionnent aussi sans passerelle.',
     'Lancez ComfyUI sur votre ordinateur avec un modèle compatible. Dans le dossier du projet, démarrez la passerelle avec la commande suivante sous Node 22 ou version ultérieure.',
-    'Ouvrez l’adresse locale affichée dans le terminal. Choisissez « Créer avec Codex », puis « Génération locale en option ». Saisissez l’adresse et le code de connexion, testez la connexion et choisissez un modèle installé. Gardez le code privé et le service sur votre ordinateur.',
+    'Ouvrez l’adresse locale affichée dans le terminal. Choisissez « Créer avec l’IA », puis « Génération locale en option ». Saisissez l’adresse et le code de connexion, testez la connexion et choisissez un modèle installé. Gardez le code privé et le service sur votre ordinateur.',
     'Décrivez un fond sans texte ni trous. Lancez la génération et vérifiez l’aperçu avec découpes. Vérifiez la licence du modèle. Si la page publique ne peut pas joindre le service, utilisez le studio à l’adresse affichée dans le terminal.','Notes techniques en anglais'],
   sv:['Den valfria bryggan ansluter studion till ComfyUI på din dator. Arkivet och skillen fungerar även utan bryggan.',
     'Starta ComfyUI med en kompatibel modell på din dator. Starta bryggan med följande kommando i projektmappen. Använd Node 22 eller senare.',
-    'Öppna den lokala adressen som visas i terminalen. Välj ”Skapa med Codex” och sedan ”Skapa lokalt på din dator”. Ange adressen och anslutningskoden, testa anslutningen och välj en installerad modell. Håll koden hemlig och kör tjänsten på din egen dator.',
+    'Öppna den lokala adressen som visas i terminalen. Välj ”Skapa med AI” och sedan ”Skapa lokalt på din dator”. Ange adressen och anslutningskoden, testa anslutningen och välj en installerad modell. Håll koden hemlig och kör tjänsten på din egen dator.',
     'Beskriv en bakgrund utan text eller hål. Starta bildgenereringen och granska förhandsvisningen med urtag. Kontrollera modellens licens. Om den publika sidan inte når tjänsten kan du öppna studion på adressen som visas i terminalen.','Teknisk information på engelska'],
   es:['El puente opcional conecta el estudio con ComfyUI en este ordenador. La galería y el skill también funcionan sin el puente.',
     'Inicia ComfyUI en tu ordenador con un modelo compatible. En el directorio del proyecto, inicia el puente con el siguiente comando y Node 22 o posterior.',
-    'Abre la dirección local que muestra el terminal. Elige «Diseñar con Codex» y luego «Generación local opcional». Introduce la dirección y el código, prueba la conexión y elige un modelo instalado. Mantén el código privado y el servicio en tu ordenador.',
+    'Abre la dirección local que muestra el terminal. Elige «Diseñar con IA» y luego «Generación local opcional». Introduce la dirección y el código, prueba la conexión y elige un modelo instalado. Mantén el código privado y el servicio en tu ordenador.',
     'Describe un fondo sin texto ni orificios. Inicia la generación y comprueba la vista previa con recortes. Consulta la licencia del modelo. Si la página pública no puede acceder al servicio, abre el estudio en la dirección que muestra el terminal.','Notas técnicas en inglés']
 };
 function tag(name,text,cls){
@@ -68,7 +68,7 @@ function render(){
   head.append(tag('p','KEYTATOU / '+t('Anleitung'),'eyebrow'),tag('h1',title),tag('p',lead));
   main.replaceChildren(head);
   const sections=local?[['start','Erste Einrichtung'],['verbinden','Lokale Verbindung'],['modelle','Motiv lokal generieren']]:
-    [['gestaltung','Personalisieren'],['passung','Passschablone'],['export','UV-Druck'],['laser','Laser'],['skill','Mit Codex gestalten']];
+    [['gestaltung','Personalisieren'],['passung','Passschablone'],['export','UV-Druck'],['laser','Laser'],['skill','Mit KI gestalten']];
   const nav=tag('nav','','guide-nav');main.append(nav);
   for(const [i,[id,key]] of sections.entries()){
     const section=tag('section','','guide-section');
