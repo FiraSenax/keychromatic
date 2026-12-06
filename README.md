@@ -43,12 +43,6 @@ The image prompt uses the dimensions of the selected hardware profile. Backgroun
 
 The skill checks available tools. Without an image generator it can prepare a catalog design and a localized prompt via `node scripts/image-brief.mjs --config settings.json`. The [image tool guide](references/image-tools.md) covers reference editing, handling names and the return path. The editor contains no cloud model, vendor API client or API key fields. The Studio download and the skill each carry a [build attestation](docs/deployment.md#verify-release-downloads) from version 0.7.0 onward.
 
-## Moving from KeyChromatic
-
-KeyTatou is the new name of KeyChromatic. Bookmark [the new Pages address](https://firasenax.github.io/keytatou/). [GitHub redirects repository links and Git operations](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository). Project site addresses change with the repository name. Existing checkouts can use `git remote set-url origin https://github.com/FiraSenax/keytatou.git`.
-
-Use **Open** for an existing JSON project. Its schema, artwork IDs, embedded images and hardware profiles are unchanged. The editor reads the previous language and local endpoint preferences on the same origin. Fit confirmations are cleared on import as before. The laser CLI accepts earlier UV job manifests. Earlier immutable releases keep their original filenames and branding. For a local skill, install the new `keytatou` folder, try `$keytatou`, then move the previous `yubikey-5c-nfc-designer` folder out of your skills directory.
-
 ## The collection
 
 - **122 UV styles** combine 44 AI illustrations, 28 hand-drawn graphic designs and 50 procedural classics. Browse florals, nocturnal wildlife, vampire imagery, metal, club culture, landscapes and materials.
