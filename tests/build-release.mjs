@@ -1,0 +1,38 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {build,inventory,makeSkill} from '../scripts/build-release.mjs';
+
+test('release is reproducible, has a bounded inventory and works after unpacking',async t=>{
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'keytatou-download-'));
+  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  const first=path.join(tmp,'one');
+  const sums=await build(first);
+  assert.equal(await build(path.join(tmp,'two')),sums);
+  assert.match(sums,/^[0-9a-f]{64}  keytatou-offline\.html\n[0-9a-f]{64}  keytatou\.zip\n$/);
+  await assert.rejects(build(first),{code:'EEXIST'});
+  const archive=path.join(first,'keytatou.zip');
+  const skill=path.join(tmp,'keytatou');
+  const list=execFileSync('unzip',['-Z1',archive],{encoding:'utf8'}).trim().split('\n');
+  assert.deepEqual(list,inventory.map(f=>'keytatou/'+f));
+  assert(list.includes('keytatou/SKILL.md'));
+  assert.equal(list.filter(f=>f.startsWith('keytatou/assets/plates/')).length,44);
+  execFileSync('unzip',['-q',archive,'-d',tmp]);
+  fs.writeFileSync(path.join(skill,'draft.json'),'private');
+  assert.deepEqual(await makeSkill(skill),fs.readFileSync(archive));
+  const config=path.join(tmp,'settings.json');
+  fs.writeFileSync(config,JSON.stringify({names:['Zoë'],styleId:'atelier-biss',replyLanguage:'sv'}));
+  const args=['--config',config];
+  const run=(name,extra=[])=>execFileSync(process.execPath,[path.join(skill,'scripts',name+'.mjs'),...args,...extra],{cwd:tmp,encoding:'utf8'});
+  const prompt=run('image-brief');
+  assert(prompt.includes('32∶17') && !prompt.includes('Zoë'));
+  const out=path.join(tmp,'project.json');
+  assert(run('studio-project',['--out',out]).includes('lang=sv'));
+  assert(fs.readFileSync(out,'utf8').includes('Zoë'));
+  fs.unlinkSync(path.join(skill,'SKILL.md'));
+  fs.symlinkSync(config,path.join(skill,'SKILL.md'));
+  await assert.rejects(makeSkill(skill),/regular/);
+});

@@ -4,6 +4,10 @@
 
 **[Studio auf Deutsch öffnen](https://firasenax.github.io/keytatou/?lang=de)**
 
+## Bildwerkzeug wählen
+
+In Claude bitte um den Skill KeyTatou. In Claude Code starte mit `/keytatou`, in Codex mit `$keytatou`. Prüfe für ein neues Motiv, ob der Chat Bilddateien erzeugen kann. Nutze bei Referenzbildern ein Werkzeug mit Bildbearbeitung. Ohne Generator liefere einen Katalogentwurf und einen separaten Bildauftrag für GPT Image, Gemini mit Bilderzeugung oder ein vergleichbares Werkzeug. Im Studio findest du ihn unter **Mit KI gestalten → Bildmodell**. Den Dienst wählt die Person selbst. Kopiere für den Hintergrund keine Namen aus den Einstellungen. Prüfe den Freitext vor dem Teilen. Erläutere, wie das Bild entstanden ist. [Bildwerkzeuge und Übergabe](image-tools.md).
+
 ## Vom Wunsch zum Motiv
 
 Übernimm Namen, Seite, Modell und Verfahren aus dem Gespräch. Ohne andere Angaben gelten YubiKey 5C NFC, Rückseite, scan-v2 und UV-Druck. Nummeriere nur auf Wunsch. „Jörg #2“ bleibt wörtlich stehen. Für eine Serie wiederhole die gewünschte Folge pro Name. Ein leerer Name ergibt im Studio ein reines Bild.

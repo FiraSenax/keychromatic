@@ -132,3 +132,9 @@ body[data-process=laser] .style-thumb,body[data-process=laser] .related-card img
   .brand small{font-size:7px;letter-spacing:1.05px;white-space:nowrap}
   .topbar .top-actions{grid-column:2;grid-row:1}.topbar .mode-switch{grid-column:1/-1;grid-row:2}
 }
+
+.brief-targets{display:flex;gap:.7rem;flex-wrap:wrap}
+.brief-targets label{flex:1 1 10rem;min-width:0}
+.brief-targets select{width:100%;cursor:pointer}
+.brief-targets label[hidden]{display:none}
+.brief-content .target-note{margin:10px 0 18px;border-inline-start:2px solid var(--accent,#ed5688);padding-inline-start:10px;line-height:1.45}

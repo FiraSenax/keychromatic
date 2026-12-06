@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#261d27">
-  <meta name="description" content="Dein YubiKey, dein Design. 122 Motive, 28 Gravurzeichnungen, Pinselschrift und eigene Entwürfe mit Codex.">
+  <meta name="description" content="Dein YubiKey, dein Design. 122 Motive, 28 Gravurzeichnungen, Pinselschrift und eigene Entwürfe mit KI.">
   <title>KeyTatou Studio · Tattoostudio für Keys</title>
   <meta name="repository-url" content="">
   <link rel="icon" href="assets/designer-icon.svg" type="image/svg+xml">
@@ -57,7 +57,7 @@
         <div class="preview-status" id="preview-status"><span class="status-dot"></span><span id="preview-status-text">Vorlage wird geladen</span></div>
       </div>
       </div>
-      <div class="creative-tools"><button class="ai-launch" id="open-codex" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/><path d="m21 2 .6 1.4L23 4l-1.4.6L21 6l-.6-1.4L19 4l1.4-.6L21 2Z"/></svg><span>Mit Codex gestalten<small id="codex-subtitle">Neue Bilder &amp; Schriftzüge</small></span><span class="button-arrow">↗</span></button><button class="upload-launch" id="upload-art" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg><span>Eigenes Motiv<small>PNG, JPG oder WebP</small></span></button></div>
+      <div class="creative-tools"><button class="ai-launch" id="open-codex" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/><path d="m21 2 .6 1.4L23 4l-1.4.6L21 6l-.6-1.4L19 4l1.4-.6L21 2Z"/></svg><span>Mit KI gestalten<small id="codex-subtitle">Neue Bilder &amp; Schriftzüge</small></span><span class="button-arrow">↗</span></button><button class="upload-launch" id="upload-art" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg><span>Eigenes Motiv<small>PNG, JPG oder WebP</small></span></button></div>
       <div class="artwork-banner" id="artwork-banner" hidden><span><span class="status-dot"></span> <span id="artwork-name">Eigenes Motiv aktiv</span></span><button id="clear-art" type="button">Entfernen ×</button></div>
       <div class="preview-notices" id="preview-notices" aria-live="polite"></div>
       <section id="related" aria-label="Weitere Entwürfe"><header><h2>Weiterblättern</h2><a href="#archive">Zum Archiv ↗</a></header><div id="related-row"></div></section>
@@ -81,15 +81,21 @@
   <footer class="page-footer"><span>Ein unabhängiges Open-Source-Projekt.</span><span>YubiKey und xTool bezeichnen die Kompatibilität.</span><a href="LICENSE" target="_blank" rel="noopener">MIT-Lizenz ↗</a></footer>
 
   <dialog id="codex-dialog" class="ai-dialog brief-dialog" aria-labelledby="brief-title">
-    <div class="dialog-header"><div><p class="eyebrow">KEYTATOU  /  SKILL</p><h2 id="brief-title">Mit Codex gestalten</h2><p>Deine Idee wird zum Auftrag für Codex oder ChatGPT.</p></div><button class="icon-button" id="close-codex" type="button" aria-label="Fenster schließen">×</button></div>
+    <div class="dialog-header"><div><p class="eyebrow">KEYTATOU  /  SKILL</p><h2 id="brief-title">Mit KI gestalten</h2><p>Wähle, wo du deine Idee ausarbeiten möchtest.</p></div><button class="icon-button" id="close-codex" type="button" aria-label="Fenster schließen">×</button></div>
     <div class="brief-content">
+      <div class="brief-targets">
+        <label class="field-label" for="brief-target">Auftrag für<select class="text-input" id="brief-target" aria-describedby="target-help"><option value="codex">ChatGPT / Codex</option><option value="claude">Claude</option><option value="claude-code">Claude Code</option><option value="image">Bildmodell</option></select></label>
+        <label class="field-label" id="layer-field" for="brief-layer" hidden>Bildteil<select class="text-input" id="brief-layer"><option value="art">Hintergrund ohne Schrift</option><option value="word">Schriftzug mit meinem Namen</option></select></label>
+      </div>
+      <p class="target-note" id="target-help"></p>
       <label class="field-label" for="brief-idea">Was möchtest du gestalten?<textarea id="brief-idea" rows="3" maxlength="1600" class="text-input" autofocus placeholder="Beschreibe Motiv und Schrift …"></textarea></label>
       <p class="field-help" id="brief-sample"></p>
       <details id="brief-full"><summary>Vollständigen Auftrag ansehen</summary><textarea class="text-input" id="brief-text" rows="8" aria-label="Auftrag zum Kopieren" readonly></textarea></details>
-      <p>Der Auftrag enthält Namen und Profil. Bilder kannst du im Chat separat anhängen. Erst beim Absenden im Chat teilst du diese Inhalte.</p>
+      <p id="brief-privacy">Der Auftrag enthält Namen und Profil. Bilder kannst du im Chat separat anhängen. Erst beim Absenden im Chat teilst du diese Inhalte.</p>
       <button class="primary-button" type="button" id="brief-copy">Auftrag kopieren</button>
       <p aria-live="polite" id="brief-status"></p>
-      <ol><li>Öffne deinen Chat mit dem <a href="https://github.com/FiraSenax/keytatou#codex-und-chatgpt" target="_blank" rel="noopener noreferrer">KeyTatou-Skill ↗</a> und füge den Auftrag ein.</li><li>Öffne das zurückgegebene Projekt hier über „Öffnen“. Einzelbilder kommen über „Eigenes Motiv“ und „Eigenen Schriftzug laden“ in den Entwurf.</li></ol>
+      <p id="image-handoff" hidden></p>
+      <ol id="skill-handoff"><li>Öffne deinen Chat mit dem <a href="https://github.com/FiraSenax/keytatou#image-tools" target="_blank" rel="noopener noreferrer">KeyTatou-Skill ↗</a> und füge den Auftrag ein.</li><li>Öffne das zurückgegebene Projekt hier über „Öffnen“. Einzelbilder kommen über „Eigenes Motiv“ und „Eigenen Schriftzug laden“ in den Entwurf.</li></ol>
       <details id="local-option"><summary>Optional auf dem eigenen Rechner</summary><p>Mit einer laufenden lokalen ComfyUI-Installation kannst du ein Hintergrundbild direkt übernehmen.</p><button id="open-ai" type="button" class="text-link">Lokalen Generator öffnen ↗</button></details>
     </div>
   </dialog>

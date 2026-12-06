@@ -4,6 +4,10 @@
 
 **[Ouvrir le studio en français](https://firasenax.github.io/keytatou/?lang=fr)**
 
+## Choisir l’outil de création
+
+Demande à Claude d’utiliser KeyTatou. Commence par `/keytatou` dans Claude Code ou `$keytatou` dans Codex. Vérifie si la conversation permet de générer des fichiers image. Pour une référence, utilise un outil de retouche. Sans générateur, propose un motif du catalogue et une consigne séparée pour GPT Image, un modèle Gemini capable de créer des images ou un outil équivalent. Dans le Studio, choisis **Créer avec l’IA → Modèle d’image**. Laisse la personne choisir le service. Garde les noms des réglages hors de la consigne du fond. Relis le texte libre avant tout partage. Précise comment l’image a été créée. [Outils et transfert](image-tools.md).
+
 ## De la demande au motif
 
 Reprends les noms, la face, le modèle et le procédé demandés. Par défaut, prépare le verso d’une YubiKey 5C NFC en impression UV avec le profil scan-v2. Numérote uniquement sur demande. Conserve « Éloïse #2 » tel quel. Pour une série, reprends la séquence convenue pour chaque nom. Dans le studio, laisse le nom vide pour obtenir un motif sans texte.

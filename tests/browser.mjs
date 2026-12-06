@@ -91,6 +91,10 @@ try {
   const request=await page.locator('#brief-text').inputValue();
   assert(request.includes('Fangzähne und Tropfen') && request.includes('Keine Nummer hinzufügen.'));
   assert(!request.includes('layers') && !request.includes('textColor'));
+  await page.locator('#brief-target').selectOption('image');
+  assert(await page.locator('#brief-layer').isHidden());
+  assert((await page.locator('#brief-text').inputValue()).includes('schwarze Silhouette'));
+  await page.locator('#brief-target').selectOption('codex');
   await page.locator('#close-codex').click();
   await page.locator('#fit-confirmed').check();
   await page.locator('label[for=laser-invert]').click();
@@ -190,6 +194,12 @@ try {
     assert.equal(await p.locator('#artwork-title').innerText(),'Hibiskusnatt');
     await p.locator('#language-select').selectOption('es');
     assert.equal(await p.locator('#artwork-title').innerText(),'Noche de hibiscos');
+    await p.locator('#open-codex').click();
+    await p.locator('#brief-target').selectOption('claude-code');
+    assert((await p.locator('#brief-text').inputValue()).startsWith('/keytatou Responde en español.'));
+    await p.locator('#brief-target').selectOption('image');
+    assert((await p.locator('#brief-text').inputValue()).includes('32∶17'));
+    await p.locator('#close-codex').click();
     await p.locator('[data-mode=laser]').click();
     await p.locator('#key-preview:not(.updating)').waitFor();
     assert.equal(await p.locator('.style-card').count(),28);

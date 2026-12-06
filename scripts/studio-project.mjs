@@ -74,7 +74,7 @@ export async function main(){
   fs.writeFileSync(path.join(outside,path.basename(opts.out)),project,{flag:'wx',mode:0o600});
   console.log(handoff(tag,JSON.parse(project).config));
 }
-if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1]))main().catch(e=>{
+if(process.argv[1]&&fs.existsSync(process.argv[1])&&fileURLToPath(import.meta.url)===fs.realpathSync(process.argv[1]))main().catch(e=>{
   const tag=currentLanguage();
   console.error(['ENOENT','EEXIST'].includes(e.code)?msg(tag,e.code):
     ['EACCES','EPERM'].includes(e.code)?msg(tag,'path'):

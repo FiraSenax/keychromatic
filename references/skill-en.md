@@ -4,6 +4,10 @@
 
 **[Open Studio in English](https://firasenax.github.io/keytatou/?lang=en)**
 
+## Choose the image tool
+
+Ask Claude to use KeyTatou. Start with `/keytatou` in Claude Code or `$keytatou` in Codex. Check whether the chat can generate image files. Choose an image editing tool for reference-based work. Without a generator, offer a catalog draft and a separate prompt for GPT Image, an image-generating Gemini model or a comparable tool. In Studio, choose **Design with AI → Image model**. Let the user choose the service. Keep names from settings out of background prompts. Review free text before sharing. Explain how the image was made. [Image tools and handoff](image-tools.md).
+
 ## From brief to artwork
 
 Use the names, side, model and process from the conversation. The defaults are YubiKey 5C NFC, back, scan-v2 and UV printing. Add numbering only on request. Keep “Ivy #2” literal. For a batch, repeat the requested sequence for each name. An empty name in Studio gives artwork with no text.

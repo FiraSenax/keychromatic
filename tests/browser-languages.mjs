@@ -41,6 +41,25 @@ export async function checkLanguages(page,url){
     assert(text.split('\n')[0].includes('$keytatou.'));
     assert.equal(JSON.parse(text.split('\n').at(-1)).replyLanguage,lang);
     assert(text.includes(request));assert(text.includes('Åsa'));assert(text.includes(title));
+    for(const target of ['claude','claude-code']){
+      await at('brief-target').selectOption(target);
+      const brief=await at('brief-text').inputValue();
+      assert(brief.includes(request) && !brief.includes('$keytatou'));
+      if(target==='claude-code')assert(brief.startsWith('/keytatou '));
+      assert.equal(brief.split('\n').at(-1),text.split('\n').at(-1));
+    }
+    await at('brief-target').selectOption('image');
+    assert(await at('brief-layer').isVisible());
+    assert(await at('skill-handoff').isHidden());
+    const background=await at('brief-text').inputValue();
+    assert(background.includes('32∶17') && !background.includes('Åsa'));
+    await at('brief-layer').selectOption('word');
+    assert((await at('brief-text').inputValue()).includes('Åsa'));
+    await at('close-codex').click();
+    await at('open-codex').click();
+    assert.equal(await at('brief-layer').inputValue(),'art');
+    assert.equal(await at('brief-text').inputValue(),background);
+    await at('brief-target').selectOption('codex');
     await at('close-codex').click();
     // Inspect DOM text and accessible labels on the visible and hidden controls.
     const untranslated=await page.evaluate(async()=>{

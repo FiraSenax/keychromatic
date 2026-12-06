@@ -6,7 +6,7 @@
 
 [Download the offline studio](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou-offline.html) · [Download the skill](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou.zip)
 
-KeyTatou pairs a [Codex and ChatGPT skill](SKILL.md) with a browser editor for the YubiKey 5C NFC and the separate Bio profile. [Open the studio](https://firasenax.github.io/keytatou/) and try Hibiskusnacht, Nach dem Biss, Chromschädel or a monochrome swarm of bats. Ring, contact and LED clearances follow the selected hardware profile from the first thumbnail through to export.
+KeyTatou pairs a [skill for ChatGPT, Codex and Claude](SKILL.md) with a browser editor for the YubiKey 5C NFC and the separate Bio profile. [Open the studio](https://firasenax.github.io/keytatou/) and try Hibiskusnacht, Nach dem Biss, Chromschädel or a monochrome swarm of bats. Ring, contact and LED clearances follow the selected hardware profile from the first thumbnail through to export.
 
 [Quick guide (DE)](docs/guide.html) · [Catalog with rear ring clearance](docs/style-gallery.svg) · [Fit and calibration](references/scan-v2.md) · [Artwork provenance](references/rights-and-provenance.md)
 
@@ -14,7 +14,7 @@ KeyTatou pairs a [Codex and ChatGPT skill](SKILL.md) with a browser editor for t
 
 [Deutsch](https://firasenax.github.io/keytatou/?lang=de) · [English](https://firasenax.github.io/keytatou/?lang=en) · [Français](https://firasenax.github.io/keytatou/?lang=fr) · [Svenska](https://firasenax.github.io/keytatou/?lang=sv) · [Español](https://firasenax.github.io/keytatou/?lang=es)
 
-The globe in the header switches the editor, catalog, quick guides and copied Codex brief. A language link takes precedence over a saved preference, followed by the first supported browser language and then German. An explicit selection is stored on your device when storage is available. Your names, project IDs and artwork remain unchanged. The selector also works in the offline studio. Developer documentation and technical file metadata use their source languages.
+The globe in the header switches the editor, catalog, quick guides and copied design brief. A language link takes precedence over a saved preference, followed by the first supported browser language and then German. An explicit selection is stored on your device when storage is available. Your names, project IDs and artwork remain unchanged. The selector also works in the offline studio. Developer documentation and technical file metadata use their source languages.
 
 ## $keytatou
 
@@ -26,7 +26,22 @@ The globe in the header switches the editor, catalog, quick guides and copied Co
 | [Svenska](references/skill-sv.md) | Använd $keytatou för ”Åsa” utan nummer. Placera två huggtänder ovanför hålet för nyckelringen. |
 | [Español](references/skill-es.md) | Usa $keytatou para «Íñigo» sin número. Coloca dos colmillos por encima del orificio de la anilla. |
 
-Use the same skill in Codex and ChatGPT. Write in your language or explicitly choose the reply language at any time. The skill follows your choice, then the Studio brief, then the conversation. A name never determines the language. Copied settings include `replyLanguage`. The project command accepts earlier settings, regional tags such as `fr-CA` and an explicit `--lang sv` override. Language changes leave the project bytes intact. The skill card is shared across languages. The guides, catalog search, Studio links and project handoff are localized. Low-level renderer diagnostics and technical references retain their source languages.
+Use the same skill in Codex, ChatGPT, Claude and Claude Code. Write in your language or explicitly choose the reply language at any time. The skill follows your choice, then the Studio brief, then the conversation. A name never determines the language. Copied settings include `replyLanguage`. The project command accepts earlier settings, regional tags such as `fr-CA` and an explicit `--lang sv` override. Language changes leave the project bytes intact. The skill card is shared across languages. The guides, catalog search, Studio links and project handoff are localized. Low-level renderer diagnostics and technical references retain their source languages.
+
+## Image tools
+
+Open **Design with AI** in [Studio](https://firasenax.github.io/keytatou/?lang=en). Pick the destination and inspect the text before copying. The selection works in all five languages and in the offline file. Copying puts the brief on your clipboard. Pasting and submitting it in another app shares it with that service.
+
+| Destination | How to use it |
+|---|---|
+| ChatGPT / Codex | Invoke `$keytatou` with the [skill](SKILL.md). A session with image generation can create custom artwork. The chat brief includes the exact labels and settings. |
+| Claude | In **Plugins → Add → Upload plugin** (or [Customize → Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) in the previous interface), upload [keytatou.zip](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou.zip) and enable the skill where custom skills are available. Ask Claude to use KeyTatou. [Claude can analyze images](https://support.claude.com/en/articles/9002504-can-claude-produce-images), plan compositions and use the catalog. For a new painted illustration, use an authorized image generator or the separate image prompt. |
+| Claude Code | Unzip the same archive under `~/.claude/skills/` so the guide is at `~/.claude/skills/keytatou/SKILL.md`. Invoke `/keytatou`. [Personal skills](https://code.claude.com/docs/en/skills) can also link to an existing local installation. Node 22+ supports catalog projects and prompts. |
+| Image model | Paste the art prompt directly into a tool such as [GPT Image](https://developers.openai.com/api/docs/guides/image-generation) or [Gemini 3 Pro Image](https://ai.google.dev/gemini-api/docs/image-generation). Choose a model that accepts your reference when doing edits. Save the returned file and import it via **Your artwork**. No skill is required in that tool. |
+
+The image prompt uses the dimensions of the selected hardware profile. Background prompts omit names from settings, numbering and attached images. They include the text you type. With one UV label you can explicitly choose **Lettering with my name** to copy the full label for a tool that supports transparent PNG output. Check the spelling and import the result via **Import lettering**. In laser mode the prompt describes a monochrome silhouette. The Studio applies the physical mask. Always inspect the preview and do the fit check on the real key.
+
+The skill checks available tools. Without an image generator it can prepare a catalog design and a localized prompt via `node scripts/image-brief.mjs --config settings.json`. The [image tool guide](references/image-tools.md) covers reference editing, handling names and the return path. The editor contains no cloud model, vendor API client or API key fields. The Studio download and the skill each carry a [build attestation](docs/deployment.md#verify-release-downloads) from version 0.7.0 onward.
 
 ## Moving from KeyChromatic
 
@@ -43,7 +58,7 @@ Use **Open** for an existing JSON project. Its schema, artwork IDs, embedded ima
 
 ## Codex und ChatGPT
 
-1. Wähle im [Studio](https://firasenax.github.io/keytatou/) ein Profil und trage die Beschriftung ein. Öffne **Mit Codex gestalten**. Beschreibe deinen Wunsch und prüfe den kopierbaren Auftrag. Er enthält die Namen und Einstellungen. Du entscheidest, in welchem Chat du ihn absendest.
+1. Wähle im [Studio](https://firasenax.github.io/keytatou/) ein Profil und trage die Beschriftung ein. Öffne **Mit KI gestalten**. Beschreibe deinen Wunsch und prüfe den kopierbaren Auftrag. Er enthält die Namen und Einstellungen. Du entscheidest, in welchem Chat du ihn absendest.
 2. Verwende den [Skill](SKILL.md) mit `$keytatou` im Chat. Eine Bildreferenz kannst du dort separat anhängen. Der Skill nutzt bei Bedarf das Bildwerkzeug des Chats, soweit verfügbar. Für eine besondere Handschrift kann er ein einzelnes Wortbild auf transparentem Grund erzeugen. Prüfe die Schreibweise selbst.
 3. Mit Dateiausführung erhältst du ein Studio-Projekt. Öffne dessen JSON-Datei über **Öffnen**. Bei getrennten Bildern nutze **Eigenes Motiv** und **Eigenen Schriftzug laden**. Prüfe Ausrichtung und Passung an deinem Key.
 
@@ -55,7 +70,9 @@ Der statische Editor überträgt keine Aufträge an einen KI-Dienst. Der Katalog
 
 [Download des Skill-Pakets](https://github.com/FiraSenax/keytatou/releases/latest/download/keytatou.zip) · [Quellstand](SKILL.md)
 
-Für eine lokale Installation entpacke den Skill-Ordner unter `~/.codex/skills/` und führe im Ordner `npm ci --omit=dev --ignore-scripts` aus. Für das reine Projektformat mit Katalogmotiven genügt Node ab Version 22. Bei einem Chat ohne Dateiausführung sind die getrennten Bilder der direkte Weg ins Studio. Eine Vorlage für eine lokale Übergabe mit einem eigenen Wortbild steht im [Skill](SKILL.md#editierbares-projekt-zurückgeben).
+Für Claude Code entpacke den Skill unter `~/.claude/skills/` und starte mit `/keytatou`. In Claude kannst du dasselbe ZIP über **Plugins → Add → Upload plugin** hochladen. Für ein einzelnes Bild wähle im Studio **Mit KI gestalten → Bildmodell**. Der Hintergrundauftrag übernimmt die Aussparungen. Den Namen setzt du im Studio.
+
+Für eine lokale Codex-Installation entpacke den Skill-Ordner unter `~/.codex/skills/` und führe im Ordner `npm ci --omit=dev --ignore-scripts` aus. Für das reine Projektformat mit Katalogmotiven genügt Node ab Version 22. Bei einem Chat ohne Dateiausführung sind die getrennten Bilder der direkte Weg ins Studio. Eine Vorlage für eine lokale Übergabe mit einem eigenen Wortbild steht im [Skill](references/skill-de.md).
 
 ## Use the web studio
 
